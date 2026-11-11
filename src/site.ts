@@ -4,7 +4,7 @@ export const DEMO_URL = 'https://quizdock-standalone.onrender.com';
  * A second demo, the same but never asleep, while its hosting credit lasts. Set it to null
  * and every link to it goes (`AltDemo.astro`, the menus).
  */
-export const ALT_DEMO_URL: string | null = 'https://quizdock-production-bd94.up.railway.app';
+export const ALT_DEMO_URL: string | null = null;
 export const DOCKER_HUB_URL = 'https://hub.docker.com/r/fchaussin/quizdock';
 export const SOURCE_URL = 'https://github.com/quizdock/quizdock';
 export const CHANGELOG_URL = 'https://github.com/quizdock/quizdock/blob/main/CHANGELOG.md';
