@@ -16,6 +16,7 @@ export default defineConfig({
       components: { SocialIcons: './src/components/DocsHeaderLinks.astro' },
       sidebar: [
         { label: 'Documentation', link: '/docs/' },
+        { label: 'Try QuizDock', link: '/docs/try/' },
         { label: 'Host', items: [{ autogenerate: { directory: 'docs/host' } }] },
         { label: 'Admin', items: [{ autogenerate: { directory: 'docs/admin' } }] },
         { label: 'Operator (DevOps)', items: [{ autogenerate: { directory: 'docs/operator' } }] },
