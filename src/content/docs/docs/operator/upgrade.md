@@ -108,6 +108,13 @@ What changes for an operator, by release. Read every note between your version a
 
 Since 0.13, the application logs every variable it cannot read (it uses the default instead) or that is out of range (it uses it as is), and `doctor` lists them. A critical one (level C1, for example `AUTH_MODE=OIDC` instead of `oidc`) is only a warning for now. **From v1, the instance will refuse to start** with it. Fix what the log names before then. See [Configuration](/docs/operator/configuration/#warnings-at-start).
 
+### 0.17.2: signed in again through the provider
+
+- **OIDC mode:** a browser whose QuizDock session ended is signed in again through the provider, without a password, while the provider's session lasts. How long is set on the provider: see [How sign-in works](/docs/operator/oidc/#how-sign-in-works).
+- Security updates of the backend's dependencies.
+
+No migration. No setting, `.env` or Compose file changes.
+
 ### 0.17.1: roles from the ID token, Authentik
 
 - **Download the Compose files again** (`./quizdock upgrade` does it): they pass on the new `OIDC_SCOPE`, and Health says they are older than the image until then. Adopt any `<file>.new` written next to a file you edited.

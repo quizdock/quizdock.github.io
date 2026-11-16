@@ -25,6 +25,8 @@ The backend is the OIDC client and keeps the tokens. The browser never holds a t
 
 The tabs of one browser share the session: a console, a projection or a preview opened in a new tab stays signed in. A session unused for 24 hours is forgotten; the provider bounds it too, through its refresh tokens. Sessions live in Redis: in the standalone image, where Redis keeps nothing on disk, restarting the container signs everyone out.
 
+When the QuizDock session has ended (the browser closed, or 24 hours unused) but the provider's session lasts, `/login` signs the user back in through the provider without asking anything (`prompt=none`), and returns to the page they were on. It tries once a minute at most for the whole browser, and never after the user signed out in that browser; a provider that declines leaves the usual **Sign in** button. How long a browser stays signed in is therefore the provider's setting: with Keycloak, **Remember Me** and the SSO Session limits of remembered sessions; with Authentik, the **Session duration** of the login stage (`default-authentication-login`), for example `days=8`. With Authentik's default flows, its session outlives a QuizDock sign-out: **Sign in** then needs no password.
+
 A client that is not a browser may send `Authorization: Bearer <access token>` instead of the cookie: see [Bearer tokens](#bearer-tokens).
 
 The provider's sign-in page is the provider's own: QuizDock's [branding](/docs/admin/branding/) does not dress it. Give it your organisation's look in the provider; for Keycloak, with a theme of its own for the realm's login pages.
