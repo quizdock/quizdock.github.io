@@ -29,9 +29,13 @@ if (local) {
   writeFileSync(join(OUT, 'release.json'), JSON.stringify({ version: 'local', publishedAt: null }));
   console.log(`release data: from ${local}`);
 } else {
-  const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
-    headers: { accept: 'application/vnd.github+json', 'user-agent': 'quizdock-site' },
-  });
+  // Anonymous calls share the runner's rate limit: in CI, the workflow's token.
+  const headers = {
+    accept: 'application/vnd.github+json',
+    'user-agent': 'quizdock-site',
+    ...(process.env.GITHUB_TOKEN && { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }),
+  };
+  const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers });
   if (!res.ok) throw new Error(`latest release: HTTP ${res.status}`);
   const release = await res.json();
   for (const file of FILES) {
@@ -41,7 +45,7 @@ if (local) {
   }
   const tree = await fetch(
     `https://api.github.com/repos/${REPO}/git/trees/${SHOTS_REF}?recursive=1`,
-    { headers: { accept: 'application/vnd.github+json', 'user-agent': 'quizdock-site' } },
+    { headers },
   );
   if (!tree.ok) throw new Error(`tree at ${SHOTS_REF}: HTTP ${tree.status}`);
   const shots = (await tree.json()).tree
