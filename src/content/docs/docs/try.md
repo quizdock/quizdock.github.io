@@ -13,8 +13,8 @@ Open the [live demo](https://quizdock-standalone.onrender.com). Every visitor sh
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/quizdock/quizdock)
 
-1. Choose the button above, sign in to Render and confirm. It is free.
-2. When the service is live, open its **Logs** and copy the token on the line that starts with `This instance is not set up yet`.
+1. Choose the button above, sign in to Render, give the Blueprint a name and choose **Deploy Blueprint**. It is free.
+2. When the service is live (a few minutes), open its **Logs**, search for `not set up yet` and copy the setup token on that line.
 3. Open the service's `onrender.com` address, give the token and follow the setup wizard.
 
 It is a trial. The instance sleeps after 15 minutes without a visit and takes about a minute to wake up. Everything on it is lost when it sleeps or restarts. Anyone who has its address and types your host name takes the host seat: keep nothing private on it.
