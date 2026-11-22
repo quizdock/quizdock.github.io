@@ -7,16 +7,23 @@ sidebar:
 
 Questions and slides can carry pictures, videos and audio. You upload the file in the editor; the browser converts it, and QuizDock plays it in sync on the big screen and on the devices that should hear it. This page covers the editor side. For the overview, see [Media](/media/).
 
-## The two slots of a question
+## On the timeline
 
-Under **Question media**, a question has two slots:
+A question's or a slide's media are elements of its **Timeline**, drawn on two channels: the **Picture channel** (a picture or a video) and the **Sound channel** (an audio, or the video's own sound). **Add an element** offers a **Picture**, a **Video** or an **Audio**; click one to set it. See [Create a quiz](/docs/host/create-a-quiz/#the-timeline).
 
-- **Visual**: **None**, an **Image** or a **Video**.
-- **Audio**: an audio file of its own.
+A video carries its own sound, so a step takes either a video, or a picture and an audio, never a video and a separate audio. **Layout** decides where the picture or video sits against the text. An **Image choice** question has no picture or video of its own: its answers are the pictures, and it can still play audio.
 
-A video already carries its own audio, so a question takes either a video, or a picture and an audio file, never a video and a separate audio file. Choose where the picture sits with **Picture on the big screen**. An **Image choice** question has no visual of its own: its answers are the pictures, and it can still play audio.
+## Framing a picture
 
-Slides have their own media (a full-slide video, an audio file); see [Slides](/docs/host/slides/).
+A picture is framed the same way on the big screen and the phones:
+
+- **Fill**: **Whole** shows all of it; **Fill the frame** crops it to fill its place.
+- **Crop point**: what stays in view when it is cropped: **Centre**, **Top**, **Bottom**, **Left** or **Right**.
+- **Ratio**: the **File's** own, or **Free**, written W:H (between 1:4 and 4:1).
+
+Behind the text, the picture fills the area and only the crop point applies.
+
+**Progressive reveal**, added from **Add an element** once there is a picture: blurred while the question is read, the picture sharpens from the answers' opening, on the phones too, and is sharp after the time you set (**Sharp after (s)**).
 
 ## Use Chrome or Edge to upload
 
@@ -49,7 +56,7 @@ Credits matter if you share the quiz: **Export for publication** lists every med
 
 ## The media library
 
-Every media you upload is kept in your library, to use again. Open it from a slot (**My images**, **My videos**, **My audio**):
+Every media you upload is kept in your library, to use again. Open it from a picture, video or audio element (**My images**, **My videos**, **My audio**):
 
 - **My media**: your own files. Search by name, alt text or credit. Each one shows **Used in {n} quizzes**, **Unused**, or **Kept for past results** when only an archived session still shows it. You can delete a media no quiz uses.
 - **Global media**: files the administrators provide to every host. Picking one gives you your own copy, with its credit.
@@ -57,15 +64,16 @@ Every media you upload is kept in your library, to use again. Open it from a slo
 
 Reusing a media from the library brings its alternative text and credit with it. A media that no quiz and no session uses is removed after a day.
 
-A picture written into the prompt's Markdown can come from the web. The editor suggests **Move to the media**: in the media slot it is framed on every screen, zoomable on phones and loaded ahead.
+A picture written into the prompt's Markdown can come from the web. The editor suggests **Move to the media**: as the question's picture it is framed on every screen, zoomable on phones and loaded ahead.
 
 ## Audio options of a question
 
-When a question has audio or a video:
+When a question has audio or a video, its element offers:
 
 - **Who hears this audio**: **The quiz's setting in the lobby** (the default), **Projection only**, **Projection and remote participants** or **Every device**. "Every device" includes the phones on site, which echo if they share a space.
 - **Waveform size**: **Small**, **Medium**, **Large** or **Hidden**. The waveform is drawn on the big screen and the phones; hidden, the audio still plays and your console still shows it.
-- **Start the timer when the media ends**: listen first, then answer. Nobody can answer while the audio or video plays, and everyone gets the full time afterwards.
+
+In the question's **Flow**, **Start the timer when the media ends** means listen first, then answer: nobody can answer while the audio or video plays, and everyone gets the full time afterwards.
 
 Without "listen first", a media longer than the question's time stretches the question: it lasts until the end of the media plus the quiz's **Pause after a media**. The form says so, for example: "The media lasts 45 s: the question will last 46 s (end of the media + the quiz’s 1 s pause)."
 

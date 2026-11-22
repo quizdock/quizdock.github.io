@@ -38,23 +38,51 @@ The editor header holds the title (edit it in place), the status, **Preview** an
 - **Theme**: the quiz's look on the big screen and the phones. See [Quiz themes](/docs/host/quiz-themes/).
 - **Allow player feedback**: a rating panel (1 to 5 stars and an optional comment) is offered at the end of the quiz, every time it is played. It is on for a new quiz. Once reviews come in, **See all {n} reviews** opens them.
 
+## The quiz's flow
+
+Above the list, **The quiz's flow** draws every step on one line: questions and slides in order, each box as long as the step lasts in automatic mode (**To scale**), or all the same width (**One box per step**). Its header gives the estimated length (**≈ 5 min 44 s in auto mode**) and how many questions and slides the quiz holds. A box shows the step's media and hint at a glance; click it to open the step.
+
 ## The list of questions and slides
 
-Choose **Add** for a question or **Add a slide** for a slide. Reorder by dragging an item, or with **Move up** and **Move down**. An item that is not complete yet is marked **Unfinished**.
+Choose **Add** for a question or **Add a slide** for a slide. Reorder by dragging an item, or with **Move up** and **Move down**. An item that is not complete yet is marked **Unfinished**. A slide is listed by its first heading, its variables filled: the intro slide reads as the quiz's title.
 
 ## The question form
 
 Every question has:
 
 - **Type**: one of the eight [question types](/docs/host/question-types/). Changing the type clears the right answers: tick them again under the new rules.
-- **Prompt**: up to 1000 characters, in Markdown. Switch between **Visual editor** and **Markdown**.
+- **Question**: up to 1000 characters. See [The text fields](#the-text-fields) below.
 - The answers, as the type asks for them: **Answer choices**, up to 500 characters each, at most 8.
-- **Answer explanation (shown with the right answer)**: optional, up to 2000 characters.
-- **Timing**: **Time (s)**, 5 to 240 seconds, 20 by default. **Answer shown for (s)**, 1 to 300 seconds, applies in auto mode only: how long the right answer stays on screen before moving on. Empty means the instance's setting, shown in the field, for example "auto (5 s)".
 - **Points**: **Standard**, **Double** or **Fixed (no speed bonus)**. **Scoring** appears for the types that offer a variant. See [Scoring](/docs/host/scoring/).
 - **Background**: **The theme’s**, an **Image**, a **Gradient** or a **Colour**, as on a [slide](/docs/host/slides/#background-and-contrast).
-- **Picture on the big screen**: **Below the text**, **Above the text**, **Left of the text** or **Right of the text**.
-- **Question media**: a picture or a video, and audio. See [Media](/docs/host/media/).
+- Its **Timeline**, below.
+
+### The timeline
+
+Under the question, the **Timeline** lays out what happens while it shows, drawn to scale, on three rows: **Flow** (reading, answers, the right answer shown), the **Picture channel** and the **Sound channel**. **Timeline** and **List** switch between the drawing and a table of the same elements.
+
+**Add an element** (the **+**) offers what the question can still take:
+
+| Element | What it does |
+|---|---|
+| **Picture** | Shown the whole time. See [Media](/docs/host/media/). |
+| **Video** | Picture and sound, on both channels. |
+| **Audio** | The sound channel. |
+| **Progressive reveal** | The picture sharpens while the room answers. Needs a picture. |
+| **Explanation** | Shown with the right answer, up to 2000 characters. Not for a poll. |
+| **Hint** | A clue during the question, for part of its points. See [Hints](/docs/host/hints/). |
+
+A question has a picture or a video, not both, and one audio at most; a video carries its own sound. Click an element to set it, or remove it with **Remove this element**.
+
+Click the **Flow** row for **The question's flow**: **Minimum duration (s)**, 5 to 240 seconds, 20 by default — a longer media stretches the question to its end plus the quiz's pause — and **Answer shown for (s)**, 1 to 300 seconds, in automatic mode only (empty: the instance's setting, shown as "auto (5 s)"). With a media, **Start the timer when the media ends** lets everyone hear or watch it before answering.
+
+**Layout** places the picture or video against the text on the big screen: **Below the text**, **Above the text**, **Left of the text**, **Right of the text**, **Behind the text** or **Media alone** (the host reads the question out). **Back to the defaults** resets the timeline to the type's defaults, and **Remove every media** empties it; both ask first.
+
+### The text fields
+
+The question, a slide's text and the answer explanation share one editor, with a bar above the field: **Bold** and **Italic**, the two lists, then **Clear formatting** (the eraser), which takes all formatting off the selection. **Markdown** switches to the source, where code can be typed too. The answer choices keep a lighter bar, shown while you type.
+
+The question and a slide's headings and texts take **variables**: `{…}` in the bar lists them and writes the one you pick where the cursor is. The quiz's variables show what they read (`{title}` shows the quiz's title); the lobby's (`{pin}`, `{players}`…) are filled once the quiz is played. The whole list is on [Slides](/docs/host/slides/#variables).
 
 Save a question with **Save** (**Add** for a new one), or with Cmd+S (macOS) or Ctrl+S from any of its fields: the form stays open. Leaving a question with unsaved changes asks first, and offers to save it on the way (**Save and continue**, **Save and close**).
 
@@ -70,7 +98,9 @@ At the top of the question form, a folded **Preview** shows the question as it i
 |---|---|
 | **Draft** | Keeps whatever you save, complete or not. It cannot be played. |
 | **Ready** | Can be presented at any time. Every step must be complete. |
-| **Archived** | Leaves the main list. **Restore** brings it back. |
+| **Archived** | Cannot be presented and leaves the main list (the status filter shows it again). **Restore** brings it back as a draft. |
+
+Archiving asks first, from the editor's **More** or from a quiz's menu in **My quizzes**.
 
 **Publish (ready)** needs at least one question and every step complete. When something is missing, a checklist names each step to finish, with **Open** to go to it. A ready quiz offers **Back to draft**, **Present** and **Archive**.
 

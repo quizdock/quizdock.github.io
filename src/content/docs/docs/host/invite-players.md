@@ -61,7 +61,7 @@ No. "This nickname is already taken in this lobby." The second player picks anot
 
 ### Can I stop new players from joining?
 
-Yes. **Close the lobby to new participants** in the console. Players already in can still come back after a lost connection.
+Yes. Close it with the lock in the console (**Closed to newcomers**). Players already in can still come back after a lost connection.
 
 ### A player cannot reach the lobby. What should I check?
 

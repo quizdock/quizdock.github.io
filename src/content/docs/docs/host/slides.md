@@ -1,52 +1,54 @@
 ---
 title: Slides
-description: Add slides between QuizDock questions, with headings, text, images, columns, a background, a video or audio, and variables filled in live.
+description: 'Add slides between QuizDock questions: ready-made layouts, headings and text, a picture or a video placed among them, a background, an audio, and variables filled in live.'
 sidebar:
   order: 4
 ---
 
 A slide is a step without answers: an introduction, a rule, a transition, a "next round" screen. It shows on the big screen and on the players' devices. Every new quiz opens on an intro slide; add others with **Add a slide** in the list.
 
+## Layouts
+
+**Layouts**, under **Content**, lays a slide out in one click. Each one is drawn as the slide it gives; pick one, read what it does, then **Apply**.
+
+- **Lay out an empty slide**: **Title**, **Title and subtitle**, **Title and text**, **Title, text, media**, **Media and title**, **Text | media**, **Media | text**, **Title over media**, **Media only**, **Two columns**, **Title, two columns**, **Three columns**, **Section**, **Quote** and **Welcome** (the quiz's title and how to join, filled in by the lobby). They apply while the slide holds nothing yet.
+- **Place the media**, on any slide: **Media above**, **Media below**, **Media left**, **Media right**, **Media behind** and **Media alone**. They only move the picture or video; your blocks stay as they are.
+
+A layout never removes nor reorders what you wrote.
+
 ## Content
 
-Build a slide from blocks, under **Content**:
+A slide is made of blocks, under **Content**:
 
-- **Heading** and **Subheading**, with a **Level**.
-- **Text**, in Markdown, with a **Text size** (S, M, L) and a **Text alignment**.
-- **Image**, with a **Size** (**Small**, **Medium**, **Large**, **Full width**) and an **Alignment** (**Left**, **Centre**, **Right**).
-- **2 columns** or **3 columns**, with a **Column split**; each column holds its own blocks.
+- **Heading**, with a **Level** (H1 or H2) and an alignment.
+- **Text**, in the [text editor](/docs/host/create-a-quiz/#the-text-fields), with its **Text alignment** and **Text size** (S, M, L) in its bar. The field is aligned as the slide will show it.
+- **Media**: where the slide's picture or video goes among the blocks. It comes with a layout, once per slide; the media itself is set on the timeline.
+- Columns, from a layout: each column holds its own blocks, with a **Column split**.
 
-Drag a block to reorder it, or remove it (**Undo** brings it back). A slide holds up to 30 blocks, 10 per column. An empty block (a heading without text, an image without its picture) is left out when you save. The **Preview** beside the form shows the slide as it will appear; **Hide** and **Show** fold it.
+**+ Heading** and **+ Text** add a block, at the bottom or in a column. Drag a block to reorder it, or remove it (**Undo** brings it back). A slide holds up to 30 blocks, 10 per column. An empty block is left out when you save. The **Preview** beside the form shows the slide as it will appear; **Hide** and **Show** fold it.
 
-A slide must show something: a heading, a text, an image, a background or a video. A draft can keep an empty slide for later; a ready quiz cannot, and the editor offers to move the quiz back to draft to save it as it is.
+An **Image** block from an earlier version still shows and can be edited; **Make it the slide’s media** turns it into the slide's media, set on the timeline and placed by a Media block.
+
+A slide must show something: a heading, a text, a media or a background. A draft can keep an empty slide for later; a ready quiz cannot, and the editor offers to move the quiz back to draft to save it as it is.
 
 ## Background and contrast
 
 **Background** is **The theme’s** (the [quiz theme](/docs/host/quiz-themes/)'s background, the default), an **Image**, a **Gradient** (two or more colours with **Add a colour**, and an **Angle**) or a plain **Colour**. An image is laid as a **Watermark**, **Cover** (with a **Veil**), **Whole** or a **Pattern**, with its size, opacity, blur and greyscale. On your own background, choose the **Text contrast**: **Light text** or **Dark text**, and **Outline (halo, like subtitles)** to keep text readable on a busy picture.
 
-## Slide media
+## The slide's timeline
 
-Under **Slide media**, a slide can have a video, an audio file, or both:
+Under the content, the slide's **Timeline** holds its media, as a question's does: **Add an element** offers a **Picture**, a **Video** or an **Audio**. A slide shows a picture or a video, not both, and plays one audio at a time.
 
-- A video **Fills the slide behind its content (cropped to the screen).**
-- **Loop**: the video runs as long as the slide shows. Off, it plays once and stays on its last frame, and in automatic mode the slide waits for its end.
-- **Audio**: plays the video's own audio. Off, the video is muted and the slide can have an audio file of its own.
+- A **Video** has **Loop**: on, it runs as long as the slide shows; off, it plays once and stays on its last frame, and in automatic mode the slide waits for its end. **Audio** plays the video's own sound; off, the video is muted and the slide can have an audio of its own.
+- **Layout** places the picture or video: below or above the blocks, left or right of them, behind them (filling the slide), or alone in their place. The **Place the media** layouts do the same.
 
-A slide plays one audio at a time: either the video's audio or a separate audio file, not both. Who hears it follows the quiz's setting; see [Audio and projection](/docs/host/sound-and-projection/). Upload rules are on [Media](/docs/host/media/).
+Click the **Flow** row for **Auto-advance (automatic mode)**: **Default duration (5 s)**, **Manual: the host clicks**, or **Custom duration…**, from 1 to 600 seconds. In manual mode the host always moves on by hand.
 
-## Auto-advance
-
-**Auto-advance (automatic mode)** decides how long a slide stays when the lobby runs in **Autoplay**:
-
-- **Default duration (5 s)**;
-- **Manual: the host clicks**;
-- **Custom duration…**, from 1 to 600 seconds.
-
-In manual mode the host always moves on by hand, whatever is set here.
+Who hears a slide's audio follows the quiz's setting; see [Audio and projection](/docs/host/sound-and-projection/). Upload rules are on [Media](/docs/host/media/).
 
 ## Variables
 
-Write a variable in a heading or a text; it is replaced wherever the slide shows. The quiz's variables appear filled in the preview, the lobby's once the quiz is played.
+A heading, a text or a question can name the quiz and the lobby. **{…}** in the field's bar lists the variables, the quiz's then the lobby's, and writes the one you pick where the cursor is; you can also type one. The list shows what the quiz's read; the lobby's are filled once the quiz is played. In the editor's fields a variable stays as written; everywhere else it is replaced.
 
 | Variable | Replaced by |
 |---|---|

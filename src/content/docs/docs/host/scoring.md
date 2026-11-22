@@ -46,6 +46,10 @@ Right answers in a row add a bonus: +100 for the second, +200 for the third, and
 
 Example: a player answers five Standard questions right in a row, each after 5 seconds of 20. They earn 875, 975, 1075, 1175 and 1275 points.
 
+## Hints
+
+An answer given after a question's hint loses the hint's share of the points it earns on that question, 25 % by default; the streak bonus is never touched. See [Hints](/docs/host/hints/).
+
 ## Late and early answers
 
 An answer that arrives after the question closed (the end of the time, plus a grace of 0.3 seconds) is refused before it is scored: it earns nothing and leaves the streak as it was. The player sees "Your answer arrived too late: it is not counted." An answer sent before the answers open is refused, and the player can answer again.

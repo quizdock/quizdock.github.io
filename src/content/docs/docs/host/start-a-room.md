@@ -23,13 +23,15 @@ A quiz can be played in several lobbies at the same time.
 
 ## The console
 
-The top of the console holds two rows, and the transport on the right:
+- **Header**: the lobby's name (the pencil renames it while no quiz runs), its quiz and how many questions; on the right, the PIN, with a share button, and the number of players.
+- **Above the stage**: the views **Console**, **Projection** and **Participant**; **Projection window**, whose menu offers **Project from another computer**; and **Lobby settings** (the gear): **Lobby audio** and **Animated transitions**.
+- **The stage**: in the lobby, the invitation — the QR code, the join address (it opens in a new tab), the PIN and **Share** — then **Before starting**. During the quiz, the current step.
+- **Beside it**, a column with two tabs, **Outline** (every step of the quiz) and **Players**, and the lock: **Open to newcomers** or **Closed to newcomers**.
+- **The bar at the bottom**: **Pause**, **Change quiz** in the lobby or **Stop the quiz…** during a quiz, **Close the lobby**, the phase and who has answered or is ready, **Autoplay**, and the action that moves on: **Start the quiz**, **Reveal answer**, **Show the standings**, **Show Q{n}**, **Show the slide** or **Show the podium**.
 
-- **First row**: the lobby's name and its quiz, the PIN, the number of players (it opens **Players**), the phase, and the views **Console**, **Projection** and **Participant**. In the lobby, the invitation fills the centre; once the quiz has started, choose the PIN to open it again.
-- **Second row**: **Open to newcomers** (or **Closed to newcomers**), **Lobby audio**, **Animations**, and at its end **Projection window**.
-- **Transport**: **Autoplay** and **Pause**, then **Change quiz** in the lobby or **Stop the quiz…** during a quiz, and **Close the lobby**.
+### Listed on the home page
 
-Beside the current step, a column has two tabs: **Outline**, every step of the quiz, and **Players**. The bar at the bottom holds the action that moves on: **Start the quiz**, **Reveal answer**, **Show the standings**, **Show Q{n}**, **Show the slide** or **Show the podium**.
+When the instance lists lobbies (an instance setting, see [Settings](/docs/admin/settings/)), the header also shows **Home page**: **Listed** or **Not listed**. A listed lobby appears under **Open lobbies** on the home page, below the PIN, and anyone opening that page joins it in one click; not listed, only the PIN, the link or the QR code lead to it. A lobby opened while listing is on starts listed; switch it at any time, and open home pages follow at once. A lobby closed to newcomers cannot be joined from the list.
 
 ## Before starting
 
@@ -47,7 +49,7 @@ For a quiz another host shares, **Record all answers** and **Personalised tracki
 **Screens and audio**:
 
 - **Who hears the audio in this quiz**: replaces the quiz's setting for this lobby. Questions with their own setting keep it.
-- **Language of the screens**: the language of the projection, and of every phone whose player has not picked their own, for the whole lobby. **Each quiz's language** (the default) follows the quiz being played; a language picked here holds for every quiz of the lobby, so a language class can play an English quiz with the interface in its own. The console's **Projection** and **Participant** views show the screens in that language; the rest of your console stays in your own [interface language](/docs/host/language-and-appearance/).
+- **Interface language**: the language of the projection, and of every phone whose player has not picked their own, for the whole lobby. **Each quiz's language** (the default) follows the quiz being played; a language picked here holds for every quiz of the lobby, so a language class can play an English quiz with the interface in its own. The console's **Projection** and **Participant** views show the screens in that language; the rest of your console stays in your own [interface language](/docs/host/language-and-appearance/).
 - A note on the media sent ahead: the participants' devices receive the next question's image, audio or video a few seconds before it appears, never its text nor its answers.
 
 Players see a notice on their phone that matches these choices, such as "Your individual results are not recorded — only the group’s overall results are."
@@ -55,8 +57,8 @@ Players see a notice on their phone that matches these choices, such as "Your in
 You can also:
 
 - **Rename the lobby**, while no quiz is running (blank gives "{host}'s lobby");
-- **Close the lobby to new participants**: nobody else can join, even with the PIN; those already in come back after a lost connection. This also works during the game;
-- turn **Animations** off for a slow projector;
+- close it to newcomers with the lock (**Open to newcomers** becomes **Closed to newcomers**): nobody else can join, even with the PIN; those already in come back after a lost connection. This also works during the game;
+- turn **Animated transitions** off, in **Lobby settings**, for a slow projector;
 - set the lobby's audio; see [Audio and projection](/docs/host/sound-and-projection/).
 
 The lobby counts the players and who is ready ("Ready: 18 / 20 participants"). **Start the quiz** needs at least one player; wait until most are connected.
@@ -68,6 +70,7 @@ Each question opens on every device at the same time, after a short reading time
 - **Autoplay**, a switch: off, you move on yourself; on, the game moves on by itself after each result. The answer stays on screen for the question's **Answer shown for**, the standings for the instance's time (5 seconds by default).
 - **Pause** and **Resume**, also with the Space key. The clock stands still while paused, and the screens say **Paused**: "The clock stands still". The projection does not dim the question.
 - **Reveal answer** closes the question early.
+- A question with a [hint](/docs/host/hints/) shows it above the question, with the **Hints** switch and **On the projection**.
 - After the reveal, **Show the standings** shows the quiz's leaderboard on every screen; the next action then moves on. There is no standings step after the last question, nor after a poll.
 - **−5**, **−1**, **+1**, **+5** seconds adjust the time left during a question.
 - The console's answer key is for you only.
@@ -133,4 +136,4 @@ No. The options under **Before starting** are fixed once the quiz starts.
 
 ### Can players join after the start?
 
-Yes, unless you choose **Close the lobby to new participants**. A player who joins late has no points for the questions already played.
+Yes, unless the lobby is **Closed to newcomers**. A player who joins late has no points for the questions already played.

@@ -12,7 +12,7 @@ Most problems in a lobby come from the network address, the browser's audio poli
 | Symptom or message | Cause | Fix |
 |---|---|---|
 | "No open lobby with this PIN. Check the big screen." | A typo in the PIN, or the lobby is closed. | Check the 6 digits on the big screen. A closed lobby's PIN does not work again: open a new lobby. |
-| "This lobby is closed to newcomers; a participant coming back still gets in." | You chose **Close the lobby to new participants**. | In the console, switch **Closed to newcomers** back to **Open to newcomers**. |
+| "This lobby is closed to newcomers; a participant coming back still gets in." | You closed it with the lock in the console. | In the console, switch **Closed to newcomers** back to **Open to newcomers**. |
 | "This nickname is already taken in this lobby." | Another player has it. | Pick another nickname. |
 | "The nickname must be between 2 and 20 characters." | Too short or too long. | 2 to 20 characters. |
 | "Too many wrong PINs from this address. Try again in a minute." | Too many wrong PINs from one network address within a minute. Phones on the same Wi-Fi often share one address. | Wait a minute, then type the PIN carefully, or share the QR code or the direct link instead. |
