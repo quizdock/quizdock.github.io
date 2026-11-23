@@ -23,7 +23,7 @@ A quiz can be played in several lobbies at the same time.
 
 ## The console
 
-- **Header**: the lobby's name (the pencil renames it while no quiz runs), its quiz and how many questions; on the right, the PIN, with a share button, and the number of players.
+- **Header**: the lobby's name (the pencil renames it while no quiz runs), its quiz and how many questions; on the right, the PIN, with a share button, and the number of players with a padlock, open or closed to newcomers; it opens **Players**.
 - **Above the stage**: the views **Console**, **Projection** and **Participant**; **Projection window**, whose menu offers **Project from another computer**; and **Lobby settings** (the gear): **Lobby audio** and **Animated transitions**.
 - **The stage**: in the lobby, the invitation — the QR code, the join address (it opens in a new tab), the PIN and **Share** — then **Before starting**. During the quiz, the current step.
 - **Beside it**, a column with two tabs, **Outline** (every step of the quiz) and **Players**, and the lock: **Open to newcomers** or **Closed to newcomers**.
