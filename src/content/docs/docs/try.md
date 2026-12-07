@@ -16,7 +16,7 @@ Open the [live demo](https://quizdock-standalone.onrender.com). Every visitor sh
 1. Choose the button above, sign in to Render, give the Blueprint a name and choose **Deploy Blueprint**. It is free.
 2. When the service is live (a few minutes), open its `onrender.com` address. It is ready: choose **Host area**, type a name and present a quiz.
 
-It is a throwaway trial, nothing to set up. The instance sleeps after 15 minutes without a visit and takes about a minute to wake up. Everything on it is lost when it sleeps or restarts. Anyone who has its address and types your host name takes the host seat: keep nothing private on it. The administration asks for the `ADMIN_TOKEN` Render generated, in the service's **Environment**.
+It is a throwaway trial, nothing to set up. The instance sleeps after 15 minutes without a visit and takes about a minute to wake up. Everything on it is lost when it sleeps or restarts. When you take the host seat, tick **Lock the seat with a passphrase**: without it, anyone who has the address and types your name takes your place. Keep nothing private on it. The administration asks for the `ADMIN_TOKEN` Render generated, in the service's **Environment**.
 
 For quizzes you keep, your own address or your organisation's accounts: [choose a deployment](/docs/operator/choose-a-deployment/).
 

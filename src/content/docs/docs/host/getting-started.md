@@ -19,9 +19,10 @@ In local mode there are no accounts. One person at a time holds the **host seat*
 2. The page shows **Seat free** and **One host at a time here**, or **Held by {name}** when someone else holds it.
 3. Type **Your name**.
 4. In **Keep the seat**, choose how long the seat stays yours: **After 1 hour**, **After 4 hours** (the default), **After 24 hours** or **Never (until I log out)**.
-5. Choose **Take the host seat**.
+5. To keep others from using your name, tick **Lock the seat with a passphrase** and type one, 8 characters at least. It is offered ticked when the instance is reached from the internet.
+6. Choose **Take the host seat**.
 
-Your name is your key: typing the same name again, on any device, brings you back as host with **Sign back in**. Anyone who types it gets the seat too, so local mode belongs on a network you trust.
+Without a passphrase, your name is your key: typing the same name again, on any device, brings you back as host with **Sign back in**. Anyone who types it gets the seat too, so local mode without a passphrase belongs on a network you trust. With a passphrase, **Sign back in** asks for your name and the passphrase on each new device. The lock ends with the seat.
 
 While you hold the seat, its remaining time shows next to your name. You can **Extend the seat for** another period, or **Release the seat** to give it back (you stay signed in as a participant, and **Undo** takes it back). The seat is also released when you choose **Log out** or when it expires. When someone else holds the seat, the sign-in page offers **Join a lobby as a participant** instead.
 
@@ -77,7 +78,7 @@ No. Local mode has one host seat. Others can join lobbies as participants. With 
 
 ### Is the host seat a security boundary?
 
-No. Anyone who types the seat holder's name gets the seat. Use local mode on a network you trust; for named accounts, the instance needs an identity provider. See [Configure an identity provider](/docs/operator/oidc/).
+Not without a passphrase: anyone who types the seat holder's name gets the seat. Locked by a passphrase, the name alone no longer does, but there is still one seat and no named accounts. For named accounts, the instance needs an identity provider. See [Configure an identity provider](/docs/operator/oidc/).
 
 ### Why can't I present, even though I can see the administration?
 

@@ -68,7 +68,9 @@ The command line is never limited by `ADMIN_WEB_SCOPE`, and it records its chang
 
 Local mode has no identity provider. A host types a name and takes the **host seat**, with an optional expiry (1 h, 4 h, 24 h or none). While the seat is held, everyone else can only join lobbies as a participant. It is freed when its holder logs out, or once its expiry is past.
 
-The name is the only key: typing the holder's name again, on any device, resumes the seat. That is why local mode is for trusted networks, and why the web administration needs `ADMIN_TOKEN` there.
+Without a passphrase, the name is the only key: typing the holder's name again, on any device, resumes the seat. That is why local mode is for trusted networks, and why the web administration needs `ADMIN_TOKEN` there.
+
+Taking the seat, the host may **Lock the seat with a passphrase** (offered checked when the instance is reached from the internet). The holder's name then brings them back only with that passphrase, given once on each device. The lock ends with the seat. A forgotten passphrase: free the seat, below.
 
 **Administration → Accounts** shows who holds the seat and since when ("Held by Alice, since …"), or "Free: the next one to claim it hosts." **Free the seat** frees it, whoever holds it: for a seat claimed with no expiry by someone who left. This needs `ADMIN_WEB_SCOPE=write` and the token.
 
