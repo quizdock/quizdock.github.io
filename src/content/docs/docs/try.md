@@ -1,6 +1,6 @@
 ---
 title: Try QuizDock
-description: Three ways to try QuizDock in a few clicks — the live demo, your own instance on Render, or one container on your machine.
+description: Three ways to try QuizDock in a few clicks — the live demo, a throwaway instance of your own on Render, or one container on your machine.
 ---
 
 Three ways to see QuizDock work, from the quickest. None of them is meant to keep your quizzes.
@@ -14,10 +14,11 @@ Open the [live demo](https://quizdock-standalone.onrender.com). Every visitor sh
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/quizdock/quizdock)
 
 1. Choose the button above, sign in to Render, give the Blueprint a name and choose **Deploy Blueprint**. It is free.
-2. When the service is live (a few minutes), open its **Logs**, search for `not set up yet` and copy the setup token on that line.
-3. Open the service's `onrender.com` address, give the token and follow the setup wizard.
+2. When the service is live (a few minutes), open its `onrender.com` address. It is ready: choose **Host area**, type a name and present a quiz.
 
-It is a trial. The instance sleeps after 15 minutes without a visit and takes about a minute to wake up. Everything on it is lost when it sleeps or restarts. Anyone who has its address and types your host name takes the host seat: keep nothing private on it.
+It is a throwaway trial, nothing to set up. The instance sleeps after 15 minutes without a visit and takes about a minute to wake up. Everything on it is lost when it sleeps or restarts. Anyone who has its address and types your host name takes the host seat: keep nothing private on it. The administration asks for the `ADMIN_TOKEN` Render generated, in the service's **Environment**.
+
+For quizzes you keep, your own address or your organisation's accounts: [choose a deployment](/docs/operator/choose-a-deployment/).
 
 ## On your machine
 
