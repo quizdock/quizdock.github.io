@@ -5,6 +5,8 @@ export const DEMO_URL = 'https://quizdock-standalone.onrender.com';
  * and every link to it goes (`AltDemo.astro`, the menus).
  */
 export const ALT_DEMO_URL: string | null = null;
+/** Render's one-click Blueprint: a visitor's own trial instance (render.yaml in quiz-dock). */
+export const RENDER_DEPLOY_URL = 'https://render.com/deploy?repo=https://github.com/quizdock/quizdock';
 export const DOCKER_HUB_URL = 'https://hub.docker.com/r/fchaussin/quizdock';
 export const SOURCE_URL = 'https://github.com/quizdock/quizdock';
 export const CHANGELOG_URL = 'https://github.com/quizdock/quizdock/blob/main/CHANGELOG.md';
