@@ -765,6 +765,9 @@ code {
 .caps h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
 .caps p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .paths { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.5rem; }
+.paths-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .paths-4 { grid-template-columns: minmax(0, 1fr); } }
+.render-button { align-self: flex-start; line-height: 0; }
 .paths .card { display: flex; flex-direction: column; gap: 0.6rem; }
 .paths pre { background: oklch(0.18 0.02 264); color: oklch(0.92 0.01 264); border-radius: 0.6rem; padding: 0.8rem 1rem; overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; margin: 0; }
 .paths p { margin: 0; color: var(--muted); font-size: 0.92rem; }
