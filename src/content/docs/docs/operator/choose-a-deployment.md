@@ -21,7 +21,7 @@ The first two run in **local mode** (`AUTH_MODE=none`), the last two in **OIDC m
 ## How to choose
 
 - **You want to see it work in five minutes:** standalone. Or try the [live demo](https://quizdock-standalone.onrender.com) first, without installing anything.
-- **One person presents at a time, on a network you trust:** Compose in local mode. The host seat is taken by typing a name, and anyone who types the same name gets it back: keep it to trusted networks.
+- **One person presents at a time, on a network you trust:** Compose in local mode. The host seat is taken by typing a name, and anyone who types the same name gets it back unless its holder locked it with a passphrase.
 - **Several hosts, each with their own quiz bank, or an instance reachable from the Internet:** OIDC mode, with your provider or the bundled Keycloak or Authentik.
 - **Hundreds of players at once:** a Compose setup. The measured figures and their conditions are in [Sizing](/docs/operator/sizing/).
 
