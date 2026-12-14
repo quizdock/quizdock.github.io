@@ -1,7 +1,7 @@
 // The community store's catalogue, fetched before each build: the registry
 // (STORE_REGISTRY_URL, the official one by default), then each source's index.
-// Written to src/generated/store.json for the /store page, and to
-// public/store.json, the merged catalogue. QuizDock instances do not read it:
+// Written to public/store.json, the merged catalogue, which the /store page
+// loads in the browser. QuizDock instances do not read it:
 // they read the registry, which stays as fresh as the authors' releases.
 // A source that cannot be read is listed as unavailable, and a registry that
 // cannot be read gives an empty catalogue: the build never fails on the store.
@@ -97,7 +97,6 @@ try {
   catalogue.unavailable.push(REGISTRY);
 }
 catalogue.quizzes.sort((a, b) => a.title.localeCompare(b.title, 'en'));
-mkdirSync('src/generated', { recursive: true });
-writeFileSync('src/generated/store.json', JSON.stringify(catalogue, null, 2));
+mkdirSync('public', { recursive: true });
 writeFileSync('public/store.json', JSON.stringify(catalogue));
 console.log(`store data: ${catalogue.quizzes.length} quizzes from ${catalogue.sources.length} sources`);
