@@ -18,6 +18,7 @@ const REGISTRY_EXAMPLE = JSON.stringify(
   null,
   2,
 );
+const GUIDE_FORGES = 'https://github.com/quizdock/quizdock-store/tree/main/publish-action#other-forges';
 const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template=register.yml';
 ---
 
@@ -65,6 +66,8 @@ const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template
       <p>
         Each <code>index</code> is the <code>index.json</code> a collection publishes with its quizzes; the
         <a href={TEMPLATE} target="_blank" rel="noopener">collection template</a> builds it for you on GitHub.
+        On Gitea, Forgejo, GitLab and other forges the publishing step is not written yet: the building part is
+        forge-neutral, and <a href={GUIDE_FORGES} target="_blank" rel="noopener">contributions are welcome</a>.
       </p>
       <p>
         A store you keep to yourself, to your organisation or to your customers is yours to run: who gets its
