@@ -22,7 +22,10 @@ const quizzes = catalogue.quizzes as {
   author: string;
   source: string;
   homepage: string | null;
+  url: string;
+  size: number | null;
 }[];
+const megabytes = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 const facts = (q: (typeof quizzes)[number]) =>
   [
     q.questionCount === null ? null : `${q.questionCount} questions`,
@@ -57,8 +60,15 @@ const facts = (q: (typeof quizzes)[number]) =>
               {q.description && <p>{q.description}</p>}
               <p class="fine">{facts(q)}</p>
               {q.tags.length > 0 && <p class="fine">{q.tags.map((t) => `#${t}`).join(' ')}</p>}
-              <a class="more-link" href={q.homepage ?? q.source} target="_blank" rel="noopener">
-                Its source ↗
+              {q.homepage && (
+                <p class="fine">
+                  <a href={q.homepage} target="_blank" rel="noopener">
+                    Its collection ↗
+                  </a>
+                </p>
+              )}
+              <a class="more-link" href={q.url}>
+                Download{q.size === null ? '' : ` (${megabytes(q.size)})`}
               </a>
             </article>
           ))}
@@ -83,6 +93,10 @@ const facts = (q: (typeof quizzes)[number]) =>
         Left unset, the default, the instance makes no request to the store. Turned on, the server reads the
         catalogue and downloads a quiz only when a host previews or takes it; no user data is sent.
         See <a href="/docs/host/templates-and-community/">Templates and community quizzes</a>.
+      </p>
+      <p>
+        Without that setting, any quiz here still installs by hand: <b>Download</b> gives its zip, which a host
+        imports from <b>My quizzes</b> like any exported quiz.
       </p>
     </div>
   </section>
