@@ -22,13 +22,13 @@ const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template
     <div class="prose">
       <h2>Take a quiz from your instance</h2>
       <p>
-        An instance lists this catalogue under <b>Templates → Community quizzes</b> once whoever runs it turns it on,
+        An instance lists the store under <b>Templates → Community quizzes</b> once whoever runs it turns it on,
         with one line in the server's <code>.env</code>:
       </p>
       <pre class="code"><code>QUIZ_STORE_URL={REGISTRY}</code></pre>
       <p>
         Left unset, the default, the instance makes no request to the store. Turned on, the server reads the
-        catalogue and downloads a quiz only when a host previews or takes it; no user data is sent.
+        store and downloads a quiz only when a host previews or takes it; no user data is sent.
         See <a href="/docs/host/templates-and-community/">Templates and community quizzes</a>.
       </p>
       <p>
@@ -56,7 +56,7 @@ const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template
         </li>
       </ol>
       <p>The full guide: <a href={GUIDE} target="_blank" rel="noopener">publish your quizzes and themes</a>.</p>
-      <p class="fine">The catalogue as JSON: <a href="/store.json">store.json</a>, rebuilt every day.</p>
+      <p class="fine">The store as JSON: <a href="/store.json">store.json</a>, rebuilt every day.</p>
     </div>
   </section>
 </Page>

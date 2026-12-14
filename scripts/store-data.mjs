@@ -1,10 +1,9 @@
-// The community store's catalogue, fetched before each build: the registry
+// The community store's content, fetched before each build: the registry
 // (STORE_REGISTRY_URL, the official one by default), then each source's index.
-// Written to public/store.json, the merged catalogue, which the /store page
-// loads in the browser. QuizDock instances do not read it:
+// Written to public/store.json, every source's quizzes in one file. QuizDock instances do not read it:
 // they read the registry, which stays as fresh as the authors' releases.
 // A source that cannot be read is listed as unavailable, and a registry that
-// cannot be read gives an empty catalogue: the build never fails on the store.
+// cannot be read gives an empty store: the build never fails on the store.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const REGISTRY =
@@ -27,8 +26,8 @@ const https = (v) => typeof v === 'string' && v.length <= 2048 && v.startsWith('
 const text = (v, max = 200) => typeof v === 'string' && v.length > 0 && v.length <= max;
 const count = (v) => (Number.isInteger(v) && v >= 0 ? v : null);
 
-const catalogue = {
-  format: 'quizdock/catalogue',
+const store = {
+  format: 'quizdock/store',
   version: 1,
   generatedAt: new Date().toISOString(),
   registry: REGISTRY,
@@ -58,7 +57,7 @@ try {
         homepage: https(index.source.homepage) ? index.source.homepage : null,
         issues: https(index.source.issues) ? index.source.issues : null,
       };
-      catalogue.sources.push(source);
+      store.sources.push(source);
       for (const quiz of (Array.isArray(index.quizzes) ? index.quizzes : []).slice(0, 500)) {
         if (
           !text(quiz?.slug) ||
@@ -68,7 +67,7 @@ try {
           !LICENSES.includes(quiz.license)
         )
           continue;
-        catalogue.quizzes.push({
+        store.quizzes.push({
           id: quiz.id,
           slug: quiz.slug,
           title: quiz.title,
@@ -90,14 +89,14 @@ try {
       }
     } catch (err) {
       console.warn(`store data: source ${entry.index} unreadable (${err.message})`);
-      catalogue.unavailable.push(entry.index);
+      store.unavailable.push(entry.index);
     }
   }
 } catch (err) {
-  console.warn(`store data: registry ${REGISTRY} unreadable (${err.message}), empty catalogue`);
-  catalogue.unavailable.push(REGISTRY);
+  console.warn(`store data: registry ${REGISTRY} unreadable (${err.message}), empty store`);
+  store.unavailable.push(REGISTRY);
 }
-catalogue.quizzes.sort((a, b) => a.title.localeCompare(b.title, 'en'));
+store.quizzes.sort((a, b) => a.title.localeCompare(b.title, 'en'));
 mkdirSync('public', { recursive: true });
-writeFileSync('public/store.json', JSON.stringify(catalogue));
-console.log(`store data: ${catalogue.quizzes.length} quizzes from ${catalogue.sources.length} sources`);
+writeFileSync('public/store.json', JSON.stringify(store));
+console.log(`store data: ${store.quizzes.length} quizzes from ${store.sources.length} sources`);
