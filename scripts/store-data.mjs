@@ -79,6 +79,7 @@ try {
           questionCount: count(quiz.questionCount),
           bundleVersion: count(quiz.bundleVersion),
           url: quiz.url,
+          preview: https(quiz.preview) ? quiz.preview : null,
           sha256: text(quiz.sha256, 64) ? quiz.sha256 : null,
           size: count(quiz.size),
           updatedAt: text(quiz.updatedAt, 40) ? quiz.updatedAt : null,
