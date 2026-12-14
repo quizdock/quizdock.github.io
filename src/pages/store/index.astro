@@ -3,6 +3,21 @@ import Page from '../../layouts/Page.astro';
 const REGISTRY = 'https://raw.githubusercontent.com/quizdock/quizdock-store/main/registry.json';
 const TEMPLATE = 'https://github.com/quizdock/quizdock-store-collection';
 const GUIDE = 'https://github.com/quizdock/quizdock-store/blob/main/CONTRIBUTING.md';
+const REGISTRY_EXAMPLE = JSON.stringify(
+  {
+    format: 'quizdock/registry',
+    version: 1,
+    sources: [
+      {
+        host: 'github.com',
+        vendor: 'alice',
+        index: 'https://github.com/alice/quizdock-store-collection/releases/download/quizzes/index.json',
+      },
+    ],
+  },
+  null,
+  2,
+);
 const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template=register.yml';
 ---
 
@@ -35,6 +50,104 @@ const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template
         Without that setting, a quiz still installs by hand: download its zip from its collection's release, then
         import it from <b>My quizzes</b> like any exported quiz.
       </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>Run your own store</h2>
+      <p>
+        The official store is one registry among others. A store is a small file, <code>registry.json</code>, that
+        lists collections; publish your own and any instance that knows its address lists your collections, next to
+        ours or instead of ours.
+      </p>
+      <pre class="code"><code>{REGISTRY_EXAMPLE}</code></pre>
+      <p>
+        Each <code>index</code> is the <code>index.json</code> a collection publishes with its quizzes; the
+        <a href={TEMPLATE} target="_blank" rel="noopener">collection template</a> builds it for you on GitHub.
+      </p>
+      <p>
+        A store you keep to yourself, to your organisation or to your customers is yours to run: who gets its
+        address, and on what terms, is your decision and your responsibility. QuizDock asks one thing of its quizzes:
+        that each carries one of the open licences the store format knows (CC0, CC BY, CC BY-SA).
+      </p>
+
+      <h3>Point an instance at it</h3>
+      <p>Three variables of the server's <code>.env</code> decide what an instance reads.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Variable</th><th>What it does</th><th>Default</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>QUIZ_STORE_URL</code></td>
+            <td>
+              The registries the instance lists, up to five, separated by commas. Empty, the instance makes no
+              request to any store.
+            </td>
+            <td>empty</td>
+          </tr>
+          <tr>
+            <td><code>QUIZ_STORE_HOSTS</code></td>
+            <td>
+              The other hosts downloads may come from or be redirected to. A registry's own host is always allowed.
+            </td>
+            <td><code>github.com</code>, <code>release-assets.githubusercontent.com</code></td>
+          </tr>
+          <tr>
+            <td><code>QUIZ_STORE_PRIVATE_HOSTS</code></td>
+            <td>The hosts of a store on your own network. See below.</td>
+            <td>empty</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>The official store and one of your own, side by side:</p>
+      <pre class="code"><code>QUIZ_STORE_URL={REGISTRY},https://quizzes.example.org/registry.json</code></pre>
+
+      <h3>A store on your own network</h3>
+      <p>
+        By default the server reads a store only over HTTPS, on the standard port, from a public address: a registry
+        or an index cannot send it to read machines of your network. That rule also refuses the store you host
+        yourself, on a forge next to the instance. <code>QUIZ_STORE_PRIVATE_HOSTS</code> names the hosts you vouch
+        for:
+      </p>
+      <pre class="code"><code>QUIZ_STORE_URL=http://gitea.lan:3000/you/store/raw/branch/main/registry.json
+QUIZ_STORE_PRIVATE_HOSTS=gitea.lan</code></pre>
+      <p>For the hosts listed there, and only for them:</p>
+      <ul>
+        <li>the address may be private (<code>192.168.x.x</code>, <code>10.x.x.x</code>, a Docker network);</li>
+        <li>plain HTTP is accepted as well as HTTPS;</li>
+        <li>any port is accepted;</li>
+        <li>downloads are allowed without listing the host in <code>QUIZ_STORE_HOSTS</code>.</li>
+      </ul>
+      <p>What does not change, for these hosts as for every other:</p>
+      <ul>
+        <li>an address carrying a user name or a password is refused, and the server sends no credentials;</li>
+        <li>a quiz is downloaded only from the directory of the index that lists it;</li>
+        <li>a public host can never redirect the server to one of your private hosts;</li>
+        <li>size limits and the checksum of each quiz are verified before anything is imported.</li>
+      </ul>
+      <p>Good to know:</p>
+      <ul>
+        <li>
+          Write exact host names, separated by commas, as they appear in the addresses: <code>gitea.lan</code>, not
+          <code>*.lan</code> and not a URL.
+        </li>
+        <li>
+          The variable is read from <code>.env</code> at start-up and cannot be changed from the administration:
+          restart the server after editing it. The server reads whatever these hosts serve, so the choice belongs
+          to whoever runs the instance.
+        </li>
+        <li>
+          Over HTTPS the certificate must be one the server recognises. With a self-signed certificate, use plain
+          HTTP on your network or install a recognised certificate.
+        </li>
+        <li>The instance and the forge must reach each other: on Docker, put them on a common network.</li>
+      </ul>
     </div>
   </section>
 
