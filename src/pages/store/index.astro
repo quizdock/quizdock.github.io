@@ -24,13 +24,18 @@ const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template
 
 <Page
   title="Community store"
-  description="Quiz templates shared by QuizDock authors under an open licence: browse them from your instance, take a copy, publish your own."
+  description="Quizzes shared by QuizDock authors under an open licence: browse them from your instance, take a copy, publish your own."
 >
   <section class="page-hero">
+    <span class="pill">Submissions open soon</span>
     <h1>Build your own. Join ours. Keep it alive.</h1>
     <p class="lede">
       The store is where QuizDock grows beyond its code: publish your quizzes and themes from your own collection,
       take what others shared, and help the project live.
+    </p>
+    <p>
+      The guide is ready: build your collection and publish your first quizzes now, then register it as soon as
+      submissions open.
     </p>
   </section>
 
@@ -38,7 +43,7 @@ const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template
     <div class="prose">
       <h2>Take a quiz from your instance</h2>
       <p>
-        An instance lists the store under <b>Templates → Community quizzes</b> once whoever runs it turns it on,
+        An instance lists the store under <b>Community quizzes</b> once whoever runs it turns it on,
         with one line in the server's <code>.env</code>:
       </p>
       <pre class="code"><code>QUIZ_STORE_URL={REGISTRY}</code></pre>
@@ -170,8 +175,9 @@ QUIZ_STORE_PRIVATE_HOSTS=gitea.lan</code></pre>
           your collection's <code>quizzes</code> folder.
         </li>
         <li>
-          Once it is published, <a href={REGISTER} target="_blank" rel="noopener">register your collection</a>,
-          once: a maintainer reviews it, then it appears here.
+          Once it is published, and as soon as submissions open,
+          <a href={REGISTER} target="_blank" rel="noopener">register your collection</a>, once: a maintainer reviews
+          it, then its quizzes reach every instance that reads the store.
         </li>
       </ol>
       <p>The full guide: <a href={GUIDE} target="_blank" rel="noopener">publish your quizzes and themes</a>.</p>
