@@ -27,12 +27,12 @@ Most problems in a lobby come from the network address, the browser's audio poli
 |---|---|---|
 | No audio on the big screen | The browser allows audio only after a click in the projection window. | Click in the projection window and choose **Turn audio on**. See [No audio](#no-audio). |
 | "Video started without audio (blocked by the browser)" | The same browser rule. | Click once in the projection window. |
-| The console is silent | On purpose: the projection plays the audio. | Use **Hear "{name}" (here only)** in **Lobby audio** to check an effect. |
+| The console is silent | On purpose: the projection plays the audio. | Use **Hear "{name}" (here only)** in **Lobby settings** → **Sound effects** to check an effect. |
 | "Loading the question’s media" lasts | Some devices are still loading the media. | Wait (10 seconds at most by default) or choose **Start anyway**. |
 | "Your answer arrived too late: it is not counted." | The answer reached the server after the question closed (end of time plus 0.3 seconds). | Nothing to fix: late answers score 0. |
 | "Too early: the answers were not open yet. Answer again." | The player answered during the reading time. | Answer again once the answers open. |
 | "Quiz paused — host disconnected." | Your console lost the connection. | Reopen the lobby with **Resume** in **Open lobbies** within 2 minutes. |
-| Phones show no video | Phones on site play a question's video only when its audio reaches **Every device**: otherwise the big screen does. | Players who cannot see the big screen choose **Remote** when they join. |
+| Phones show no video | Phones on site play a question's video only when the lobby's **Who hears the audio** is **Every device**: otherwise the big screen does. | Players who cannot see the big screen choose **Remote** when they join. |
 
 ## Editing and presenting
 
@@ -44,7 +44,7 @@ Most problems in a lobby come from the network address, the browser's audio poli
 | "Someone saved at the same time. Try again." | Two saves arrived together. | Save again. |
 | "The host seat is held by someone else: you can only join lobbies as a participant." | Local mode: another person holds the seat. | Wait for the seat to expire, ask the holder to release it, or ask an administrator to free it. |
 | "This name does not hold the seat: only its holder signs back in." | The name typed is not the seat holder's. | Type the exact name used to take the seat. |
-| "Host role required." | OIDC mode: your account has no host role. | Ask whoever runs your instance for the **Host** role. |
+| "Host role required." | OIDC mode: your account has no host role. | Ask whoever runs your instance for the **Quiz host** role. |
 
 ## Importing
 
@@ -70,8 +70,8 @@ The invitation address cannot change once the quiz has started. If no local addr
 ## No audio
 
 1. Click once anywhere in the projection window, and choose **Turn audio on** if it shows. The click must be in that window, not in the console.
-2. Open **Lobby audio** and check that **Projection audio** is on (the console shows **Lobby muted** when it is off) and that the **Media** level is up.
-3. Check the question's **Who hears this audio**, and the lobby's **Who hears the audio in this quiz**.
+2. Open **Lobby settings** → **Audio** and check that **Projection audio** is on (the console shows **Lobby muted** when it is off) and that the **Media** level is up.
+3. Check the lobby's **Who hears the audio**, in the same tab.
 4. Check the computer's volume and its audio output (HDMI, speakers).
 5. Use Chrome or Edge for the projection.
 

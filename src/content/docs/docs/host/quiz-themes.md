@@ -53,8 +53,8 @@ A theme stores only what it changes. The rest follows the shipped theme it comes
 | **Answers** | The colour of each of the eight answers, and its icon: **Icon…** picks one from the bank (animals, food, sports, seasons…, with a search), **Choose a set of eight…** gives all eight at once, **Upload an SVG…** takes your own (square, single colour). **Marked by**: **Icons**, **Letters A–H** or **Numbers 1–8**. Text and icons on the answers are always white. |
 | **Accent** | The standings' bars, the "ready" and "you" marks. |
 | **Font** | One of the shipped fonts, or **Import a font (.woff2)…** with its licence (OFL 1.1, CC0, CC BY or CC BY-SA). |
-| **Effects** | **Answer received**, **Last seconds**, **Countdown** and **Time up**: built-in or an effect of the theme. An effect you pick for the lobby in **Lobby audio** still wins. |
-| **Motion** | **Standard**, **Sober**, **Dynamic** or **Festive**, and confetti for the players who found the answer. The lobby's **Animations** switch and a device's reduced motion always win. |
+| **Effects** | **Question start**, **Answer received**, **Countdown** and **Time's up**: built-in or an effect of the theme. An effect you pick for the lobby in **Lobby settings** still wins. |
+| **Motion** | **Standard**, **Sober**, **Dynamic** or **Festive**, and confetti for the players who found the answer. The lobby's **Animated transitions** switch and a device's reduced motion always win. |
 | **Licence** | **No licence**, CC0, CC BY or CC BY-SA: the terms others may reuse the theme under. You must hold the rights to its pictures, icons, effects and font. |
 
 The preview beside the editor shows the projection and the phone, or one of them, at four moments: **Lobby**, **Question**, **Answer** and **Podium**.

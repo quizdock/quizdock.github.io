@@ -20,6 +20,8 @@ In the lobby, the invitation fills the centre of the console. Once the quiz has 
 
 The direct link has the form `https://your-instance/join/123456`: it opens the lobby with the PIN already filled in.
 
+When the lobby is listed, players can also join it from the home page, under **Open lobbies**, in one click. See [Start a lobby](/docs/host/start-a-room/#listed-on-the-home-page).
+
 ## The invitation address
 
 The QR code, the link and the "Join at" line all point at the **Invitation address**. It must be an address the players' phones can reach. Choose it in the lobby, before the quiz starts (it is fixed once the game begins):

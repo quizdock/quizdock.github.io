@@ -11,7 +11,7 @@ A selection is a named list of quizzes, in order, to present into a lobby in one
 
 **Quizzes** has a **Selections** tab, next to **My quizzes**, **Templates** and **Themes**. It lists your selections and those other hosts share with you, as cards or a list. **Search the selections**, **Owner** (once another host shares one with you) and **Sort by** narrow and order it.
 
-Each selection shows its first quizzes, its number of quizzes ("3 quizzes · 2 playable" when some cannot be played), and its owner when it is another host's. A selection you share carries **Shared**. Its main action is **Present**. On yours, **⋮** holds **Delete**: its quizzes and the results of its launches stay. On another host's, **Create a selection from this** sits next to **Present**.
+Each selection shows its first quizzes, its number of quizzes ("3 quizzes · 2 playable" when some cannot be played), and its owner when it is another host's. A selection you share carries **Shared**. Its main action is **Present**. On yours, **⋮** holds **Delete**: its quizzes and the results of its launches stay. On another host's, **Create a selection** sits next to **Present**.
 
 ## Make a selection
 
@@ -60,7 +60,7 @@ The selection's page lists its **Launches**, newest first: each lobby you opened
 Under **Sharing**, tick **Share with the instance’s other hosts**. They see it among their selections, read-only, and can:
 
 - **Present** it: they play the quizzes they may read, and each one shared with them is played keeping nothing (see [Templates and community](/docs/host/templates-and-community/#present-a-quiz-another-host-shares));
-- **Create a selection from this**: their own selection, on the same quizzes. It copies none of them, and nothing links the two afterwards.
+- **Create a selection**: their own selection, on the same quizzes. It copies none of them, and nothing links the two afterwards.
 
 Sharing a selection does not share its quizzes: you share each one in its own settings. **Sharing** says how many of its quizzes are not shared: the other hosts do not see them. A selection none of whose quizzes they may read does not show to them at all.
 

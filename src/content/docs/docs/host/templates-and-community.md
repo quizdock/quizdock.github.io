@@ -11,16 +11,16 @@ You do not have to start from a blank quiz. Your instance has a catalogue of tem
 
 | | Who sees it | What they get |
 |---|---|---|
-| **Share with the instance’s other hosts** (quiz settings) | The other hosts of your instance, in their quiz list | Your quiz itself, read-only. They can present it without keeping results, or choose **Create a quiz from this** to get a copy. |
+| **Share with the instance’s other hosts** (quiz settings) | The other hosts of your instance, in their quiz list | Your quiz itself, read-only. They can present it without keeping results, or choose **Create a quiz** to get a copy. |
 | **Offer as a template** | Every host of your instance, in **Templates** | A copy in the catalogue, to take independent copies from. |
 | **Export for publication** | Anyone, once you publish the file in the community store | A file checked against what the community store accepts. |
 
 ## Present a quiz another host shares
 
-A quiz another host shares shows in your quiz list, read-only, with its owner's name. You can present it as it is, without a copy of your own. It must be ready, with at least one question. Choose **Present without keeping results**:
+A quiz another host shares shows in your quiz list, read-only, with its owner's name. You can present it as it is, without a copy of your own. It must be ready, with at least one question. Choose **Present**:
 
 - on its card in the quiz list;
-- in its read-only view, where it is the main action, next to **Create a quiz from this**;
+- in its read-only view, where it is the main action, next to **Create a quiz**;
 - or pick it in a lobby's quiz picker (**Choose the quiz**, **Change quiz**), where it is marked "by {name}, nothing kept".
 
 Nothing of such a game is kept: no session in **History** or **Sessions**, no results, no answers. In the lobby, **Record all answers** and **Personalised tracking** are greyed: "Another host’s quiz, presented as it is: nothing of it is kept." No **Archive this quiz's results** is offered when it ends. The players' notice says "Nothing of this quiz is recorded: neither your taking part nor your answers." In a lobby, the quiz counts in the live lobby standings while the lobby is open.
@@ -29,7 +29,7 @@ Ratings still reach the quiz: its owner reads them in **Reviews**, as **Anonymou
 
 The owner may edit, unshare or delete the quiz meanwhile: a game in progress plays to its end, as the quiz was when it started. Once the quiz is no longer shared or ready, it cannot be presented again.
 
-To keep the results, choose **Create a quiz from this** first, and present your copy.
+To keep the results, choose **Create a quiz** first, and present your copy.
 
 ## Take a template
 
@@ -44,7 +44,7 @@ You get an independent copy in **My quizzes**, as a new draft with its own media
 ## Offer a quiz as a template
 
 1. Mark the quiz ready (**Publish (ready)**).
-2. In its settings, under **Language & sharing**, choose a **Licence** (CC0, CC BY 4.0 or CC BY-SA 4.0). A template is meant to be reused, so the licence is required: it travels with every copy. Set the **Language** and a few **Tags** too, so that other hosts find it.
+2. In its settings, under **Sharing**, choose a **Licence** (CC0, CC BY 4.0 or CC BY-SA 4.0). A template is meant to be reused, so the licence is required: it travels with every copy. Add a few **Tags**, and check the quiz's **Language**, so that other hosts find it.
 3. In **More**, choose **Offer as a template**, then confirm.
 
 The editor confirms with "Offered as a template (revision 1)." Other hosts take their own copies and change them as they please; your quiz is never modified by what they do. Offering it again later replaces the catalogue entry with the new version and raises its revision.

@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-QuizDock has eight question types. Pick one in the question form's **Type** field. This page says what each asks of the players, what you fill in, and how it is scored. The points themselves are on [Scoring](/docs/host/scoring/).
+QuizDock has eight question types. Pick one under **Type** when you choose **Add a step**, or later with **Change…** next to the question's type. This page says what each asks of the players, what you fill in, and how it is scored. The points themselves are on [Scoring](/docs/host/scoring/).
 
 ## Summary
 

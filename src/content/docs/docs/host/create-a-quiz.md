@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-A quiz is a list of questions and slides, played in order. This page covers the editor as a whole: the quiz's settings, the list, the question form, the preview and the status that decides whether a quiz can be played.
+A quiz is a list of steps, questions and slides, played in order. This page covers the editor as a whole: the quiz's settings, the list of steps, the question form, the preview and the status that decides whether a quiz can be played.
 
 ## Create the quiz
 
@@ -21,36 +21,44 @@ In **Quizzes → My quizzes**, **New quiz** offers:
 
 A blank draft is not a blank page: it opens with an intro slide that shows `{title}` and `{description}` on a random gradient, followed by a first multiple-choice question. The intro follows the quiz as you rename it.
 
-The editor header holds the title (edit it in place), the status, **Preview** and **More**. **More** opens **History**, **Export**, **Export for publication**, **Offer as a template** (once the quiz is ready), **Archive** and **Delete quiz**.
+The editor header holds the title (edit it in place), the status with the button that changes it (**Publish (ready)**, **Back to draft** or **Restore**), **Present** and **More** (⋮). **More** opens **History**, **Export**, **Export for publication**, **Offer as a template** (once the quiz is ready), **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
 
 ## Settings
 
-- **Title** and **Description**.
-- **Audio**:
-  - **Pause after a media**: when a question's audio or video lasts longer than its timer, the question is stretched to the end of the media plus this pause, so nothing is cut mid-play. 1 second by default.
-  - **Audio levelling**: the level every audio and video is brought to at playback: **Loud (−14 LUFS, streaming)**, **Balanced (−16 LUFS)** (the default) or **Calm (−23 LUFS, broadcast)**. The files are not changed.
-  - **Who hears the audio**: **Projection only**, **Projection and remote participants** (the default) or **Every device**. See [Audio and projection](/docs/host/sound-and-projection/).
-- **Language & sharing**:
-  - **Language**: the language the quiz is written in. The participants' screens follow it, unless the lobby picks another; a new true or false question starts with **True** and **False** in it.
+Next to the description, the quiz's settings are read at a glance. Each one opens **Quiz settings** on its tab:
+
+- **Player feedback**: **Allow player feedback** offers a rating panel (1 to 5 stars and an optional comment) at the end of the quiz, every time it is played. It is on for a new quiz. Once reviews come in, **See all {n} reviews** opens them.
+- **Theme**: the quiz's look on the big screen and the phones. See [Quiz themes](/docs/host/quiz-themes/).
+- **Audio**: **Pause after a media**. When a question's audio or video lasts longer than its timer, the question is stretched to the end of the media plus this pause, so nothing is cut mid-play. 1 second by default. The sound level and who hears the audio are the lobby's; see [Audio and projection](/docs/host/sound-and-projection/).
+- **Language**: the language the quiz is written in. The participants' screens follow it, unless the lobby picks another; a new true or false question starts with **True** and **False** in it.
+- **Sharing**:
+  - **Share with the instance’s other hosts**: they see the quiz in their list, read-only. They can present it without keeping results, or create their own copy. Unchecked, it stays yours alone. See [Templates and community](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
   - **Licence**: **CC0 — no conditions**, **CC BY 4.0 — credit the author** or **CC BY-SA 4.0 — credit, share alike**. Required to offer the quiz as a template.
   - **Tags**: up to 5 keywords. Press Enter to add one.
-  - **Share with the instance’s other hosts**: they see the quiz in their list, read-only. They can present it without keeping results, or **Create a quiz from this** to get their own copy. Unchecked, it stays yours alone. See [Templates and community](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
-- **Theme**: the quiz's look on the big screen and the phones. See [Quiz themes](/docs/host/quiz-themes/).
-- **Allow player feedback**: a rating panel (1 to 5 stars and an optional comment) is offered at the end of the quiz, every time it is played. It is on for a new quiz. Once reviews come in, **See all {n} reviews** opens them.
 
 ## The quiz's flow
 
 Above the list, **The quiz's flow** draws every step on one line: questions and slides in order, each box as long as the step lasts in automatic mode (**To scale**), or all the same width (**One box per step**). Its header gives the estimated length (**≈ 5 min 44 s in auto mode**) and how many questions and slides the quiz holds. A box shows the step's media and hint at a glance; click it to open the step.
 
-## The list of questions and slides
+## The editor's columns
 
-Choose **Add** for a question or **Add a slide** for a slide. Reorder by dragging an item, or with **Move up** and **Move down**. An item that is not complete yet is marked **Unfinished**. A slide is listed by its first heading, its variables filled: the intro slide reads as the quiz's title.
+On a wide screen the editor shows three columns: the list of steps on the left, the open step's **Preview** and **Timeline** in the centre, and its fields on the right. The fields have two tabs: the step's own (**Question** or **Slide**) and **Element**, the settings of the element picked on the timeline or in the preview. Click a part of the preview, such as the question, an answer or the picture, and the form goes to the field that writes it. On a narrower screen the same parts stack in one column.
+
+## The list of steps
+
+**Add a step** opens one dialog, in three parts:
+
+1. **Type**: one of the eight [question types](/docs/host/question-types/), or **Slide**.
+2. **Layout**: for a question, where its picture or video goes against the text; for a slide, one of the [slide layouts](/docs/host/slides/#layouts).
+3. **Text, optional, editable later**: the question and its explanation, or the slide's texts.
+
+**Create the step** adds it and opens it. Reorder the list by dragging an item, or with **Move up** and **Move down**. An item that is not complete yet is marked **Unfinished**. A slide is listed by its first heading, its variables filled: the intro slide reads as the quiz's title. The list folds into a narrow rail to give the step more room.
 
 ## The question form
 
 Every question has:
 
-- **Type**: one of the eight [question types](/docs/host/question-types/). Changing the type clears the right answers: tick them again under the new rules.
+- **Type**: one of the eight [question types](/docs/host/question-types/), set when the question is added. **Change…** picks another. Changing the type clears the right answers: tick them again under the new rules.
 - **Question**: up to 1000 characters. See [The text fields](#the-text-fields) below.
 - The answers, as the type asks for them: **Answer choices**, up to 500 characters each, at most 8.
 - **Points**: **Standard**, **Double** or **Fixed (no speed bonus)**. **Scoring** appears for the types that offer a variant. See [Scoring](/docs/host/scoring/).
@@ -61,7 +69,7 @@ Every question has:
 
 Under the question, the **Timeline** lays out what happens while it shows, drawn to scale, on three rows: **Flow** (reading, answers, the right answer shown), the **Picture channel** and the **Sound channel**. **Timeline** and **List** switch between the drawing and a table of the same elements.
 
-**Add an element** (the **+**) offers what the question can still take:
+**Add an element** offers what the question can still take:
 
 | Element | What it does |
 |---|---|
@@ -71,12 +79,13 @@ Under the question, the **Timeline** lays out what happens while it shows, drawn
 | **Progressive reveal** | The picture sharpens while the room answers. Needs a picture. |
 | **Explanation** | Shown with the right answer, up to 2000 characters. Not for a poll. |
 | **Hint** | A clue during the question, for part of its points. See [Hints](/docs/host/hints/). |
+| **50:50** | Strikes wrong answers during the question, for part of its points. See [Hints](/docs/host/hints/#5050). |
 
-A question has a picture or a video, not both, and one audio at most; a video carries its own sound. Click an element to set it, or remove it with **Remove this element**.
+A question has a picture or a video, not both, and one audio at most; a video carries its own sound. Click an element to set it in the **Element** tab, or remove it with **Remove this element**.
 
 Click the **Flow** row for **The question's flow**: **Minimum duration (s)**, 5 to 240 seconds, 20 by default — a longer media stretches the question to its end plus the quiz's pause — and **Answer shown for (s)**, 1 to 300 seconds, in automatic mode only (empty: the instance's setting, shown as "auto (5 s)"). With a media, **Start the timer when the media ends** lets everyone hear or watch it before answering.
 
-**Layout** places the picture or video against the text on the big screen: **Below the text**, **Above the text**, **Left of the text**, **Right of the text**, **Behind the text** or **Media alone** (the host reads the question out). **Back to the defaults** resets the timeline to the type's defaults, and **Remove every media** empties it; both ask first.
+**Layout** places the picture or video against the text on the big screen: **Below the text**, **Above the text**, **Left of the text**, **Right of the text**, **Behind the text** or **Media alone** (the host reads the question out). **Reset** ("Back to the defaults: {type}") puts the timeline back to the type's defaults, and **Clear all** takes every element off the step: its media, its hint, its 50:50 and its explanation. Both ask first.
 
 ### The text fields
 
@@ -86,11 +95,11 @@ The question and a slide's headings and texts take **variables**: `{…}` in the
 
 Save a question with **Save** (**Add** for a new one), or with Cmd+S (macOS) or Ctrl+S from any of its fields: the form stays open. Leaving a question with unsaved changes asks first, and offers to save it on the way (**Save and continue**, **Save and close**).
 
-At the top of the question form, a folded **Preview** shows the question as it is being written, on the **Projection** or a **Phone**, with **Show the answer**. It stays open or folded from one question to the next. **Pin** keeps it at the top while the form scrolls; **Unpin** releases it.
+The step's **Preview** shows it as it is being written, on the **Projection** or a **Phone**. For a question, **Moment of the question** picks what it shows: **Reading**, **Answers**, **Hint**, **50:50** or **Answer**. On a narrow screen the preview folds, and **Pin** keeps it at the top while the form scrolls; **Unpin** releases it.
 
 ## Preview
 
-**Preview** in the header opens the quiz in a new tab, as players and the big screen will see it. Choose the **Device** (**Projection** or **Phone**), step with **Previous** and **Next**, use **Show the answer** and **Fullscreen**. **Credits** lists the credits of the quiz's media.
+**Preview**, in a quiz's menu (⋮) in **My quizzes**, opens the quiz in a new tab, as players and the big screen will see it. Choose the **Device** (**Projection** or **Phone**), step with **Previous** and **Next**, use **Show the answer** and **Fullscreen**. **Credits** lists the credits of the quiz's media.
 
 ## Draft, ready, archived
 
@@ -124,4 +133,4 @@ If two saves arrive at the same time, the second gets **Someone saved at the sam
 
 ### Can I keep every answer of every participant?
 
-Yes, on request. A ready quiz offers **Full answer capture the next time it is played**, and the lobby offers the same choice as **Record all answers**. It keeps personal data: inform the participants. See [Reports and history](/docs/host/reports-and-history/).
+Yes, on request: turn on **Record all answers** in the lobby, before the quiz starts. It keeps personal data: inform the participants. See [Reports and history](/docs/host/reports-and-history/).

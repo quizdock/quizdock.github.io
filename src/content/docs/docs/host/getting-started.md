@@ -28,7 +28,7 @@ While you hold the seat, its remaining time shows next to your name. You can **E
 
 ### OIDC mode: sign in with your organisation
 
-In OIDC mode, choose **Sign in** and sign in with your organisation's identity provider. To create and present quizzes, your account needs the **Host** role. There is no seat: any number of hosts can work at the same time.
+In OIDC mode, choose **Sign in** and sign in with your organisation's identity provider. To create and present quizzes, your account needs the **Quiz host** role. There is no seat: any number of hosts can work at the same time.
 
 The role comes from your identity provider, or an administrator of the instance grants it. If you sign in and cannot create a quiz, ask whoever runs your instance for the host role. Participants also sign in before joining, unless the instance allows open access and you choose it when you launch the lobby (see [Start a lobby](/docs/host/start-a-room/)).
 
@@ -39,10 +39,10 @@ The role comes from your identity provider, or an administrator of the instance 
 | Role | What it lets you do |
 |---|---|
 | **Participant** | Join lobbies with a PIN. |
-| **Host** | Your own bank: create, edit and present quizzes, and offer templates. |
+| **Quiz host** | Your own bank: create, edit and present quizzes, and offer templates. |
 | **Manager** | Read the whole instance and administer it. |
 
-Managing is not hosting: a manager without the **Host** role cannot create, edit or present quizzes. A role cannot be changed from **My account**; see [Accounts and roles](/docs/admin/accounts-and-roles/) for how administrators grant them.
+Managing is not hosting: a manager without the **Quiz host** role cannot create, edit or present quizzes. A role cannot be changed from **My account**; see [Accounts and roles](/docs/admin/accounts-and-roles/) for how administrators grant them.
 
 The top bar shows **Quizzes** (with its tabs **My quizzes**, **Selections**, **Templates** and **Themes**), **Sessions** and **Administration** (for managers only). Your name, at its right, opens the account menu: **Appearance**, **Language**, **My account** and **Log out**. See [Language and appearance](/docs/host/language-and-appearance/).
 
@@ -82,4 +82,4 @@ Not without a passphrase: anyone who types the seat holder's name gets the seat.
 
 ### Why can't I present, even though I can see the administration?
 
-The **Manager** role administers the instance; it does not include hosting. Ask for the **Host** role as well.
+The **Manager** role administers the instance; it does not include hosting. Ask for the **Quiz host** role as well.
