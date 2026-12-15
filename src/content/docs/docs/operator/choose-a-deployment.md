@@ -22,7 +22,7 @@ The first two run in **local mode** (`AUTH_MODE=none`), the last two in **OIDC m
 
 - **You want to see it work in five minutes:** standalone. Or try the [live demo](https://quizdock-standalone.onrender.com) first, without installing anything.
 - **One person presents at a time, on a network you trust:** Compose in local mode. The host seat is taken by typing a name, and anyone who types the same name gets it back unless its holder locked it with a passphrase.
-- **Several hosts, each with their own quiz bank, or an instance reachable from the Internet:** OIDC mode, with your provider or the bundled Keycloak or Authentik.
+- **Several hosts, each with their own quiz bank, or an instance reachable from the Internet:** OIDC mode, with your provider or the bundled Keycloak or Authentik. The one-click [Render instance](/docs/try/) is the exception: a trial reachable from the Internet in local mode, its host seat locked with a passphrase.
 - **Hundreds of players at once:** a Compose setup. The measured figures and their conditions are in [Sizing](/docs/operator/sizing/).
 
 ## What every setup shares
@@ -36,13 +36,14 @@ The first two run in **local mode** (`AUTH_MODE=none`), the last two in **OIDC m
 
 | Tag | What it is |
 |---|---|
-| `X.Y.Z` (for example `0.13.0`) | One release of the application image. Pin this in production. |
+| `X.Y.Z` (for example `0.20.1`) | One release of the application image. Pin this in production. |
 | `X.Y` | The latest patch of that minor release. |
 | `latest` | The latest release. |
 | `standalone` | The latest release of the all-in-one image. |
 | `standalone-X.Y.Z` | One release of the all-in-one image. |
+| `X.Y.Z-rc.N`, `standalone-X.Y.Z-rc.N` | A release candidate, to try before the release. Never `X.Y`, `latest` or `standalone`. |
 
-Only a release publishes images: there is no nightly tag.
+Only a release publishes a new version: there is no nightly tag. The all-in-one image of the latest release, `standalone` and its `standalone-X.Y.Z`, is also rebuilt every Monday with Debian's security updates.
 
 ## The standalone image, in detail
 

@@ -34,16 +34,16 @@ The database migrations run offline too: the image carries everything they need.
 This is standard Docker, not a QuizDock tool: `docker save` writes images to a file, `docker load` reads them back. Any other way your organisation moves images into an isolated network (a private registry, for example) works the same.
 :::
 
-1. On a machine with Internet access, pull the images for the release you install, and save them to one file. For the Compose setup (replace `0.13.1` with your release):
+1. On a machine with Internet access, pull the images for the release you install, and save them to one file. For the Compose setup (replace `0.20.1` with your release):
 
    ```sh
-   docker pull fchaussin/quizdock:0.13.1
+   docker pull fchaussin/quizdock:0.20.1
    docker pull postgres:16-alpine
    docker pull redis:7-alpine
-   docker save -o quizdock-images.tar fchaussin/quizdock:0.13.1 postgres:16-alpine redis:7-alpine
+   docker save -o quizdock-images.tar fchaussin/quizdock:0.20.1 postgres:16-alpine redis:7-alpine
    ```
 
-   For the full setup, add the provider's image: `quay.io/keycloak/keycloak:26.7.5`, or `ghcr.io/goauthentik/server:2026.8.5`. For the standalone setup, the one image `fchaussin/quizdock:standalone-0.13.1` is enough. Check the exact image names and tags in the `docker-compose.prod.yml` of the release you install.
+   For the full setup, add the provider's image: `quay.io/keycloak/keycloak:26.7.5`, or `ghcr.io/goauthentik/server:2026.8.5`. For the standalone setup, the one image `fchaussin/quizdock:standalone-0.20.1` is enough. Check the exact image names and tags in the `docker-compose.prod.yml` of the release you install.
 2. Copy `quizdock-images.tar` to the server.
 3. On the server, load them:
 
@@ -53,7 +53,7 @@ This is standard Docker, not a QuizDock tool: `docker save` writes images to a f
 
 ## Bring the files in
 
-`./quizdock init` downloads the Compose files from `raw.githubusercontent.com` when they are not in the folder already. On the machine with Internet access, download these files, then copy them into the instance's folder on the server:
+`./quizdock init` downloads the Compose files from `raw.githubusercontent.com`, and stops when it cannot. On the machine with Internet access, download these files, then copy them into the instance's folder on the server:
 
 | File | For |
 |---|---|
@@ -61,16 +61,18 @@ This is standard Docker, not a QuizDock tool: `docker save` writes images to a f
 | `docker-compose.prod.yml` | Compose and full |
 | `docker-compose.full.yml` and `keycloak/realm-export.json` | Full, with Keycloak |
 | `docker-compose.authentik.yml` and `authentik/quizdock.yaml` | Full, with Authentik |
-| `env/local.env.example`, `env/oidc.env.example`, `env/full.env.example`, `env/authentik.env.example` or `env/standalone.env.example` | A commented `.env` to start from, if you do not use `init` |
+| `env/local.env.example`, `env/oidc.env.example`, `env/full.env.example`, `env/authentik.env.example` or `env/standalone.env.example` | A commented `.env` to start from: Compose and full |
 
 All of them are at `https://raw.githubusercontent.com/quizdock/quizdock/main/<file>`. Take them from the release tag you install rather than `main` when the two differ.
 
 Then, on the server, in the instance's folder:
 
-1. Pin the release you loaded: run `./quizdock init` (it finds the files and downloads nothing), then set `QUIZDOCK_TAG=0.13.1` in `.env`.
+1. Write `.env` and pin the release you loaded:
+   - Standalone: run `./quizdock init --standalone` (it downloads nothing), then set `QUIZDOCK_TAG=0.20.1` in `.env`.
+   - Compose and full: `init` cannot fetch its files offline. Copy the matching example to `.env` (`cp env/local.env.example .env`, or the OIDC, full or Authentik one), replace its passwords, set `QUIZDOCK_TAG=0.20.1`, then `chmod 600 .env`.
 2. Start it: `./quizdock up`. Docker uses the loaded images and pulls nothing.
 
-For the standalone setup, `./quizdock up` runs `standalone-<QUIZDOCK_TAG>` (here `standalone-0.13.1`; `standalone` when the tag is `latest`): the loaded image is used as it is.
+For the standalone setup, `./quizdock up` runs `standalone-<QUIZDOCK_TAG>` (here `standalone-0.20.1`; `standalone` when the tag is `latest`): the loaded image is used as it is.
 
 ## Upgrade offline
 
