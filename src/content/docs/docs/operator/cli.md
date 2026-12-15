@@ -74,7 +74,7 @@ Variables of the shell environment read by the script itself, not from `.env`:
 | Variable | Default | What it changes |
 |---|---|---|
 | `QUIZDOCK_IMAGE` | `fchaussin/quizdock` | The standalone's image name |
-| `QUIZDOCK_RAW` | the `main` branch on `raw.githubusercontent.com` | Where `init` downloads its files from |
+| `QUIZDOCK_RAW` | the release's tag on `raw.githubusercontent.com` (the latest release for `latest`, `main` when GitHub does not answer) | Where `init` and `upgrade` download their files from |
 | `QUIZDOCK_COMPOSE_FILE` | `docker-compose.prod.yml` | The Compose file |
 | `QUIZDOCK_ENV_FILE` | `.env` | The environment file |
 | `QUIZDOCK_CONTAINER` | `quizdock` | The standalone container's name |
@@ -171,7 +171,7 @@ The account must have signed in once. A grant outranks the seat and the provider
 ### Upgrade
 
 ```sh
-./quizdock upgrade 0.13.0
+./quizdock upgrade 0.20.1
 ```
 
 ## Annex: the MCP connector (experimental)

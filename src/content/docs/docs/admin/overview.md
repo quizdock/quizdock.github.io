@@ -27,7 +27,7 @@ An administrator reads everything in the three domains. Changing something depen
 |---|---|
 | `ADMIN_WEB_SCOPE` | `read` (the default): the Instance domain is shown and nothing in it can be changed. `write`: administrators may change settings of levels C2 to C4, roles and the host seat. Quizzes and media are not concerned. |
 | `ADMIN_LOCK` | A comma-separated list of variables the web never changes, whatever the scope (for example `APP_NAME,MEDIA_MAX_VIDEO_MB`). |
-| `ADMIN_TOKEN` | Local mode only (`AUTH_MODE=none`). Local mode has no accounts: whoever types an administrator's name signs in as them. So the web changes nothing in the Instance and Quizzes domains until this token is set (32 characters or more) and given in the page. The Media domain does not need it. |
+| `ADMIN_TOKEN` | Local mode only (`AUTH_MODE=none`). Local mode has no accounts: whoever types an administrator's name signs in as them, unless that name holds the host seat locked with a passphrase. So the web changes nothing in the Instance and Quizzes domains until this token is set (32 characters or more) and given in the page. The Media domain does not need it. |
 | `ADMIN_OVERRIDES` | `ignore` starts the instance on `.env` alone: every value changed from the administration is kept but not applied. See [Settings](/docs/admin/settings/#safe-mode). |
 
 In short:
@@ -70,7 +70,7 @@ An operation that destroys something (deleting a quiz or a file, purging session
 
 ## The update notice
 
-When a newer stable release of QuizDock is out, a notice appears above every page of the administration: "QuizDock X is available." It gives the version running, the new release's date, **What's new** and **Before upgrading** (from the release notes), and the command to run on the server, in the instance's folder:
+When a newer stable release of QuizDock is out, a notice appears above every page of the administration: "QuizDock X is available." It gives the version running, the new release's date, the release's short announcement when its notes open with one, **What's new** and **Before upgrading** (from the release notes), and the command to run on the server, in the instance's folder:
 
 ```sh
 ./quizdock upgrade <version>
@@ -122,7 +122,7 @@ To get a fresh token, on the server, in the instance's folder:
 ./quizdock qd setup.token
 ```
 
-A wrong token is recorded in the [audit](/docs/admin/audit/). After a hundred wrong tokens in a quarter of an hour, from all addresses together, the wizard waits; a new token lifts the wait.
+A wrong token is recorded in the [audit](/docs/admin/audit/). After 20 wrong tokens from one address, or 1,000 from all addresses together, in a quarter of an hour, the wizard waits; a new token lifts the wait.
 
 Once given, the token opens a wizard session of two hours. In OIDC mode, the wizard also needs a signed-in account, and finishing it needs the admin role (from the identity provider, or granted with `qd user:set-role`).
 
@@ -145,6 +145,7 @@ In local mode, the first administrator signs in with the name given at the **Acc
 ### Skip, reopen
 
 - An automated deployment skips the wizard with `qd setup.complete`.
+- `SETUP_WIZARD=skip` in `.env` makes a fresh instance start set up: no setup token in the log, no wizard. It suits a throwaway trial, such as the one-click Render deploy. `qd setup.reopen` still opens the wizard.
 - An instance that already had accounts when it was upgraded to a version with the wizard is considered set up.
 - Once finished, the wizard is closed for good. `qd setup.reopen` opens it again, from a shell only, with a new token.
 

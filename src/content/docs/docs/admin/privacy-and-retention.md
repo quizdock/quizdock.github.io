@@ -73,7 +73,7 @@ The fourth and fifth are for participants without an account; the last one, for 
 |---|---|
 | Archived sessions, their results and answers | 365 days after the game, then deleted when an administrator purges them (below). |
 | Statistics history | Read from the archived sessions: it shrinks when they are purged. |
-| Media nothing uses | Deleted automatically after a day ([Media](/docs/admin/media/#clean-up)). |
+| Media nothing uses | Kept until an administrator deletes them, or after a day with **Automatic clean-up** on ([Media](/docs/admin/media/#clean-up)). |
 | Quizzes, their media and feedback | Until the quiz is deleted. |
 | Accounts | Kept: there is no account deletion yet. |
 | Audit | Never deleted. |
@@ -116,6 +116,7 @@ A QuizDock server makes these requests, and no other:
 1. **The update check** (`UPDATE_CHECK`, on by default): GitHub, at most once a day. GitHub sees the server's IP address; nothing else is sent. See [Health](/docs/admin/health/#version).
 2. **The community catalogues** (`QUIZ_STORE_URL`, empty by default): the catalogues listed there, and the download hosts `QUIZ_STORE_HOSTS` adds. The services see the server's IP address; no identity, content or results are sent.
 3. **The identity provider**, in OIDC mode, which may be on your own network.
+4. **The demo's audience counter**, only on a public demo (`DEMO_MODE=true`) with `DEMO_STATS_URL` and `DEMO_STATS_TOKEN` set: page views, starts and time on page, each visitor as a hash salted for the day, and a country. No cookie; the IP address and the browser never leave the server.
 
 The browser may also load an image a quiz's text links to on the web, and a logo set by `APP_LOGO_URL`. The feedback links and the media library links are plain links the user follows.
 

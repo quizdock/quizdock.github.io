@@ -125,7 +125,7 @@ Look for the line `This instance is not set up yet. Open it in a browser and giv
 ./quizdock qd setup.token
 ```
 
-An automated deployment configured entirely in `.env` skips the wizard with `./quizdock qd setup.complete`. What the wizard sets, and what it never touches: see the [administration overview](/docs/admin/overview/).
+An automated deployment configured entirely in `.env` skips the wizard with `./quizdock qd setup.complete`. Or set `SETUP_WIZARD=skip` in `.env` before the first start: the instance then starts set up, with no token and no wizard. What the wizard sets, and what it never touches: see the [administration overview](/docs/admin/overview/).
 
 ## The full setup: first sign-in
 

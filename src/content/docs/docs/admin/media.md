@@ -1,6 +1,6 @@
 ---
 title: Media of the instance
-description: What the media volume of a QuizDock instance holds, the automatic clean-up of unused media, deleting a file for moderation, global media for every host, and the media limits.
+description: What the media volume of a QuizDock instance holds, the clean-up of unused media, deleting a file for moderation, global media for every host, and the media limits.
 sidebar:
   order: 4
 ---
@@ -31,7 +31,7 @@ The **Disk** card gives the number of files and their size, by kind (images, vid
 
 ## Clean-up
 
-Every hour, and once when the backend starts, the instance deletes the media nothing uses any more, once they are a day old. For example: an upload whose form was abandoned, a media replaced in a question, an image taken out of a text.
+Media that nothing uses any more stay on disk until an administrator deletes them. For example: an upload whose form was abandoned, a media replaced in a question, an image taken out of a text. A media counts as unused once nothing has used it for a day.
 
 A media stays as long as a quiz, a lobby being played, or an archived session still refers to it. Archived results show the questions as they were, with their media.
 
@@ -39,10 +39,11 @@ The **Clean-up** card shows:
 
 - the media used by nothing, and how many are still within their day of grace;
 - the files on disk that no media points to;
-- when the last pass ran;
-- **Run now**, to run a pass at once instead of waiting for the next one.
+- when the last clean-up ran, and whether it was automatic or done by an administrator;
+- **Review and clean up…**, which lists the media nothing uses and the files on disk with no media. Untick what to keep, then delete the rest. A media used again since the list opened is kept anyway.
+- **Automatic clean-up**, off by default: "Off: nothing is deleted until you review the list." Turned on, after a confirmation, the instance deletes every hour, without asking, the media nothing has used for a day. They are deleted for good: no copy is kept.
 
-The same pass deletes the stray files in the media folder. It touches only the names the backend gives its files.
+The clean-up deletes only the names the backend gives its files.
 
 The clean-up stops itself when the database and the volume do not match:
 
@@ -50,6 +51,8 @@ The clean-up stops itself when the database and the volume do not match:
 - "Some media have lost their file: the database looks older than the media volume (restored alone?). Stored files are kept until they match."
 
 Both usually mean that the database and the media were not restored from the same backup: see [Restore](/docs/operator/restore/).
+
+It also deletes nothing while the database holds tables or columns of a newer QuizDock release, after an older image was started on it: that data may use media this release cannot see. The application log says so (`Media sweep paused`).
 
 ## Files
 

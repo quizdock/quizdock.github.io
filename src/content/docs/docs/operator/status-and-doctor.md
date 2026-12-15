@@ -23,9 +23,9 @@ It prints:
 
 ```text
 ==> health: ok (http://localhost:18080)
-QuizDock 0.12.0
-Latest stable: 0.13.0
-  ! Update available: ./quizdock upgrade 0.13.0
+QuizDock 0.20.0
+Latest stable: 0.20.1
+  ! Update available: ./quizdock upgrade 0.20.1
 ```
 
 With `UPDATE_CHECK=false`, the last lines say `Update check off (UPDATE_CHECK=false).` When GitHub does not answer, they say the latest version is unknown. The same information is on **Administration → Health**. See [Upgrade](/docs/operator/upgrade/).
@@ -35,7 +35,7 @@ With `UPDATE_CHECK=false`, the last lines say `Update check off (UPDATE_CHECK=fa
 `GET /health` is public and answers JSON:
 
 ```json
-{ "status": "ok", "service": "quiz-dock-backend", "version": "0.13.0", "contracts": "…", "authMode": "none" }
+{ "status": "ok", "service": "quiz-dock-backend", "version": "0.20.1", "contracts": "…", "authMode": "none" }
 ```
 
 - It says the application process answers, which version it runs and in which mode. It does not check PostgreSQL or Redis: `doctor` does.

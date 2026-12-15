@@ -1,6 +1,6 @@
 ---
 title: Upgrade
-description: Upgrade QuizDock with ./quizdock upgrade — how a new release is announced, what the command does, why there is no rollback, and the notes for each version.
+description: Upgrade QuizDock with ./quizdock upgrade — how a new release is announced, what the command does, why going back is a restore, and the notes for each version.
 sidebar:
   order: 12
 ---
@@ -11,7 +11,7 @@ A new release is a new image. Its database migrations run by themselves at start
 
 With `UPDATE_CHECK=true` (the default), the instance asks GitHub at most once a day for the latest stable release:
 
-- **In the administration**, a notice above the pages says **QuizDock X.Y.Z is available.**, with the command to run, the release notes (**What's new**, **Before upgrading**) and **Hide until the next version**. It installs nothing.
+- **In the administration**, a notice above the pages says **QuizDock X.Y.Z is available.**, with the command to run, the release's short announcement when its notes open with one, the release notes (**What's new**, **Before upgrading**) and **Hide until the next version**. It installs nothing.
 - **On the server**, `./quizdock status` and `./quizdock version` print `Update available: ./quizdock upgrade X.Y.Z`.
 
 GitHub sees the server's IP address; nothing else is sent. To turn it off, set `UPDATE_CHECK=false`. See [Networking](/docs/operator/networking/#outgoing-connections).
@@ -27,7 +27,7 @@ GitHub sees the server's IP address; nothing else is sent. To turn it off, set `
 On the server, in the instance's folder:
 
 ```sh
-./quizdock upgrade 0.16.0
+./quizdock upgrade 0.20.1
 ```
 
 It:
@@ -43,13 +43,13 @@ It:
 
 Without a tag, `upgrade` pulls the tag already in `.env` again: with `latest`, that is the latest release.
 
-**Standalone:** the script pulls the standalone image of that release (`standalone-0.16.0`, or `standalone` when the tag is `latest`), then recreates the container; the data stays in the `quizdock` volume.
+**Standalone:** the script pulls the standalone image of that release (`standalone-0.20.1`, or `standalone` when the tag is `latest`), then recreates the container; the data stays in the `quizdock` volume.
 
 Check the result with `./quizdock status`, and the migrations with `./quizdock migrate:status`.
 
 ## No rollback
 
-Migrations change the database, and some convert data, not just the schema. Once a newer release's migrations have run, the database is not meant for an older image. To go back, restore the backup `upgrade` took, **database and media together**. In Compose and full, on the server, in the instance's folder:
+There is no rollback command for operators. An older release tolerates the tables and columns a newer one added, but it ignores them: what was done since the upgrade lives partly there, and some migrations convert data, not just the schema. To go back, restore the backup `upgrade` took, **database and media together**. In Compose and full, on the server, in the instance's folder:
 
 1. Set the older `QUIZDOCK_TAG` in `.env`.
 2. Restore the backup taken just before the upgrade:
@@ -69,7 +69,7 @@ On the server, in the instance's folder:
 
 ```sh
 ./quizdock backup
-# set QUIZDOCK_TAG=0.16.0 in .env, then:
+# set QUIZDOCK_TAG=0.20.1 in .env, then:
 docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 docker compose -f docker-compose.prod.yml logs migrate

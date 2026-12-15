@@ -89,7 +89,7 @@ The top of **Administration → Settings** says why the page is read-only, and e
 
 ### "Too many wrong tokens: wait a quarter of an hour."
 
-**Cause.** A hundred wrong setup tokens in a quarter of an hour, from all addresses together.
+**Cause.** 20 wrong setup tokens from one address, or 1,000 from all addresses together, in a quarter of an hour.
 
 **Fix.** Wait, or get a new token with `./quizdock qd setup.token`: it lifts the wait.
 
@@ -153,9 +153,9 @@ The top of **Administration → Settings** says why the page is read-only, and e
 
 ### The clean-up deletes nothing
 
-**Cause.** An unused media waits a day before it is deleted ("still within its day of grace"). Or the clean-up stopped itself because the database and the media volume do not match.
+**Cause.** **Automatic clean-up** is off, the default: nothing is deleted until an administrator reviews the list. Or an unused media is still within its day of grace. Or the clean-up stopped itself because the database and the media volume do not match.
 
-**Fix.** Wait for the day to pass, or read the message on the **Clean-up** card. A mismatch usually means the database and the media were not restored from the same backup: see [Restore](/docs/operator/restore/).
+**Fix.** Use **Review and clean up…** on the **Clean-up** card, or turn on **Automatic clean-up**. Otherwise wait for the day to pass, or read the message on the card. A mismatch usually means the database and the media were not restored from the same backup: see [Restore](/docs/operator/restore/).
 
 ### Uploads are refused above a few megabytes
 

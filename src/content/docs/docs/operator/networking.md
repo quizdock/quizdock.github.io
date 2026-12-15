@@ -51,12 +51,13 @@ The complete list of connections the server opens to the outside:
 | Update check, to `api.github.com` | On by default. At most once a day (once an hour after a failure), only when an administration page, `qd version` or `./quizdock status` asks | The server's IP address and a `QuizDock/<version>` user agent | `UPDATE_CHECK=false`, or the quick setup's **offline** answer |
 | Community catalogue | Off by default. Only when `QUIZ_STORE_URL` is set, to the hosts it and `QUIZ_STORE_HOSTS` allow | The server's IP address; no account, quiz or result is sent | Leave `QUIZ_STORE_URL` empty |
 | Your OpenID Connect provider | OIDC mode only: discovery, tokens, keys | What sign-in requires | It can be on your internal network |
+| The demo's audience counter, to `DEMO_STATS_URL` | Only on a public demo (`DEMO_MODE=true`) with `DEMO_STATS_URL` and `DEMO_STATS_TOKEN` set | Page views, starts and time on page, each visitor as a hash salted for the day, and a country; no IP address, no cookie | Leave `DEMO_STATS_URL` empty |
 
-Nothing else: no telemetry, no e-mail, no webhooks.
+Nothing else: no telemetry on a self-hosted instance, no e-mail, no webhooks.
 
 Outside the running server:
 
-- The `./quizdock` script downloads its files from `raw.githubusercontent.com` (at `init`), and Docker pulls the images from Docker Hub (at `up` and `upgrade`).
+- The `./quizdock` script downloads its files from `raw.githubusercontent.com` (at `init` and `upgrade`), and asks `api.github.com` for the latest release (to pick those files when the tag is `latest`, and for `status`). Docker pulls the images from Docker Hub (at `up` and `upgrade`).
 - Browsers, not the server, follow the links to free media libraries in the editor (`MEDIA_LIBRARY_LINKS`), the feedback links on the home page (`APP_FEEDBACK_URL`), and load the images a quiz's text points to on the web.
 
 A server with no Internet access at all: see [Air-gapped installation](/docs/operator/air-gapped/).

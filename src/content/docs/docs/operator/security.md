@@ -9,7 +9,7 @@ This page is for the person responsible for a QuizDock instance: what the images
 
 ## Supported versions
 
-QuizDock is in `0.x`. Security fixes go into the **latest release only**. Run a recent tag, and watch for the update notice (see [Upgrade](/docs/operator/upgrade/)). Each release rebuilds the standalone image with Debian's security updates applied at build time.
+QuizDock is in `0.x`. Security fixes go into the **latest release only**. Run a recent tag, and watch for the update notice (see [Upgrade](/docs/operator/upgrade/)). Each release builds the standalone image with Debian's security updates applied, and the latest release's standalone image is rebuilt every Monday to take in the new ones.
 
 ## Report a vulnerability
 
@@ -51,7 +51,7 @@ On every push to the development and main branches, every pull request, and ever
 
 ## What each sign-in mode protects
 
-**Local mode** (`AUTH_MODE=none`) has no accounts. The host seat is taken by typing a name, and typing the same name again gets it back, on any device: it is **not a security boundary**. Use local mode on networks you trust. Participants need only the PIN and a nickname.
+**Local mode** (`AUTH_MODE=none`) has no accounts. The host seat is taken by typing a name, and typing the same name again gets it back, on any device: it is **not a security boundary**. Use local mode on networks you trust. The holder may lock the seat with a passphrase: the name then brings them back only with it (see [Accounts and roles](/docs/admin/accounts-and-roles/#the-host-seat-local-mode)). Participants need only the PIN and a nickname.
 
 **OIDC mode** (`AUTH_MODE=oidc`):
 
@@ -70,13 +70,13 @@ See [Sign-in with OpenID Connect](/docs/operator/oidc/).
 | `ADMIN_TOKEN` | Local mode: the web administration changes nothing (the media library aside) until this token, 32 characters or more, is set and given. Kept in the browser tab only. |
 | Level C1 | Start-up, data and security variables are never changed from the web, nor by `qd`. |
 
-Wrong administration tokens are limited to 10 per address and 50 in total per 15 minutes; the administration API to 120 calls a minute. Every administrative action, and every refusal, is recorded in the audit, which is never edited or deleted. See [Audit](/docs/admin/audit/).
+Wrong administration tokens are limited to 10 per address and 50 in total per 15 minutes; wrong seat passphrases to 10 per address and 100 in total per 15 minutes; wrong setup tokens to 20 per address and 1,000 in total per 15 minutes; the administration API to 120 calls a minute. Every administrative action, and every refusal, is recorded in the audit, which is never edited or deleted. See [Audit](/docs/admin/audit/).
 
 `qd` in the container is not limited by these settings: access to the container, or to the Docker daemon, is full control of the instance. Give it accordingly.
 
 ## Other protections
 
-- **Content-Security-Policy on every page:** scripts, styles, fonts and requests from the instance only; no inline script, no `eval` (WebAssembly is allowed for the in-browser media converter); no frames; the pages cannot be embedded by another site. Images may come from `https:` addresses, for the images a quiz's text points to.
+- **Content-Security-Policy on every page:** scripts, fonts and requests from the instance only, styles too apart from inline style attributes; no inline script, no `eval` (WebAssembly is allowed for the in-browser media converter); no frames; the pages cannot be embedded by another site. Images may come from `https:` addresses, for the images a quiz's text points to.
 - **Wrong PINs:** 30 a minute per client address. Behind a proxy, set `TRUST_PROXY` so the address is the client's. See [Reverse proxy](/docs/operator/reverse-proxy/#trust_proxy-who-may-speak-for-the-client).
 - **Uploads** are checked by their content, not their name; SVG is refused.
 - **The setup token** works once and expires 24 hours after it was created. Each start while the setup is open, and each `qd setup.token`, replaces it.
