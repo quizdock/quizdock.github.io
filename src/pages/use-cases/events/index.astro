@@ -98,8 +98,9 @@ const faq = [
       <p>
         <b>Projection window</b> opens the big screen, and <b>Fullscreen</b> fills it. Browsers allow audio
         only after a click, so the projection asks for one: <b>Turn audio on</b>. The console stays silent.
-        The <b>Lobby audio</b> panel adds effects, all off in a new lobby: <b>Answer received</b>,
-        <b>Question start</b>, <b>Time’s up</b>, <b>Countdown</b>, and <b>Music</b> while players answer.
+        <b>Lobby settings</b> adds effects, all off in a new lobby: <b>Question start</b>,
+        <b>Answer received</b>, <b>Hint</b>, <b>50:50</b>, <b>Countdown</b>, <b>Time’s up</b>, and <b>Music</b>, while
+        players answer or the whole game.
       </p>
       <p>
         Video and audio are fetched one question ahead and started on the server’s clock. If a device is still
@@ -118,7 +119,7 @@ const faq = [
     <div class="prose">
       <h2>How do I keep control of the lobby?</h2>
       <ul>
-        <li><b>Quiz pace</b>: <b>Manual</b>, or <b>Autoplay</b>, which moves to the next question after each result; each question has its own reveal delay, and slides advance after 5 seconds by default.</li>
+        <li><b>Pace</b>: by hand, or <b>Autoplay</b>, which moves to the next question after each result; each question has its own reveal delay, and slides advance after 5 seconds by default.</li>
         <li><b>Pause</b> (the space bar) stops the clock; the time buttons add or remove 1 or 5 seconds.</li>
         <li><b>Close the lobby to newcomers</b>, before or during the quiz: nobody else gets in, even with the PIN, and those already in come back after a lost connection.</li>
         <li><b>Ban</b> a player from the list, for 1 to 1440 minutes (5 by default): removed at once, and kept out under that nickname. Close the lobby as well to keep them from returning under another.</li>
@@ -131,7 +132,7 @@ const faq = [
     <div class="prose">
       <h2>Several rounds, one PIN, one podium</h2>
       <p>
-        After a quiz, <b>Next quiz</b> starts another round in the same lobby: players stay, nobody types the
+        After a quiz, <b>Back to the lobby</b> and <b>Choose the quiz</b> start another round in the same lobby: players stay, nobody types the
         PIN again. Each round scores from zero; between rounds the projection shows the <b>Lobby standings</b>,
         and the evening ends on the <b>Lobby podium</b>. Afterwards, History keeps the lobby’s standings and
         their CSV export only if every round had <b>Personalised tracking</b> on, which open access rules out.

@@ -17,7 +17,7 @@ const faq = [
   },
   {
     q: 'Do players hear the audio on their phones?',
-    a: `<p>Not by default. The default, <b>Projection and remote participants</b>, plays the audio on the big screen and on the devices of remote participants; phones on site stay silent. <b>Every device</b> includes them, per quiz, per question or for a session.</p>`,
+    a: `<p>Not by default. The default, <b>Projection and remote participants</b>, plays the audio on the big screen and on the devices of remote participants; phones on site stay silent. <b>Every device</b> includes them; the host sets it for the lobby.</p>`,
   },
   {
     q: 'How large can a file be?',
@@ -104,8 +104,8 @@ const faq = [
     <div class="prose">
       <h2>Who hears the audio?</h2>
       <p>
-        <b>Projection only</b>, <b>Projection and remote participants</b> (the default) or <b>Every device</b>. The author
-        sets it for the quiz and for each question (<b>Who hears this audio</b>), and the host can set it for the session.
+        <b>Projection only</b>, <b>Projection and remote participants</b> (the default) or <b>Every device</b>. The host
+        sets it for the whole lobby, in <b>Lobby settings</b>: the quiz's audio, the music and the effects.
         Phones on site show the picture, and play the video only with <b>Every device</b>.
       </p>
       <p>
@@ -120,15 +120,15 @@ const faq = [
     <div class="prose">
       <h2>How are the levels kept even?</h2>
       <p>
-        <b>Audio levelling.</b> The editor measures each audio file's loudness (EBU R128, ITU BS.1770-4) and its peak. At playback,
-        every audio and video of a quiz is brought to the quiz's target, <b>Loud</b> (−14 LUFS), <b>Balanced</b> (−16 LUFS,
+        <b>Levelling.</b> The editor measures each audio file's loudness (EBU R128, ITU BS.1770-4) and its peak. At playback,
+        every sound of the lobby is brought to the lobby's <b>Sound level</b>, <b>Loud</b> (−14 LUFS), <b>Balanced</b> (−16 LUFS,
         the default) or <b>Calm</b> (−23 LUFS), without clipping. The files are not changed.
       </p>
       <p>
         <b>The mixer.</b> Quiz media, music, effects and the interface each have their own channel, then a master with a
         limiter; music steps aside while a question plays its own media. Every device keeps its own volume and mute. The
-        <b>Lobby audio</b> panel, all off in a new lobby, offers <b>Answer received</b>, <b>Question start</b>,
-        <b>Time's up</b>, <b>Countdown</b> and <b>Music</b>, built in or from the library, with levels for media, music and
+        lobby's audio settings, all off in a new lobby, offer <b>Question start</b>, <b>Answer received</b>, <b>Hint</b>,
+        <b>50:50</b>, <b>Countdown</b>, <b>Time's up</b> and <b>Music</b>, built in or from the library, with levels for media, music and
         effects, <b>Projection audio</b> and <b>Lobby muted</b>.
       </p>
       <h2>Can the host control playback live?</h2>
