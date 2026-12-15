@@ -46,7 +46,7 @@ The console's gear, **Lobby settings**, holds the lobby's audio in three tabs. E
 - **Sound level**: every sound of the lobby is brought to **Loud (−14 LUFS, streaming)**, **Balanced (−16 LUFS)** (the default) or **Calm (−23 LUFS, broadcast)**. The files are not changed.
 - Three levels balance the lobby: **Media** (the quiz's own audio and videos), **Music** and **Effects**.
 
-**Music**: **None** or an audio file from the library. **When it plays**: **While players answer** (it steps out while a question plays its own audio or video, and between questions, then comes back where it was), **All game, quieter between answers**, **All game**, or **Custom**, a music for each period of the game.
+**Music**: **None** or an audio file from the library. **When it plays**: **While participants answer** (it steps out while a question plays its own audio or video, and between questions, then comes back where it was), **All game, quieter between answers**, **All game**, or **Custom**, a music for each period of the game.
 
 **Sound effects**:
 

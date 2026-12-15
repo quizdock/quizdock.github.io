@@ -44,9 +44,9 @@ A quiz another host shares, presented without keeping results, keeps nothing wha
 
 Open a session to see:
 
-- **Players**, **Overall success** and **Questions** at the top;
-- **Results by question**: for each question, how many **Answers**, the **Success** rate and the **Avg. time**;
-- **Players**: **Rank**, **Nickname**, **Score**, **Correct** and **Streak** for each player. With personalised tracking off, this table is replaced by "No individual result was recorded for this session".
+- **Participants**, **Overall success** and **Questions** at the top;
+- **Results by question**: for each question, how many **Answers**, the **Success** rate and the **Avg. time**; when a question's hint or 50:50 came during the game, a **Hint** or **50:50** column says when it came, how many answers came after it and the points they lost (and, for the 50:50, how many answers it struck);
+- **Participants**: **Rank**, **Nickname**, **Score**, **Correct**, **Streak** and **Avg. time** for each participant. With personalised tracking off, this table is replaced by "No individual result was recorded for this session".
 
 When the session was played in a lobby with other quizzes, a **Lobby** section lists them and shows the **Lobby standings**, summed over the archived quizzes of the lobby. The lobby standings need personalised tracking in every one of its sessions.
 
@@ -54,11 +54,11 @@ The lobby's card, in that section and on the lobby's page in **Sessions**, offer
 
 ## A player's answers
 
-Open a player from the session's **Players** table. The page sums up their rank, score and right answers. With **Record all answers**, it lists every answer: the **Question**, their **Answer**, whether it was **Correct**, the **Points** and the **Time**. Without it, the page says "Answer details are not available: full capture was not enabled for this session."
+Open a player from the session's **Participants** table. The page sums up their rank, score and right answers. With **Record all answers**, it lists every answer: the **Question**, their **Answer**, whether it was **Correct**, the **Points** and the **Time**. Without it, the page says "Answer details are not available: full capture was not enabled for this session."
 
-## Player feedback
+## Participant feedback
 
-When **Allow player feedback** is on in the quiz's settings, players can rate the quiz from 1 to 5 stars at the end, with an optional comment. The settings then show **See all {n} reviews**, which opens the reviews, with a filter by rating. A rating left during another host's game of your shared quiz keeps no nickname: **Reviews** shows it as **Anonymous**.
+When **Allow participant feedback** is on in the quiz's settings, players can rate the quiz from 1 to 5 stars at the end, with an optional comment. The settings then show **See all {n} reviews**, which opens the reviews, with a filter by rating. A rating left during another host's game of your shared quiz keeps no nickname: **Reviews** shows it as **Anonymous**.
 
 When the lobby goes on to another quiz, it still offers the card for the quiz just played: "Your feedback on the previous quiz".
 

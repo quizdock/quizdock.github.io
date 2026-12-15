@@ -6,13 +6,13 @@ sidebar:
 ---
 import Guide from '../../../../generated/quiz-format-guide.md';
 
-QuizDock imports three kinds of file from the dashboard: its own bundle (`.zip`), its own quiz file (`quiz.json`) and a Kahoot spreadsheet (`.xlsx`). For anything else (a PDF, screenshots, another tool's export) a chatbot can write the `quiz.json` for you. Every import creates a new draft in your bank; nothing you already have is changed.
+QuizDock imports three kinds of file from the dashboard: its own bundle (`.zip`), its own quiz file (`quiz.json`) and a Kahoot spreadsheet (`.xlsx`). For anything else (a PDF, screenshots, another tool's export) a chatbot can write the `quiz.json` for you. An import creates a new draft in your bank; nothing you already have is changed. Importing the very same file again opens the copy it made the first time, as long as you have not changed or archived it.
 
 ## Import from the dashboard
 
 1. In **My quizzes**, choose **New quiz → Import a file…**.
 2. Pick a `.zip`, `.json` or `.xlsx` file.
-3. The quiz opens in the editor as a new **Draft**. Check it, then **Publish (ready)**.
+3. The quiz opens in the editor as a new **Draft** (or, for a file you already imported, as the copy you left untouched). Check it, then **Publish (ready)**.
 
 | File | What it holds |
 |---|---|
@@ -48,7 +48,7 @@ A bundle carries a whole quiz from one bank or one instance to another.
 1. In the editor, open **More** and choose **Export**. The browser downloads a file named after the quiz, such as `discover-france.quizdock.zip`: the quiz file, its media and its theme.
 2. On the other side, choose **New quiz → Import a file…** in **My quizzes** and pick that file.
 
-The import is always a new draft with its own copy of the media; the original quiz is not linked to it. Past sessions and results do not travel with a bundle.
+The import is a new draft with its own copy of the media; the original quiz is not linked to it. The same file imported twice opens the first copy while it is untouched. Past sessions and results do not travel with a bundle.
 
 **Export for publication** is a different file, checked for the community store; see [Templates and community](/docs/host/templates-and-community/).
 
@@ -140,8 +140,8 @@ No. QuizDock imports its own bundle and `quiz.json`, and Kahoot's `.xlsx` templa
 
 ### Does importing a quiz bring its results?
 
-No. A bundle carries the quiz and its media. Sessions, results and player feedback stay on the instance where the quiz was played.
+No. A bundle carries the quiz and its media. Sessions, results and participant feedback stay on the instance where the quiz was played.
 
 ### Can I update an existing quiz by importing it again?
 
-No. Every import creates a new draft. Delete or archive the old quiz once the new one is checked.
+No. The very same file again opens the copy it made the first time, as long as you have not changed or archived it. Once you changed that copy, or with a different file (a new export, say), the import creates a new draft. Delete or archive the old quiz once the new one is checked.

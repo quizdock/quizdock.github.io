@@ -12,7 +12,7 @@ Players join a lobby with its 6-digit PIN. They need no app and, in local mode, 
 In the lobby, the invitation fills the centre of the console. Once the quiz has started, choose the PIN at the top of the console to open it again. It shows:
 
 - the **QR code to join**, which opens the lobby directly;
-- under **Invite players**, the address to type and the 6-digit PIN;
+- under **Invite participants**, the address to type and the 6-digit PIN;
 - **Share**: sends the direct link alone, its PIN in it, through the device's share sheet, or copies it to the clipboard ("Link copied to the clipboard."). Over plain `http` on a local network, where the browser offers neither, it shows the address to copy: "Copy this address and send it: …";
 - the **Invitation address** (below).
 
@@ -45,7 +45,7 @@ When the instance is served over HTTPS and you pick an `http://` local address, 
 4. Under **Where are you playing from?**, keep **On site**, or choose **Remote** when they cannot see the big screen. See [Remote participants](/docs/host/remote-participants/).
 5. Choose **Join the lobby**, then **I'm ready** in the lobby.
 
-The console lists the players as they arrive, in its **Players** tab, and the lobby counts who is ready. A ready player's avatar is ringed green, on the console and on the projection; a remote player's carries a wifi badge.
+The console lists the players as they arrive, in its **Participants** tab, and the lobby counts who is ready. A ready player's avatar is ringed green, on the console and on the projection; a remote player's carries a wifi badge.
 
 In OIDC mode with **Accounts required**, players sign in with the identity provider first ("Sign in to take part"); the PIN then opens the lobby. With **Open access**, the PIN and a nickname are enough.
 

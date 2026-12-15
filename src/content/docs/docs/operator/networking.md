@@ -49,7 +49,7 @@ The complete list of connections the server opens to the outside:
 | Connection | When | What the other side sees | Turn it off |
 |---|---|---|---|
 | Update check, to `api.github.com` | On by default. At most once a day (once an hour after a failure), only when an administration page, `qd version` or `./quizdock status` asks | The server's IP address and a `QuizDock/<version>` user agent | `UPDATE_CHECK=false`, or the quick setup's **offline** answer |
-| Community catalogue | Off by default. Only when `QUIZ_STORE_URL` is set, to the hosts it and `QUIZ_STORE_HOSTS` allow | The server's IP address; no account, quiz or result is sent | Leave `QUIZ_STORE_URL` empty |
+| Community catalogue | Off by default. Only when `QUIZ_STORE_URL` is set, to the hosts it and `QUIZ_STORE_HOSTS` allow, over HTTPS to public addresses; the hosts in `QUIZ_STORE_PRIVATE_HOSTS` (`.env` only), your own store on your network, may also be reached at a private address, over plain HTTP and on any port | The server's IP address; no account, quiz or result is sent | Leave `QUIZ_STORE_URL` empty |
 | Your OpenID Connect provider | OIDC mode only: discovery, tokens, keys | What sign-in requires | It can be on your internal network |
 | The demo's audience counter, to `DEMO_STATS_URL` | Only on a public demo (`DEMO_MODE=true`) with `DEMO_STATS_URL` and `DEMO_STATS_TOKEN` set | Page views, starts and time on page, each visitor as a hash salted for the day, and a country; no IP address, no cookie | Leave `DEMO_STATS_URL` empty |
 

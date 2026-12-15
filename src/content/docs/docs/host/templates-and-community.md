@@ -63,7 +63,7 @@ On **Community quizzes**:
 
 1. Search, filter by language and tags, and sort.
 2. Open a quiz to preview its questions, slides and media. Each one shows its author, its licence and its **Source**.
-3. Choose **Create a quiz from this**. The copy lands in your bank as a new draft and does not receive updates.
+3. Choose **Create a quiz from this**. The copy lands in your bank as a new draft and does not receive updates. Taking it again, while the store holds the same version, opens that copy, as long as you have not changed or archived it.
 
 Quizzes come from other authors: check the source, the licence, the answers and the media credits before you play one. **Report a problem** opens the author's issue tracker with the quiz's details filled in.
 

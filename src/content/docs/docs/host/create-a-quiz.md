@@ -27,7 +27,7 @@ The editor header holds the title (edit it in place), the status with the button
 
 Next to the description, the quiz's settings are read at a glance. Each one opens **Quiz settings** on its tab:
 
-- **Player feedback**: **Allow player feedback** offers a rating panel (1 to 5 stars and an optional comment) at the end of the quiz, every time it is played. It is on for a new quiz. Once reviews come in, **See all {n} reviews** opens them.
+- **Participant feedback**: **Allow participant feedback** offers a rating panel (1 to 5 stars and an optional comment) at the end of the quiz, every time it is played. It is on for a new quiz. Once reviews come in, **See all {n} reviews** opens them.
 - **Theme**: the quiz's look on the big screen and the phones. See [Quiz themes](/docs/host/quiz-themes/).
 - **Audio**: **Pause after a media**. When a question's audio or video lasts longer than its timer, the question is stretched to the end of the media plus this pause, so nothing is cut mid-play. 1 second by default. The sound level and who hears the audio are the lobby's; see [Audio and projection](/docs/host/sound-and-projection/).
 - **Language**: the language the quiz is written in. The participants' screens follow it, unless the lobby picks another; a new true or false question starts with **True** and **False** in it.

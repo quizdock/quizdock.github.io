@@ -23,10 +23,10 @@ A quiz can be played in several lobbies at the same time.
 
 ## The console
 
-- **Header**: the lobby's name (the pencil renames it while no quiz runs), its quiz and how many questions; on the right, the PIN, with a share button, and the number of players with a padlock, open or closed to newcomers; it opens **Players**.
+- **Header**: the lobby's name (the pencil renames it while no quiz runs), its quiz and how many questions; on the right, the PIN, with a share button, and the number of players with a padlock, open or closed to newcomers; it opens **Participants**.
 - **Above the stage**: the views **Console**, **Projection** and **Participant**; **Projection window**, whose menu offers **Project from another device**; the room sound (the projection's **Master** level and mute); and **Lobby settings** (the gear), in four tabs: **Audio**, **Music**, **Sound effects** and **Screens**.
 - **The stage**: in the lobby, the invitation — the QR code, the join address (it opens in a new tab), the PIN and **Share** — then **Before starting**. During the quiz, the current step.
-- **Beside it**, a column with two tabs, **Quiz** (every step of the quiz) and **Players**, and the lock: **Open to newcomers** or **Closed to newcomers**.
+- **Beside it**, a column with two tabs, **Quiz** (every step of the quiz) and **Participants**, and the lock: **Open to newcomers** or **Closed to newcomers**.
 - **The bar at the bottom**: **Pause**, **Change quiz** in the lobby or **Stop the quiz…** during a quiz, **Close the lobby**, the phase and who has answered or is ready, **Autoplay**, and the action that moves on: **Start the quiz**, **Reveal answer**, **Show the standings**, **Show Q{n}**, **Show the slide** or **Show the podium**.
 
 ### Listed on the home page
@@ -79,9 +79,9 @@ When a question's media is still loading on some devices, the console waits for 
 
 Between steps, or during a question you paused, you can show a played step again on every screen, read-only: nothing is replayed, no points change, and answers are refused meanwhile. In the **Quiz** tab, use the arrows (**Look back at the previous step**, **Look at the next played step**) or choose a played step in the list. **Back to live** returns. From a paused question, **Resume** also brings the question back and runs its clock again.
 
-### Players and live standings
+### Participants and live standings
 
-The **Players** tab lists the participants as live standings:
+The **Participants** tab lists the participants as live standings:
 
 | Column | What it shows |
 |---|---|

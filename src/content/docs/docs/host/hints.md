@@ -31,13 +31,13 @@ A 50:50 strikes wrong answers while the question is open. It works on **Multiple
 In the question's **Timeline**, **Add an element** → **50:50**, then click it to set:
 
 - **Answers to strike**: choose **Strike** on each wrong answer to strike; it then reads **Struck**. A right answer is never struck, and the last wrong one stays. On the screens, the struck answers are greyed and crossed out from the 50:50 on.
-- **After the opening (s)** and **Penalty (%)**, as for a hint. 25 % by default.
+- **After the opening (s)** and **Penalty (%)**, as for a hint. 50 % by default.
 
-An answer given after the 50:50 loses its penalty, on top of the hint's; the streak is untouched. The phones say **50:50: −25 % (120 points less)**.
+An answer given after the 50:50 loses its penalty, on top of the hint's; the streak is untouched. The phones say **50:50: −50 % (240 points less)**.
 
 ## During the game
 
-Hints are on when a game starts. The console shows each question's hint (**Hint at 10 s · −25 %**, then **Hint out · −25 %**) and its 50:50 (**50:50 at 12 s · −25 %**, then **50:50 out · 2 struck · −25 %**), and offers:
+Hints are on when a game starts. The console shows each question's hint (**Hint at 10 s · −25 %**, then **Hint out · −25 %**) and its 50:50 (**50:50 at 12 s · −50 %**, then **50:50 out · 2 struck · −50 %**), and offers:
 
 - **Hints**: turns the game's hints and 50:50s off or on. Turned on late, a hint whose time has passed comes at once. When a question has a hint and hints are off, the console reminds you: **This question has a hint, and hints are off.**
 - **On the projection**: a switch that hides the revealed hint from the big screen or shows it again; **Replay** plays its video or sound again.

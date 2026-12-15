@@ -12,7 +12,7 @@ sidebar:
 The **Live** part is read again every five seconds ("Updated at …"). When it cannot be read again, it keeps the last figures and says how old they are.
 
 - **Games under way**: how many, in the lobby or being played.
-- **Players connected**: across every game.
+- **Participants connected**: across every game.
 - For each game: the quiz, its host, where it is ("Lobby" or "Question 3 of 10"), its players, when it was opened, and its PIN.
 
 "No game is being played right now." when the instance is idle.
@@ -36,7 +36,7 @@ Read from the games' history:
 
 - games, players and success rate, by month;
 - the **Most played quizzes** and the **Most active hosts**;
-- **Players with an account**: among the players of games with personalised tracking, the share who took part with an account, against guests.
+- **Participants with an account**: among the participants of games with personalised tracking, the share who took part with an account, against guests.
 
 From the command line: `./quizdock qd stats.history`.
 

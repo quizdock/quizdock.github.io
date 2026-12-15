@@ -22,7 +22,7 @@ The four settings are level C4. **Branding** changes them as **Settings** does (
 | Setting | What it does | Accepts | Default |
 |---|---|---|---|
 | `APP_NAME` | The name in the header, the browser tab, the share messages, and the app installed on a phone. | 1 to 40 characters | `QuizDock` |
-| `APP_LANG` | The interface's language by default, for whoever has not picked their own (no browser detection). New quizzes start in this language; each quiz can be set to another. See [Language and appearance](/docs/host/language-and-appearance/). | `en`, `fr`, `es`, `zh`, `zh-TW`, `tr`, `de`, `hi`, `it`, `ja`, `pl`, `ru`, `pt-PT`, `pt-BR` | `en` |
+| `APP_LANG` | The interface's language by default, for whoever has not picked their own (no browser detection). New quizzes start in this language; each quiz can be set to another. See [Language and appearance](/docs/host/language-and-appearance/). | `en`, `fr`, `es`, `zh`, `zh-TW`, `tr`, `de`, `hi`, `it`, `ja`, `pl`, `ru`, `pt-PT`, `pt-BR`, `cs` | `en` |
 | `APP_LOGO_URL` | A logo hosted somewhere else (a CDN, a path outside the branding folder). Empty: the logo is looked up in the branding folder. | an `https://` address | empty |
 | `APP_FEEDBACK_URL` | Where the home page's feedback links lead (below). | an `http(s)://` address, or `none` | empty |
 

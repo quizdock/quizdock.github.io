@@ -114,7 +114,7 @@ An archived session cannot be deleted on its own before that: it goes when its q
 A QuizDock server makes these requests, and no other:
 
 1. **The update check** (`UPDATE_CHECK`, on by default): GitHub, at most once a day. GitHub sees the server's IP address; nothing else is sent. See [Health](/docs/admin/health/#version).
-2. **The community catalogues** (`QUIZ_STORE_URL`, empty by default): the catalogues listed there, and the download hosts `QUIZ_STORE_HOSTS` adds. The services see the server's IP address; no identity, content or results are sent.
+2. **The community catalogues** (`QUIZ_STORE_URL`, empty by default): the catalogues listed there, the download hosts `QUIZ_STORE_HOSTS` adds, and the hosts of your own store on your network that `QUIZ_STORE_PRIVATE_HOSTS` names (set in `.env` only). The services see the server's IP address; no identity, content or results are sent.
 3. **The identity provider**, in OIDC mode, which may be on your own network.
 4. **The demo's audience counter**, only on a public demo (`DEMO_MODE=true`) with `DEMO_STATS_URL` and `DEMO_STATS_TOKEN` set: page views, starts and time on page, each visitor as a hash salted for the day, and a country. No cookie; the IP address and the browser never leave the server.
 

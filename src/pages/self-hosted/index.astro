@@ -21,7 +21,7 @@ const faq = [
   },
   {
     q: 'Can it run in an air-gapped environment?',
-    a: `<p>The application can: with the offline preset it needs nothing from outside. Bringing it in is not documented: the images come from Docker Hub and <code>./quizdock init</code> downloads its Compose files from GitHub, so on a network with no Internet at all you carry them in yourself, without a tested procedure.</p>`,
+    a: `<p>The application can: with the offline preset it needs nothing from outside. On a network with no Internet at all, you carry in the images (they come from Docker Hub) and the Compose files (from GitHub); <code>./quizdock init</code> then keeps the files you put in place. See <a href="/docs/operator/air-gapped/">Air-gapped installation</a>.</p>`,
   },
   {
     q: 'Can I use my own database?',
@@ -139,7 +139,7 @@ const faq = [
       <h2>Can it carry our name and logo?</h2>
       <p>
         Yes, without rebuilding the image. <code>APP_NAME</code> sets the name in the header, the tab and the share
-        messages; <code>APP_LANG</code> the interface language (one of the fourteen, such as <code>en</code>,
+        messages; <code>APP_LANG</code> the interface language (one of the fifteen, such as <code>en</code>,
         <code>fr</code> or <code>pt-BR</code>). A <code>branding/</code> folder mounted into the application holds a logo, a square
         <code>favicon.png</code> and an <code>override.css</code> loaded last, to change any CSS variable or rule; or point
         <code>APP_LOGO_URL</code> at a logo elsewhere. <code>APP_FEEDBACK_URL</code> says where the feedback links lead, and

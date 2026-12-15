@@ -9,12 +9,12 @@ Anyone may pick the language of their own interface, and whether it is light or 
 
 ## Interface language
 
-QuizDock speaks English, French, Spanish, Chinese (simplified and traditional), Turkish, German, Hindi, Italian, Japanese, Polish, Russian and Portuguese (Portugal and Brazil). The instance's language (`APP_LANG`, see [Branding](/docs/admin/branding/)) is the default for everyone; a browser's own language is not used.
+QuizDock speaks English, French, Spanish, Chinese (simplified and traditional), Turkish, German, Hindi, Italian, Japanese, Polish, Russian, Portuguese (Portugal and Brazil) and Czech. The instance's language (`APP_LANG`, see [Branding](/docs/admin/branding/)) is the default for everyone; a browser's own language is not used.
 
 | Who | Where to pick it | Kept |
 |---|---|---|
-| Signed in | The account menu (your name, at the top right) → **Language**, or **My account** → **Interface language**. **The instance's ({language})** goes back to the default. | In your account, on every device you sign in on. |
-| Without an account | The globe in the top bar. | On this device. |
+| Signed in | The account menu (your name, at the top right) → **Language** (the 文A row), or **My account** → **Interface language**. **The instance's ({language})** goes back to the default. | In your account, on every device you sign in on. |
+| Without an account | The language sign (文A) in the top bar, next to the current language's code. | On this device. |
 
 In a game:
 

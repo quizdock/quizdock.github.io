@@ -18,7 +18,7 @@ The join form asks every player **Where are you playing from?**:
 - **On site**: "I can see the big screen". The phone shows the question's text, a small picture and the answer tiles; the video and the audio are on the projection, unless they reach **Every device**.
 - **Remote**: "The question, its video and its audio come to this device".
 
-**On site** is preselected. In the console's **Players** tab, a remote player is marked with a wifi icon, "Participating remotely". Their avatar carries a wifi badge, on the console and on the projection's lobby, standings and podium.
+**On site** is preselected. In the console's **Participants** tab, a remote player is marked with a wifi icon, "Participating remotely". Their avatar carries a wifi badge, on the console and on the projection's lobby, standings and podium.
 
 A remote participant answers on the same clock as everyone else. The question's media is scheduled to start at the same moment on every device that plays it.
 

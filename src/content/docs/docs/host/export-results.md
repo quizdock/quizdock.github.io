@@ -40,7 +40,7 @@ These exports do not exist in QuizDock today:
 - the **Results by question** table (answers, success rate and average time per question): read it on screen;
 - the answers of every player in one file: export each player's page;
 - PDF or Excel (`.xlsx`) files;
-- player feedback (ratings and comments): read it under **See all {n} reviews**;
+- participant feedback (ratings and comments): read it under **See all {n} reviews**;
 - the sessions of several quizzes, or every session of a quiz, in one file.
 
 **Export** in the editor's **More** menu exports the quiz itself (questions and media) as a bundle, not its results. See [Import a quiz](/docs/host/import-a-quiz/).
