@@ -48,7 +48,7 @@ Example: a player answers five Standard questions right in a row, each after 5 s
 
 ## Hints
 
-An answer given after a question's hint loses the hint's share of the points it earns on that question, 25 % by default; the streak bonus is never touched. See [Hints](/docs/host/hints/).
+An answer given after a question's hint loses the hint's share of the points it earns on that question, 25 % by default; the streak bonus is never touched. A 50:50 works the same way, with its own share (25 % by default), on top of the hint's. See [Hints](/docs/host/hints/).
 
 ## Late and early answers
 

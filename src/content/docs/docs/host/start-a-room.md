@@ -17,16 +17,16 @@ A quiz must be **Ready** to be played. On a draft, the dashboard shows **Publish
    - **Open access**: the PIN and a nickname are enough, no account. No personal tracking.
 
    Tick **Remember my choice** to skip the question next time; change it later in **My account**, under **Participant access at launch**. The choice holds for as long as the lobby is open. Whether open access is allowed at all is an instance setting: ask whoever runs your instance (see [Settings](/docs/admin/settings/)).
-3. The console opens on the lobby, with its PIN and the invitation in its centre. [Invite the players](/docs/host/invite-players/) and open the **Projection window** on the big screen, or [pair a screen on another computer](/docs/host/sound-and-projection/#project-from-another-computer).
+3. The console opens on the lobby, with its PIN and the invitation in its centre. [Invite the players](/docs/host/invite-players/) and open the **Projection window** on the big screen, or [pair a screen on another device](/docs/host/sound-and-projection/#project-from-another-device).
 
 A quiz can be played in several lobbies at the same time.
 
 ## The console
 
 - **Header**: the lobby's name (the pencil renames it while no quiz runs), its quiz and how many questions; on the right, the PIN, with a share button, and the number of players with a padlock, open or closed to newcomers; it opens **Players**.
-- **Above the stage**: the views **Console**, **Projection** and **Participant**; **Projection window**, whose menu offers **Project from another computer**; and **Lobby settings** (the gear): **Lobby audio** and **Animated transitions**.
+- **Above the stage**: the views **Console**, **Projection** and **Participant**; **Projection window**, whose menu offers **Project from another device**; the room sound (the projection's **Master** level and mute); and **Lobby settings** (the gear), in four tabs: **Audio**, **Music**, **Sound effects** and **Screens**.
 - **The stage**: in the lobby, the invitation — the QR code, the join address (it opens in a new tab), the PIN and **Share** — then **Before starting**. During the quiz, the current step.
-- **Beside it**, a column with two tabs, **Outline** (every step of the quiz) and **Players**, and the lock: **Open to newcomers** or **Closed to newcomers**.
+- **Beside it**, a column with two tabs, **Quiz** (every step of the quiz) and **Players**, and the lock: **Open to newcomers** or **Closed to newcomers**.
 - **The bar at the bottom**: **Pause**, **Change quiz** in the lobby or **Stop the quiz…** during a quiz, **Close the lobby**, the phase and who has answered or is ready, **Autoplay**, and the action that moves on: **Start the quiz**, **Reveal answer**, **Show the standings**, **Show Q{n}**, **Show the slide** or **Show the podium**.
 
 ### Listed on the home page
@@ -35,22 +35,20 @@ When the instance lists lobbies (an instance setting, see [Settings](/docs/admin
 
 ## Before starting
 
-The lobby's **Before starting** section is fixed once the quiz starts. It has two tabs.
-
-**Data**:
+The lobby's **Before starting** section is locked while a quiz is played, and changeable again in the lobby before the next one:
 
 - **Record all answers**: keeps each player's answer details, for individual tracking. Off by default. Players are told at the start. Turning it on keeps every answer with its nickname, which is personal data: tell the participants before you play.
 - **Personalised tracking**: on by default. On, results are recorded under each participant (archived leaderboard, history). Off, no individual result is kept, only the group's overall results. Unavailable in open access.
 - **Let participants pick their display name**, in OIDC mode with accounts: off means the name shown comes from their account. Either way their results stay attached to the account: a chosen name is not anonymity.
 - In OIDC mode, a note recalls how participants join: **Accounts required** or **Open access**.
+- With media in the quiz, a note on the media sent ahead: the participants' devices receive the next question's image, audio or video a few seconds before it appears, never its text nor its answers.
 
 For a quiz another host shares, **Record all answers** and **Personalised tracking** are greyed: "Another host’s quiz, presented as it is: nothing of it is kept." See [Templates and community](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
 
-**Screens and audio**:
+**Lobby settings** holds what can change at any time, during a quiz too:
 
-- **Who hears the audio in this quiz**: replaces the quiz's setting for this lobby. Questions with their own setting keep it.
-- **Interface language**: the language of the projection, and of every phone whose player has not picked their own, for the whole lobby. **Each quiz's language** (the default) follows the quiz being played; a language picked here holds for every quiz of the lobby, so a language class can play an English quiz with the interface in its own. The console's **Projection** and **Participant** views show the screens in that language; the rest of your console stays in your own [interface language](/docs/host/language-and-appearance/).
-- A note on the media sent ahead: the participants' devices receive the next question's image, audio or video a few seconds before it appears, never its text nor its answers.
+- **Audio**, **Music** and **Sound effects**: who hears the audio, the sound level, the music and the effects. See [Audio and projection](/docs/host/sound-and-projection/#lobby-audio).
+- **Screens**: **Interface language**, the language of the projection, and of every phone whose player has not picked their own, for the whole lobby. **Each quiz's language** (the default) follows the quiz being played; a language picked here holds for every quiz of the lobby, so a language class can play an English quiz with the interface in its own. The console's **Projection** and **Participant** views show the screens in that language; the rest of your console stays in your own [interface language](/docs/host/language-and-appearance/). **Animated transitions** is here too.
 
 Players see a notice on their phone that matches these choices, such as "Your individual results are not recorded — only the group’s overall results are."
 
@@ -58,7 +56,7 @@ You can also:
 
 - **Rename the lobby**, while no quiz is running (blank gives "{host}'s lobby");
 - close it to newcomers with the lock (**Open to newcomers** becomes **Closed to newcomers**): nobody else can join, even with the PIN; those already in come back after a lost connection. This also works during the game;
-- turn **Animated transitions** off, in **Lobby settings**, for a slow projector;
+- turn **Animated transitions** off, in **Lobby settings** → **Screens**, for a slow projector;
 - set the lobby's audio; see [Audio and projection](/docs/host/sound-and-projection/).
 
 The lobby counts the players and who is ready ("Ready: 18 / 20 participants"). **Start the quiz** needs at least one player; wait until most are connected.
@@ -79,7 +77,7 @@ When a question's media is still loading on some devices, the console waits for 
 
 ### Look back at a played step
 
-Between steps, or during a question you paused, you can show a played step again on every screen, read-only: nothing is replayed, no points change, and answers are refused meanwhile. In **Outline**, use the arrows (**Look back at the previous step**, **Look at the next played step**) or choose a played step in the list. **Back to live** returns. From a paused question, **Resume** also brings the question back and runs its clock again.
+Between steps, or during a question you paused, you can show a played step again on every screen, read-only: nothing is replayed, no points change, and answers are refused meanwhile. In the **Quiz** tab, use the arrows (**Look back at the previous step**, **Look at the next played step**) or choose a played step in the list. **Back to live** returns. From a paused question, **Resume** also brings the question back and runs its clock again.
 
 ### Players and live standings
 
@@ -132,7 +130,7 @@ QuizDock sets no cap on players per lobby. The limit is the server's: in a load 
 
 ### Can I change "Record all answers" once the quiz has started?
 
-No. The options under **Before starting** are fixed once the quiz starts.
+No. The options under **Before starting** are locked while the quiz is played.
 
 ### Can players join after the start?
 

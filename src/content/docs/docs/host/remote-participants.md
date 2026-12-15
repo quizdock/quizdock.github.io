@@ -24,11 +24,7 @@ A remote participant answers on the same clock as everyone else. The question's 
 
 ## Who hears what
 
-Three settings decide which devices play the audio and videos. The first one set applies:
-
-1. A question's or slide's **Who hears this audio**, in the editor.
-2. **Who hears the audio in this quiz**, in the lobby, and only there. Questions with their own setting keep it.
-3. The quiz's **Who hears the audio**, in the editor's settings.
+The lobby's **Who hears the audio**, in **Lobby settings** → **Audio**, decides which devices play the audio and videos, for every quiz of the lobby. Changed during a quiz, it applies from the next step.
 
 | Choice | Big screen | Remote devices | Phones on site |
 |---|---|---|---|
@@ -38,7 +34,7 @@ Three settings decide which devices play the audio and videos. The first one set
 
 "Every device" makes phones on site echo if they share a space: keep it for players who are each in a different place.
 
-The lobby's music and effects (see [Audio and projection](/docs/host/sound-and-projection/)) also reach remote participants, unless **Who hears the audio in this quiz** (or, when the lobby leaves it, the quiz's **Who hears the audio**) is set to the projection only. Phones on site stay silent.
+The lobby's music and effects (see [Audio and projection](/docs/host/sound-and-projection/)) follow the same setting: they also reach remote participants, unless it is set to **Projection only**. Phones on site stay silent.
 
 A browser plays audio only after a tap on the page. Remote players get an audio button on their device to turn it on, and can mute their own device at any time.
 

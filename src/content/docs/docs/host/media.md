@@ -68,20 +68,17 @@ A picture written into the prompt's Markdown can come from the web. The editor s
 
 ## Audio options of a question
 
-When a question has audio or a video, its element offers:
-
-- **Who hears this audio**: **The quiz's setting in the lobby** (the default), **Projection only**, **Projection and remote participants** or **Every device**. "Every device" includes the phones on site, which echo if they share a space.
-- **Waveform size**: **Small**, **Medium**, **Large** or **Hidden**. The waveform is drawn on the big screen and the phones; hidden, the audio still plays and your console still shows it.
+When a question has audio or a video, its element offers **Waveform size**: **Small**, **Medium**, **Large** or **Hidden**. The waveform is drawn on the big screen and the phones; hidden, the audio still plays and your console still shows it.
 
 In the question's **Flow**, **Start the timer when the media ends** means listen first, then answer: nobody can answer while the audio or video plays, and everyone gets the full time afterwards.
 
 Without "listen first", a media longer than the question's time stretches the question: it lasts until the end of the media plus the quiz's **Pause after a media**. The form says so, for example: "The media lasts 45 s: the question will last 46 s (end of the media + the quiz’s 1 s pause)."
 
-Every audio and video is levelled at playback to the quiz's **Audio levelling**, so the volume stays even from one question to the next; the file itself is not changed.
+Which devices play it, and the level every audio and video is brought to at playback, are the lobby's: **Who hears the audio** and **Sound level**, in **Lobby settings** → **Audio**. "Every device" includes the phones on site, which echo if they share a space. The files themselves are not changed. See [Audio and projection](/docs/host/sound-and-projection/#lobby-audio).
 
 ## On site
 
-Phones on site show a question's picture; they play its video only when its audio reaches **Every device**, otherwise the big screen does. A participant playing remotely gets the whole question, video and audio included. To avoid waits, devices receive the next question's media a few seconds before it appears, never its text or answers. See [Audio and projection](/docs/host/sound-and-projection/).
+Phones on site show a question's picture; they play its video only when the lobby's **Who hears the audio** is **Every device**, otherwise the big screen does. A participant playing remotely gets the whole question, video and audio included. To avoid waits, devices receive the next question's media a few seconds before it appears, never its text or answers. See [Audio and projection](/docs/host/sound-and-projection/).
 
 ## Questions
 
