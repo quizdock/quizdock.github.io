@@ -156,7 +156,7 @@ Read by `docker-compose.prod.yml` and the `./quizdock` script, never by the appl
 | Database | volume `pgdata` | volume `quizdock`, at `/data/postgres` |
 | Live state (Redis) | volume `redisdata`, append-only file on | in memory only |
 | Media (`MEDIA_DIR`) | volume `mediadata`, at `/data/media` | volume `quizdock`, at `/data/media` |
-| Templates folder (`STORE_DIR`) | volume `storedata`, at `/data/store` | volume `quizdock`, at `/data/store` |
+| Store folder (`STORE_DIR`) | volume `storedata`, at `/data/store` | volume `quizdock`, at `/data/store` |
 | Branding folder | `./branding` mounted at `/app/client/branding` (commented out in the Compose file) | `-v "$PWD/branding:/app/client/branding:ro"` |
 
 Compose prefixes its volume names with the project name: `quizdock_pgdata`, `quizdock_mediadata`, and so on.
@@ -165,10 +165,10 @@ Compose prefixes its volume names with the project name: `quizdock_pgdata`, `qui
 
 `DEMO_MODE` is not local mode. `AUTH_MODE` says who may host: anyone with a name, or an OIDC account. `DEMO_MODE=true` says the instance is open to strangers, and adds guards on top. It is meant for the standalone image in local mode, without a volume, as on the [live demo](https://quizdock-standalone.onrender.com). The guards:
 
-- **One shared host account, `demo_user`.** Whatever name a visitor gives, the server serves that account, which holds the host seat without expiry and is granted the host and administrator roles. Everyone sees and changes the same quiz bank; visitors may step on each other's quizzes and games. The sign-in page is a single **Enter the demo** button.
-- **Read-only template catalogue.** The sample templates can be previewed and copied, but sharing and withdrawing templates are refused.
+- **One shared host account, `demo_user`.** Whatever name a visitor gives, the server serves that account, which holds the host seat without expiry and is granted the host and administrator roles. Everyone sees and changes the same quizzes; visitors may step on each other's quizzes and games. The sign-in page is a single **Enter the demo** button.
+- **Read-only store.** The sample quizzes can be previewed and copied, but offering and withdrawing quizzes are refused.
 - **No media uploads,** including imported quizzes that carry media.
 - **Read-only administration.** Visitors can open the administration and see everything; every change is refused.
-- **Hourly reset** to a blank instance: accounts, quizzes, media, archived games, the host seat and the live state. Then `demo_user` is created again, with the sample quizzes in its bank. A reset waits while a game is being played, for at most 3 hours. The template catalogue is never reset.
+- **Hourly reset** to a blank instance: accounts, quizzes, media, archived games, the host seat and the live state. Then `demo_user` is created again, with the sample quizzes among its quizzes. A reset waits while a game is being played, for at most 3 hours. The store is never reset.
 
 The pages show a banner, and the home page lists these guards, ending with the fact that a self-hosted instance has none of them. On the standalone image, the list adds that image's own limits.

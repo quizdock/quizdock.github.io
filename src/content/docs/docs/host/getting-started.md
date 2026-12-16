@@ -39,22 +39,22 @@ The role comes from your identity provider, or an administrator of the instance 
 | Role | What it lets you do |
 |---|---|
 | **Participant** | Join lobbies with a PIN. |
-| **Quiz host** | Your own bank: create, edit and present quizzes, and offer templates. |
+| **Quiz host** | Your own quizzes: create, edit and present them, and offer them to the store. |
 | **Manager** | Read the whole instance and administer it. |
 
 Managing is not hosting: a manager without the **Quiz host** role cannot create, edit or present quizzes. A role cannot be changed from **My account**; see [Accounts and roles](/docs/admin/accounts-and-roles/) for how administrators grant them.
 
-The top bar shows **Quizzes** (with its tabs **My quizzes**, **Selections**, **Templates** and **Themes**), **Sessions** and **Administration** (for managers only). Your name, at its right, opens the account menu: **Appearance**, **Language**, **My account** and **Log out**. See [Language and appearance](/docs/host/language-and-appearance/).
+The top bar shows **Quizzes** (with its tabs **My quizzes**, **Selections**, **Store** and **Themes**), **Sessions** and **Administration** (for managers only). Your name, at its right, opens the account menu: **Appearance**, **Language**, **My account** and **Log out**. See [Language and appearance](/docs/host/language-and-appearance/).
 
 ## Start from a sample quiz
 
-QuizDock ships twelve sample quizzes in English, one per country: **Discover China**, **Discover France**, **Discover Germany**, **Discover India**, **Discover Italy**, **Discover Japan**, **Discover Poland**, **Discover Russia**, **Discover Spain**, **Discover Taiwan**, **Discover Türkiye** and **Discover the United Kingdom**. Each one uses every question type, with pictures and slides, and every media is credited. They live in **Templates**.
+QuizDock ships sixteen sample quizzes in English, one per country: **Discover Brazil**, **Discover China**, **Discover Czechia**, **Discover Estonia**, **Discover France**, **Discover Germany**, **Discover India**, **Discover Italy**, **Discover Japan**, **Discover Poland**, **Discover Portugal**, **Discover Russia**, **Discover Spain**, **Discover Taiwan**, **Discover Türkiye** and **Discover the United Kingdom**. Each one uses every question type, with pictures and slides, and every media is credited. They live in **Store**.
 
-1. Open **Quizzes → Templates** (or, on an empty bank, **Browse the templates**).
+1. Open **Quizzes → Store** (or, on an empty **My quizzes**, **Browse the store**).
 2. Open one of the samples and choose **Create a quiz from this**.
 3. An independent copy lands in **My quizzes** as a draft. Choose **Publish (ready)**, then **Present**, or change it first.
 
-An administrator can also add the sample quizzes directly to an account's bank from the administration.
+An administrator can also add the sample quizzes directly to an account from the administration.
 
 ## From your first quiz to your first game
 

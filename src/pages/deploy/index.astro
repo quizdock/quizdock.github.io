@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: 'How do I back up an instance?',
-    a: `<p>On the server, in the instance's folder: <code>./quizdock backup</code>. It dumps the database while the instance runs and copies the media, the templates folder and <code>.env</code> into <code>./backups/</code>. Schedule it yourself; <code>./quizdock restore</code> puts a backup back.</p>`,
+    a: `<p>On the server, in the instance's folder: <code>./quizdock backup</code>. It dumps the database while the instance runs and copies the media, the store folder and <code>.env</code> into <code>./backups/</code>. Schedule it yourself; <code>./quizdock restore</code> puts a backup back.</p>`,
   },
 ];
 ---
@@ -108,7 +108,7 @@ chmod +x quizdock
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Setup</th><th>Database</th><th>Media and templates</th><th>Live games</th><th>Configuration</th></tr></thead>
+        <thead><tr><th>Setup</th><th>Database</th><th>Media and store</th><th>Live games</th><th>Configuration</th></tr></thead>
         <tbody>
           <tr><td>Standalone</td><td>Volume <code>quizdock</code>, <code>/data/postgres</code></td><td>Same volume, <code>/data/media</code> and <code>/data/store</code></td><td>Redis in memory only</td><td>Environment of the container (<code>.env</code> with the script)</td></tr>
           <tr><td>Compose and full</td><td>Volume <code>pgdata</code> (the provider's database too, in full)</td><td>Volumes <code>mediadata</code> and <code>storedata</code></td><td>Volume <code>redisdata</code>, append-only file</td><td><code>.env</code> in the instance's folder</td></tr>
@@ -117,7 +117,7 @@ chmod +x quizdock
     </div>
     <div class="prose">
       <p>
-        Media and the templates folder are not in the database: back them up together, at the same moment. That is what
+        Media and the store folder are not in the database: back them up together, at the same moment. That is what
         <code>./quizdock backup</code> does. An optional <code>branding/</code> folder, mounted for a logo and styles, is not
         part of the backup.
       </p>

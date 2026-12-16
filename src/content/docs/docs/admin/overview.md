@@ -134,7 +134,7 @@ Once given, the token opens a wizard session of two hours. In OIDC mode, the wiz
 4. **Address**: the addresses offered to participants (QR code, join link), and a [test from a phone](/docs/admin/health/#phone-test).
 5. **Access**: the authentication mode, as set in `.env`. In OIDC mode, whether hosts may open a game to participants without an account. In local mode, the name of the first administrator.
 6. **Limits & pace**: media sizes and game timings. The defaults suit most instances.
-7. **Content**: the sample quizzes, added to the bank of an account.
+7. **Content**: the sample quizzes, added to an account.
 8. **Summary**: what is set and where it comes from, with a `.env` excerpt to pin it.
 9. **Finish the setup** closes the wizard for good.
 

@@ -70,7 +70,7 @@ docker run -d --name quizdock --restart unless-stopped \
   -p 18080:3000 -v quizdock:/data fchaussin/quizdock:standalone
 ```
 
-- `-v quizdock:/data` keeps the database, the media and the templates in a named volume. Without it, everything is lost with the container.
+- `-v quizdock:/data` keeps the database, the media and the store in a named volume. Without it, everything is lost with the container.
 - To set variables, add `--env-file .env`. A commented starting point is `env/standalone.env.example` in the QuizDock repository, also downloadable as `https://raw.githubusercontent.com/quizdock/quizdock/main/env/standalone.env.example`.
 - The first start creates the database and runs the migrations: allow a minute before `/health` answers.
 

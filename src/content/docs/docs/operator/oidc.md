@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-In OIDC mode (`AUTH_MODE=oidc`), hosts and participants sign in with your identity provider, and as many hosts as you like each have their own quiz bank. This page connects a provider. The variables themselves are in [Configuration](/docs/operator/configuration/#access--authentication).
+In OIDC mode (`AUTH_MODE=oidc`), hosts and participants sign in with your identity provider, and as many hosts as you like each have their own quizzes. This page connects a provider. The variables themselves are in [Configuration](/docs/operator/configuration/#access--authentication).
 
 ## Which providers work
 

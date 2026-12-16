@@ -24,7 +24,7 @@ Do not open a public issue. Open a [private security advisory](https://github.co
 
 **In the Compose file**, the application container also runs with:
 
-- a read-only root filesystem, the media and templates on volumes, `/tmp` in memory;
+- a read-only root filesystem, the media and the store on volumes, `/tmp` in memory;
 - every Linux capability dropped;
 - `no-new-privileges`.
 

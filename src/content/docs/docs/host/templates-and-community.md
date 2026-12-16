@@ -1,18 +1,18 @@
 ---
-title: Templates and community quizzes
-description: Start a QuizDock quiz from a template, offer your own as a template, share a quiz with the other hosts of your instance, and use or publish community quizzes.
+title: The store
+description: Take a QuizDock quiz from the store, offered on your instance or published in the community store, offer your own, and share a quiz with the other hosts of your instance.
 sidebar:
   order: 8
 ---
 
-You do not have to start from a blank quiz. Your instance has a catalogue of templates offered by its hosts, and it can also offer community quizzes published by other authors. This page covers taking a quiz from either, presenting a quiz another host shares, and offering or sharing your own.
+You do not have to start from a blank quiz. The **Store** tab of **Quizzes** lists the quizzes the hosts of your instance offer, and, when your instance reads it, the community store's, published by other authors. This page covers taking a quiz from it, presenting a quiz another host shares, and offering or sharing your own.
 
 ## Three ways to share, three different things
 
 | | Who sees it | What they get |
 |---|---|---|
 | **Share with the instance’s other hosts** (quiz settings) | The other hosts of your instance, in their quiz list | Your quiz itself, read-only. They can present it without keeping results, or choose **Create a quiz** to get a copy. |
-| **Offer as a template** | Every host of your instance, in **Templates** | A copy in the catalogue, to take independent copies from. |
+| **Offer to the store** | Every host of your instance, in **Store** | A copy in the store, to take independent copies from. |
 | **Export for publication** | Anyone, once you publish the file in the community store | A file checked against what the community store accepts. |
 
 ## Present a quiz another host shares
@@ -31,41 +31,41 @@ The owner may edit, unshare or delete the quiz meanwhile: a game in progress pla
 
 To keep the results, choose **Create a quiz** first, and present your copy.
 
-## Take a template
+## Find a quiz in the store
 
-The **Templates** tab of **Quizzes** lists the quizzes the hosts of this instance have offered as templates, including the twelve sample quizzes QuizDock ships, one per country (**Discover France**, **Discover Japan**…).
+**Store** lists, in one list:
 
-1. Search, filter by language or tags, and sort (**Recently offered**, **Title (A–Z)**, **Most questions**).
-2. Open a template to preview its questions and slides, its author and its licence.
-3. Choose **Create a quiz from this**.
+- the quizzes offered on your instance, marked **This instance**, including the sixteen sample quizzes QuizDock ships, one per country (**Discover France**, **Discover Japan**…);
+- when your instance reads the community store, the quizzes other authors publish, each marked with where it comes from, such as **github.com/quizdock**, its repository under its title.
 
-You get an independent copy in **My quizzes**, as a new draft with its own media: yours to rename, cut, publish and present. Nothing is pushed back to you afterwards: if the author offers a new version, your copy does not change.
+Search, filter by origin (**All**, **This instance**, **Community**), language and tags, and sort (**Recently offered**, **Title (A–Z)**, **Most questions**). Open a quiz to preview its questions and slides, its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
 
-## Offer a quiz as a template
+## Take a quiz
+
+- **A quiz of your instance:** choose **Create a quiz from this**.
+- **A community quiz:** choose **Download a copy**, which gives its size. Your instance downloads it: the card shows the download while it runs. If it fails, the card says why, with **Try again**.
+
+Either way, you get an independent copy in **My quizzes**, as a new draft with its own media: yours to rename, cut, publish and present. Nothing is pushed back to you afterwards: if the author offers a new version, your copy does not change. Taking a community quiz again, while the store holds the same version, opens that copy, as long as you have not changed or archived it.
+
+Quizzes from the community come from other authors: check the source, the licence, the answers and the media credits before you play one. **Report a problem** opens the author's issue tracker with the quiz's details filled in.
+
+## Offer a quiz to the store
 
 1. Mark the quiz ready (**Publish (ready)**).
-2. In its settings, under **Sharing**, choose a **Licence** (CC0, CC BY 4.0 or CC BY-SA 4.0). A template is meant to be reused, so the licence is required: it travels with every copy. Add a few **Tags**, and check the quiz's **Language**, so that other hosts find it.
-3. In **More**, choose **Offer as a template**, then confirm.
+2. In its settings, under **Sharing**, choose a **Licence** (CC0, CC BY 4.0 or CC BY-SA 4.0). A quiz in the store is meant to be reused, so the licence is required: it travels with every copy. Add a few **Tags**, and check the quiz's **Language**, so that other hosts find it.
+3. In **More**, choose **Offer to the store**, then confirm.
 
-The editor confirms with "Offered as a template (revision 1)." Other hosts take their own copies and change them as they please; your quiz is never modified by what they do. Offering it again later replaces the catalogue entry with the new version and raises its revision.
+The editor confirms with "Offered to the store (revision 1)." Other hosts take their own copies and change them as they please; your quiz is never modified by what they do. Offering it again later replaces its entry in the store with the new version and raises its revision.
 
-To stop offering it, choose **Withdraw** on the template in **Templates**. Only its author or an administrator can withdraw a template. The copies already taken are not touched.
+To stop offering it, choose **Withdraw** on it in **Store**. Only its author or an administrator can withdraw it. The copies already taken are not touched.
 
 You must hold the rights to the quiz's content and media. Credit each media (author, licence, source) in its **Credit** field; see [Media](/docs/host/media/).
 
-Templates cannot be offered on the [live demo](https://quizdock-standalone.onrender.com).
+Quizzes cannot be offered to the store on the [live demo](https://quizdock-standalone.onrender.com).
 
-## Community quizzes
+## The community store
 
-When your instance is connected to a community catalogue, **Templates** shows a **Community quizzes** link. Whether it appears is an instance setting: ask whoever runs your instance. The community catalogue is still in preparation and may be empty.
-
-On **Community quizzes**:
-
-1. Search, filter by language and tags, and sort.
-2. Open a quiz to preview its questions, slides and media. Each one shows its author, its licence and its **Source**.
-3. Choose **Create a quiz from this**. The copy lands in your bank as a new draft and does not receive updates. Taking it again, while the store holds the same version, opens that copy, as long as you have not changed or archived it.
-
-Quizzes come from other authors: check the source, the licence, the answers and the media credits before you play one. **Report a problem** opens the author's issue tracker with the quiz's details filled in.
+Whether your instance reads the community store is its administrators' choice: a switch in **Administration → Quizzes**, **Community store**, turns it on with the official store, and other stores can be added by their address. Turned off, the default, the instance makes no request to any store. Ask whoever runs your instance. See [the community store](/store/).
 
 ## Publish to the community store
 
@@ -76,13 +76,13 @@ Quizzes come from other authors: check the source, the licence, the answers and 
 - the **Size**, at most 20 MB by default;
 - **{n} media without a credit**, or **Every media has a credit**.
 
-Each check that fails says how to fix it. **Short name** is how the store knows the quiz in your repository; changing it later makes a new quiz for the store. The store's contributor guide describes how to publish the file.
+Each check that fails says how to fix it. **Short name** is how the store knows the quiz in your repository; changing it later makes a new quiz for the store. The [authors' guide](https://github.com/quizdock/quizdock-store/blob/main/CONTRIBUTING.md) describes how to publish the file; questions go to [Help with the store](https://github.com/orgs/quizdock/discussions/321).
 
 ## Questions
 
-### Does someone who copied my template get my changes?
+### Does someone who copied my quiz get my changes?
 
-No. A copy is independent from the moment it is taken. Offering it again updates the catalogue entry, so later copies get the new version; earlier copies stay as they were.
+No. A copy is independent from the moment it is taken. Offering it again updates its entry in the store, so later copies get the new version; earlier copies stay as they were.
 
 ### Can other hosts change a quiz I share with them?
 

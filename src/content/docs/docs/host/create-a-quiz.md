@@ -14,14 +14,14 @@ In **Quizzes → My quizzes**, **New quiz** offers:
 | Choice | What it does |
 |---|---|
 | **Blank quiz** | A new draft, below. |
-| **From a template…** | Opens **Templates**, to copy a shared quiz. See [Templates and community](/docs/host/templates-and-community/). |
+| **From the store…** | Opens **Store**, to copy a quiz from it. See [The store](/docs/host/templates-and-community/). |
 | **Import a file…** | A QuizDock bundle, a `quiz.json` or a Kahoot spreadsheet. See [Import a quiz](/docs/host/import-a-quiz/). |
 
 **My quizzes** shows your quizzes as a grid or a list (**Display**). Each one shows its first step, as it will look: its first slide, else its cover, else its first question. Its main action (**Present**, or **Publish to present** on a draft) sits at the right.
 
 A blank draft is not a blank page: it opens with an intro slide that shows `{title}` and `{description}` on a random gradient, followed by a first multiple-choice question. The intro follows the quiz as you rename it.
 
-The editor header holds the title (edit it in place), the status with the button that changes it (**Publish (ready)**, **Back to draft** or **Restore**), **Present** and **More** (⋮). **More** opens **History**, **Export**, **Export for publication**, **Offer as a template** (once the quiz is ready), **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
+The editor header holds the title (edit it in place), the status with the button that changes it (**Publish (ready)**, **Back to draft** or **Restore**), **Present** and **More** (⋮). **More** opens **History**, **Export**, **Export for publication**, **Offer to the store** (once the quiz is ready), **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
 
 ## Settings
 
@@ -32,8 +32,8 @@ Next to the description, the quiz's settings are read at a glance. Each one open
 - **Audio**: **Pause after a media**. When a question's audio or video lasts longer than its timer, the question is stretched to the end of the media plus this pause, so nothing is cut mid-play. 1 second by default. The sound level and who hears the audio are the lobby's; see [Audio and projection](/docs/host/sound-and-projection/).
 - **Language**: the language the quiz is written in. The participants' screens follow it, unless the lobby picks another; a new true or false question starts with **True** and **False** in it.
 - **Sharing**:
-  - **Share with the instance’s other hosts**: they see the quiz in their list, read-only. They can present it without keeping results, or create their own copy. Unchecked, it stays yours alone. See [Templates and community](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
-  - **Licence**: **CC0 — no conditions**, **CC BY 4.0 — credit the author** or **CC BY-SA 4.0 — credit, share alike**. Required to offer the quiz as a template.
+  - **Share with the instance’s other hosts**: they see the quiz in their list, read-only. They can present it without keeping results, or create their own copy. Unchecked, it stays yours alone. See [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
+  - **Licence**: **CC0 — no conditions**, **CC BY 4.0 — credit the author** or **CC BY-SA 4.0 — credit, share alike**. Required to offer the quiz to the store.
   - **Tags**: up to 5 keywords. Press Enter to add one.
 
 ## The quiz's flow

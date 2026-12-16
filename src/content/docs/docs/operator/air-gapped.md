@@ -9,7 +9,7 @@ QuizDock runs on a network with no Internet access. This page says what to turn 
 
 ## What works offline
 
-Everything a game needs runs on the server: the application, PostgreSQL, Redis, the media, the templates. The pages load no script, font or style from elsewhere: the Content-Security-Policy limits scripts, styles, fonts and requests to the instance's own origin.
+Everything a game needs runs on the server: the application, PostgreSQL, Redis, the media, the store. The pages load no script, font or style from elsewhere: the Content-Security-Policy limits scripts, styles, fonts and requests to the instance's own origin.
 
 With these three conditions, the server makes no outgoing request:
 
@@ -22,7 +22,7 @@ With these three conditions, the server makes no outgoing request:
 
    Or put both variables in `.env`.
 2. **Local mode, or an identity provider on your own network.** In OIDC mode, the backend talks to the provider for discovery, tokens and keys.
-3. **The community catalogue left off.** `QUIZ_STORE_URL` is empty by default: keep it so.
+3. **The community store left off.** `QUIZ_STORE_URL` is empty by default: keep it so.
 
 Browsers also follow two kinds of links the server does not: the feedback links on the home page (set `APP_FEEDBACK_URL=none` to hide them) and images a quiz's text points to on the web (they simply do not show offline).
 

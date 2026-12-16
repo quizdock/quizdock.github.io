@@ -5,7 +5,7 @@ sidebar:
   order: 10
 ---
 
-A QuizDock instance keeps its data in three places: the PostgreSQL database, the media folder and the templates folder. A backup takes all three at the same moment, with the configuration.
+A QuizDock instance keeps its data in three places: the PostgreSQL database, the media folder and the store folder. A backup takes all three at the same moment, with the configuration.
 
 ## What to keep
 
@@ -15,12 +15,12 @@ A QuizDock instance keeps its data in three places: the PostgreSQL database, the
 | Keycloak accounts and configuration (full setup) | PostgreSQL, database `keycloak` | Yes, `keycloak.sql` |
 | Authentik accounts and configuration (full setup) | PostgreSQL, database `authentik` | Yes, `authentik.sql` |
 | Uploaded images, videos, audio | `MEDIA_DIR` (`/data/media`) | Yes, `media/` |
-| Templates folder | `STORE_DIR` (`/data/store`) | Yes, `store/` |
+| Store folder | `STORE_DIR` (`/data/store`) | Yes, `store/` |
 | Configuration | `.env` | Yes, `env` |
 | Your logo and stylesheet | The `branding/` folder you mount | **No**: keep a copy yourself |
 | The live state of games in progress | Redis | No: it lasts as long as a game |
 
-The media and the templates are files, not rows: a database without the matching media folder shows quizzes with missing images. Keep the three together.
+The media and the store are files, not rows: a database without the matching media folder shows quizzes with missing images. Keep the three together.
 
 ## Take a backup
 
@@ -39,7 +39,7 @@ Or into a folder of your choice:
 What it does:
 
 1. Dumps the QuizDock database with `pg_dump --clean --if-exists` into `database.sql`, and in the full setup the provider's database into `keycloak.sql` or `authentik.sql`. The instance keeps running: the dump is consistent on its own.
-2. Copies the media and the templates out of the application container (`media/`, `store/`).
+2. Copies the media and the store out of the application container (`media/`, `store/`).
 3. Copies `.env` as `env`.
 4. Prints the size of the backup.
 

@@ -24,7 +24,7 @@ A session that ends because the host did not come back, or a quiz stopped with *
 
 Players see a notice on their phone that says what is recorded about them.
 
-A quiz another host shares, presented without keeping results, keeps nothing whatever these choices: no session, no results, no answers. See [Templates and community](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
+A quiz another host shares, presented without keeping results, keeps nothing whatever these choices: no session, no results, no answers. See [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
 
 ## Open a quiz's history
 

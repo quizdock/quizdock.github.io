@@ -22,13 +22,13 @@ The first two run in **local mode** (`AUTH_MODE=none`), the last two in **OIDC m
 
 - **You want to see it work in five minutes:** standalone. Or try the [live demo](https://quizdock-standalone.onrender.com) first, without installing anything.
 - **One person presents at a time, on a network you trust:** Compose in local mode. The host seat is taken by typing a name, and anyone who types the same name gets it back unless its holder locked it with a passphrase.
-- **Several hosts, each with their own quiz bank, or an instance reachable from the Internet:** OIDC mode, with your provider or the bundled Keycloak or Authentik. The one-click [Render instance](/docs/try/) is the exception: a trial reachable from the Internet in local mode, its host seat locked with a passphrase.
+- **Several hosts, each with their own quizzes, or an instance reachable from the Internet:** OIDC mode, with your provider or the bundled Keycloak or Authentik. The one-click [Render instance](/docs/try/) is the exception: a trial reachable from the Internet in local mode, its host seat locked with a passphrase.
 - **Hundreds of players at once:** a Compose setup. The measured figures and their conditions are in [Sizing](/docs/operator/sizing/).
 
 ## What every setup shares
 
 - **The image.** `fchaussin/quizdock` on [Docker Hub](https://hub.docker.com/r/fchaussin/quizdock), for `amd64` and `arm64`. One process serves the pages, the API and the game socket on port 3000: there is no separate web server to run.
-- **The data.** PostgreSQL holds accounts, quizzes, settings changed in the administration and archived results. Redis holds the live state of games. Uploaded media and the templates folder are files on volumes. See [Back up an instance](/docs/operator/backup/).
+- **The data.** PostgreSQL holds accounts, quizzes, settings changed in the administration and archived results. Redis holds the live state of games. Uploaded media and the store folder are files on volumes. See [Back up an instance](/docs/operator/backup/).
 - **The administration.** The same web administration in every setup. See the [administration overview](/docs/admin/overview/).
 - **The tools.** The `./quizdock` script on the server, and the `qd` command inside the container. See [Command line](/docs/operator/cli/).
 

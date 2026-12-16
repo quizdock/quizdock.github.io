@@ -5,11 +5,11 @@ import { DEMO_URL, DOCKER_HUB_URL } from '../../site';
 const faq = [
   {
     q: 'Can QuizDock run without Internet?',
-    a: `<p>Yes, on an isolated local network. Answer <b>No</b> to <b>Does this instance reach the Internet?</b> in the setup wizard: the update check is turned off and the links to online media libraries are hidden. Leave the community catalogue unset (the default), and use local mode or an identity provider on your network. The server then makes no outgoing request. Images from the web in a quiz are loaded by the browser, not the server.</p>`,
+    a: `<p>Yes, on an isolated local network. Answer <b>No</b> to <b>Does this instance reach the Internet?</b> in the setup wizard: the update check is turned off and the links to online media libraries are hidden. Leave the community store unset (the default), and use local mode or an identity provider on your network. The server then makes no outgoing request. Images from the web in a quiz are loaded by the browser, not the server.</p>`,
   },
   {
     q: 'Where is QuizDock data stored?',
-    a: `<p>On the machine you run it on. Accounts, quizzes, results, feedback, settings and the audit are in PostgreSQL; live games in Redis; uploaded media and the templates folder on two volumes; the configuration in <code>.env</code>. The standalone image keeps all of it in one Docker volume.</p>`,
+    a: `<p>On the machine you run it on. Accounts, quizzes, results, feedback, settings and the audit are in PostgreSQL; live games in Redis; uploaded media and the store folder on two volumes; the configuration in <code>.env</code>. The standalone image keeps all of it in one Docker volume.</p>`,
   },
   {
     q: 'Does QuizDock send data to a cloud service?',
@@ -60,7 +60,7 @@ const faq = [
           <tr><td>PostgreSQL</td><td>Accounts, quizzes, archived results, feedback, settings changed from the administration, the audit.</td></tr>
           <tr><td>Redis</td><td>Live games (expire after 4 hours), sign-in sessions with an identity provider.</td></tr>
           <tr><td>Media volume</td><td>Uploaded images, videos and audio files (<code>/data/media</code>).</td></tr>
-          <tr><td>Store volume</td><td>Quizzes shared as templates (<code>/data/store</code>).</td></tr>
+          <tr><td>Store volume</td><td>Quizzes offered to the store (<code>/data/store</code>).</td></tr>
           <tr><td><code>.env</code></td><td>The configuration and its secrets, in the instance's folder.</td></tr>
         </tbody>
       </table>
@@ -78,7 +78,7 @@ const faq = [
         <thead><tr><th>Request</th><th>To</th><th>Default</th><th>What is sent</th></tr></thead>
         <tbody>
           <tr><td>Update check</td><td><code>api.github.com</code></td><td>On (<code>UPDATE_CHECK=true</code>), at most once a day, when an administration page, <code>./quizdock status</code> or <code>version</code> asks</td><td>Nothing but the request: GitHub sees the server's IP and its version in the user agent.</td></tr>
-          <tr><td>Community catalogue</td><td>The registries in <code>QUIZ_STORE_URL</code>, files only from allowed hosts (<code>QUIZ_STORE_HOSTS</code>)</td><td>Off (<code>QUIZ_STORE_URL</code> empty)</td><td>No identity, no quiz, no result.</td></tr>
+          <tr><td>Community store</td><td>The registries in <code>QUIZ_STORE_URL</code>, files only from allowed hosts (<code>QUIZ_STORE_HOSTS</code>)</td><td>Off (<code>QUIZ_STORE_URL</code> empty)</td><td>No identity, no quiz, no result.</td></tr>
           <tr><td>Identity provider</td><td>Your provider's discovery, token and key endpoints</td><td>Only with <code>AUTH_MODE=oidc</code></td><td>The standard OpenID Connect exchanges. The provider can be on your internal network.</td></tr>
         </tbody>
       </table>
@@ -104,7 +104,7 @@ const faq = [
       <p>
         Yes, on an isolated local network. Answer <b>No</b> to <b>Does this instance reach the Internet?</b> in the setup
         wizard, or run <code>./quizdock qd presets.apply --internet=offline</code>: the update check is turned off and the
-        media library links are hidden. With the community catalogue left unset (the default), and local mode or an identity
+        media library links are hidden. With the community store left unset (the default), and local mode or an identity
         provider on your network, the server makes no outgoing request. Images from the web in a quiz are loaded by the
         browser, not the server.
       </p>

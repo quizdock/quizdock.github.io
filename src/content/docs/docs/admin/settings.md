@@ -36,7 +36,7 @@ Below, **Outside the application** lists the variables read by Docker Compose, t
 | Level | Meaning | From the web |
 |---|---|---|
 | **C1** | "Critical: start-up, data or security." Database, Redis, `AUTH_MODE`, the OIDC client, ports, folders, the `ADMIN_*` variables. | Never. Set in `.env`, then the instance restarted. |
-| **C2** | "High: who may enter, how much may be stored." Open access, the community catalogues, the media and import limits. | With `ADMIN_WEB_SCOPE=write`. Each change confirmed. |
+| **C2** | "High: who may enter, how much may be stored." Open access, the community stores, the media and import limits. | With `ADMIN_WEB_SCOPE=write`. Each change confirmed. |
 | **C3** | "Normal: how the instance behaves." Invitation addresses, game timings. | With `ADMIN_WEB_SCOPE=write`. |
 | **C4** | "Cosmetic: look and wording." Name, language, logo, feedback links, transitions, the update check. | With `ADMIN_WEB_SCOPE=write`. |
 

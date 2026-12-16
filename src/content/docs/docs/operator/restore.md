@@ -42,7 +42,7 @@ A restore **replaces** the current database, and in the full setup the provider'
 ## What it leaves alone
 
 - **`.env`.** The backup's `env` file is not put back. Compare it with the current `.env` and copy what you need. In particular, the database password in `.env` must stay the one the current database volume was created with.
-- **Files added since the backup.** Media and templates are copied over the current folders; files the backup does not have stay where they are. The media clean-up deletes the files no media points to, once an administrator runs it or turns on **Automatic clean-up** ([Media](/docs/admin/media/#clean-up)).
+- **Files added since the backup.** Media and store are copied over the current folders; files the backup does not have stay where they are. The media clean-up deletes the files no media points to, once an administrator runs it or turns on **Automatic clean-up** ([Media](/docs/admin/media/#clean-up)).
 - **The `branding/` folder**, which the backup does not hold.
 
 Keep the database and the media from the **same** backup. A database older than the media folder is detected: the application then stops deleting stored files and says so in its log, but the media it cannot find are not shown until the two match.

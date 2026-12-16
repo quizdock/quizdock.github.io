@@ -31,7 +31,7 @@ In Redis, for a short time:
 | A sign-in in progress | 10 minutes |
 | Wrong PINs from one address | 60 seconds |
 
-On disk: the media files hosts upload, and the templates folder.
+On disk: the media files hosts upload, and the store folder.
 
 In the browser: in OIDC mode, two cookies for the session (`qd_session`, `qd_login`), unreadable by scripts. The browser's local storage keeps interface preferences, the participant's nickname and avatar, a device id, a reconnection token, and which quizzes were already rated. There are no tracking cookies.
 
@@ -52,7 +52,7 @@ In OIDC mode with open access allowed, the host also chooses how participants jo
 
 ### Another host's shared quiz
 
-A host may present a quiz another host shares, without keeping results (see [Templates and community](/docs/host/templates-and-community/#present-a-quiz-another-host-shares)). Such a game archives nothing, however it ends: no session, no results, no answers. Full capture and personalised tracking are off for it. Only its ratings reach the quiz, without the nickname; the quiz's owner reads them as **Anonymous**.
+A host may present a quiz another host shares, without keeping results (see [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares)). Such a game archives nothing, however it ends: no session, no results, no answers. Full capture and personalised tracking are off for it. Only its ratings reach the quiz, without the nickname; the quiz's owner reads them as **Anonymous**.
 
 ### What participants are told
 
@@ -114,7 +114,7 @@ An archived session cannot be deleted on its own before that: it goes when its q
 A QuizDock server makes these requests, and no other:
 
 1. **The update check** (`UPDATE_CHECK`, on by default): GitHub, at most once a day. GitHub sees the server's IP address; nothing else is sent. See [Health](/docs/admin/health/#version).
-2. **The community catalogues** (`QUIZ_STORE_URL`, empty by default): the catalogues listed there, the download hosts `QUIZ_STORE_HOSTS` adds, and the hosts of your own store on your network that `QUIZ_STORE_PRIVATE_HOSTS` names (set in `.env` only). The services see the server's IP address; no identity, content or results are sent.
+2. **The community stores** (`QUIZ_STORE_URL`, empty by default): the stores listed there, the download hosts `QUIZ_STORE_HOSTS` adds, and the hosts of your own store on your network that `QUIZ_STORE_PRIVATE_HOSTS` names (set in `.env` only). The services see the server's IP address; no identity, content or results are sent.
 3. **The identity provider**, in OIDC mode, which may be on your own network.
 4. **The demo's audience counter**, only on a public demo (`DEMO_MODE=true`) with `DEMO_STATS_URL` and `DEMO_STATS_TOKEN` set: page views, starts and time on page, each visitor as a hash salted for the day, and a country. No cookie; the IP address and the browser never leave the server.
 

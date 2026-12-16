@@ -54,7 +54,7 @@ const faq = [
         <tbody>
           <tr><td>PostgreSQL</td><td><b>Accounts</b>: the identifier from the provider (or a local name), display name, e-mail if the provider gives one, roles, language, preferences.<br /><b>Archived sessions</b>: host, PIN, lobby, number of players, success rate, a copy of the quiz, the host's privacy choices, the date to keep it until.<br /><b>Results per participant</b>: nickname, score, rank, counts, average time, best streak, linked to the account if there is one.<br /><b>Each answer</b>: only with <b>Record all answers</b>.<br /><b>Feedback</b>: nickname, a 1 to 5 rating, an optional comment.<br /><b>Audit</b>: who did what in the administration, with the client's IP address.</td></tr>
           <tr><td>Redis</td><td>Live games (4 hours), sign-in sessions (forgotten after 24 hours unused), the sign-in handshake (10 minutes), a count of wrong PINs per address (60 seconds).</td></tr>
-          <tr><td>Disk</td><td>Uploaded media and the templates folder.</td></tr>
+          <tr><td>Disk</td><td>Uploaded media and the store folder.</td></tr>
         </tbody>
       </table>
     </div>
@@ -130,7 +130,7 @@ const faq = [
       <p>
         One request is on by default: the update check asks <code>api.github.com</code> for the latest release, at most
         once a day. GitHub sees the server's IP address and version, nothing else; <code>UPDATE_CHECK=false</code> turns it
-        off. The community catalogue is off by default and sends no identity, quiz or result. With an identity provider,
+        off. The community store is off by default and sends no identity, quiz or result. With an identity provider,
         the server talks to it. There is no telemetry, no e-mail and no webhook.
       </p>
       <p><a class="more-link" href="/self-hosted/">Every outgoing request →</a></p>

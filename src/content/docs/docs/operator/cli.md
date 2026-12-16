@@ -39,8 +39,8 @@ It reads the setup (`QUIZDOCK_MODE`: `compose`, `full` or `standalone`) and ever
 
 | Command | What it does |
 |---|---|
-| `backup [dir]` | Database dump, media, templates and `.env`, into `./backups/quizdock-YYYYMMDD-HHMMSS/` or `dir`. See [Back up an instance](/docs/operator/backup/). |
-| `restore <dir>` | Replaces the database, media and templates with a backup, after confirmation. See [Restore an instance](/docs/operator/restore/). |
+| `backup [dir]` | Database dump, media, store and `.env`, into `./backups/quizdock-YYYYMMDD-HHMMSS/` or `dir`. See [Back up an instance](/docs/operator/backup/). |
+| `restore <dir>` | Replaces the database, media and store with a backup, after confirmation. See [Restore an instance](/docs/operator/restore/). |
 | `upgrade [tag]` | Backup, pull, restart with migrations, doctor. See [Upgrade](/docs/operator/upgrade/). |
 | `db:roles` | Gives QuizDock, and Keycloak in the full setup, a PostgreSQL role of its own, on an install made before 0.13.2 (Authentik always had its own). Backup first. See [Upgrade](/docs/operator/upgrade/#give-quizdock-its-own-database-role). |
 
@@ -54,10 +54,10 @@ It reads the setup (`QUIZDOCK_MODE`: `compose`, `full` or `standalone`) and ever
 | `seat:status`, `seat:release` | Local mode: who holds the host seat; free it, whoever holds it. |
 | `user:list` | Accounts, with subject, e-mail, role, operator grant and quiz count. |
 | `user:set-role <sub\|email> <roles>` | Grants `host`, `admin` or `host,admin`; `player` withdraws the grant. |
-| `samples:load <sub\|email>` | Adds the sample quizzes to that account's bank. |
+| `samples:load <sub\|email>` | Adds the sample quizzes to that account. |
 | `quiz:list [<sub\|email>]` | Quizzes with id, title, owner, status, question count. |
 | `quiz:export <id> <file.zip>` | Writes a quiz bundle to a file on the server, whoever owns the quiz. |
-| `quiz:import <file> <sub\|email>` | Creates a draft in that account's bank from a bundle (zip or `quiz.json`) or a Kahoot `.xlsx` template on the server. |
+| `quiz:import <file> <sub\|email>` | Creates a draft for that account from a bundle (zip or `quiz.json`) or a Kahoot `.xlsx` template on the server. |
 | `quiz:validate <file>` | Checks a text-only `quiz.json` without writing anything. Exit code 0 when valid, 1 when not. |
 | `quiz:transfer <quiz-id> <sub\|email>` | Hands a quiz over to another account, with the media only it uses and its archived games. Refused while it is being played. |
 | `sessions:purge [--dry-run]` | Deletes the archived games past their retention date, with their results. |
@@ -188,7 +188,7 @@ QuizDock ships a local **stdio** MCP server, for chatbot clients that can start 
 |---|---|
 | `quiz_format` | The current format guide, generated from the importer's schemas. |
 | `validate_quiz` | Checks a complete `quiz.json`, given as a string: up to 100 errors and 100 completeness warnings. Writes nothing. |
-| `import_quiz` | Creates a new draft in the configured host's bank. Only with `--user`. Never overwrites a quiz. |
+| `import_quiz` | Creates a new draft for the configured host. Only with `--user`. Never overwrites a quiz. |
 
 Input is text only: no images, audio, archives or media URLs. Add the media in the editor afterwards, and check the correct answers before playing.
 

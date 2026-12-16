@@ -52,7 +52,7 @@ On the [live demo](https://quizdock-standalone.onrender.com) uploads are off, in
 - **Alternative text**: read aloud by screen readers. Describe what the picture shows when it carries part of the question; leave it empty when it is decoration. In an **Image choice**, every picture needs one: it is the answer for whoever cannot see it.
 - **Credit**: author, licence and source, for example "Photo: Lin Wei, CC BY 4.0, openverse.org". It shows in the preview's **Credits** and at the end of the quiz. A CC BY licence asks for it.
 
-Credits matter if you share the quiz: **Export for publication** lists every media without one. See [Templates and community](/docs/host/templates-and-community/).
+Credits matter if you share the quiz: **Export for publication** lists every media without one. See [The store](/docs/host/templates-and-community/).
 
 ## The media library
 

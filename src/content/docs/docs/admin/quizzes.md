@@ -43,7 +43,7 @@ For an account that left, or a colleague who takes over.
 
 The media only this quiz uses follow it. A media the previous owner also uses in another quiz stays with them. The quiz's archived sessions follow too, so the new owner can read their results.
 
-This is not how hosts share their work with each other: they share a quiz with the other hosts, read-only, or offer a copy as a template. See [Templates and community](/docs/host/templates-and-community/).
+This is not how hosts share their work with each other: they share a quiz with the other hosts, read-only, or offer a copy to the store. See [The store](/docs/host/templates-and-community/).
 
 From the command line, on the server, in the instance's folder:
 
@@ -62,8 +62,8 @@ Export it first if anyone may need it again. Deleting a quiz also removes the fe
 
 | Button | What it does |
 |---|---|
-| **Import a quiz for an account** | Creates a draft in an account's bank from a bundle: a zip, a `quiz.json`, or a Kahoot spreadsheet. The file is limited by `IMPORT_MAX_BYTES` (50 MB by default). |
-| **Add the sample quizzes** | Adds the sample quizzes to an account's bank, ready to present. |
+| **Import a quiz for an account** | Creates a draft for an account from a bundle: a zip, a `quiz.json`, or a Kahoot spreadsheet. The file is limited by `IMPORT_MAX_BYTES` (50 MB by default). |
+| **Add the sample quizzes** | Adds the sample quizzes to an account, ready to present. |
 | **Purge old sessions** | Deletes the archived sessions past their retention date, with their results. **Preview** first says what it would delete. |
 
 An account is given by its subject (`local:<name>` in local mode) or its e-mail.
@@ -87,4 +87,4 @@ Search the owner in **Administration → Quizzes**. An archived quiz is filtered
 
 ### Can I edit someone else's quiz?
 
-No. An administrator reads it; only its owner edits it. Hand it over to the person who will edit it, or export it and import a copy into their bank.
+No. An administrator reads it; only its owner edits it. Hand it over to the person who will edit it, or export it and import a copy into their account.

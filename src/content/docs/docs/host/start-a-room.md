@@ -43,7 +43,7 @@ The lobby's **Before starting** section is locked while a quiz is played, and ch
 - In OIDC mode, a note recalls how participants join: **Accounts required** or **Open access**.
 - With media in the quiz, a note on the media sent ahead: the participants' devices receive the next question's image, audio or video a few seconds before it appears, never its text nor its answers.
 
-For a quiz another host shares, **Record all answers** and **Personalised tracking** are greyed: "Another host’s quiz, presented as it is: nothing of it is kept." See [Templates and community](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
+For a quiz another host shares, **Record all answers** and **Personalised tracking** are greyed: "Another host’s quiz, presented as it is: nothing of it is kept." See [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
 
 **Lobby settings** holds what can change at any time, during a quiz too:
 
