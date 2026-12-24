@@ -9,7 +9,7 @@ Two tools, one name:
 
 | Tool | Where it runs | What it does |
 |---|---|---|
-| `./quizdock` script | On the server, in the instance's folder. Needs Docker with the Compose plugin, and curl | Install, start, stop, logs, backup, restore, upgrade; relays the administration commands |
+| `./quizdock` script | On the server, in the instance's folder. Needs Docker with the Compose plugin, and curl | Install, start, stop, logs, backup, restore, upgrade, rollback; relays the administration commands |
 | `qd` | Inside the application container | Doctor, host seat, accounts, sample quizzes, quiz export and import, retention purge, every administration operation |
 
 You normally use only the script: it runs `qd` in the right container for you.
@@ -41,7 +41,8 @@ It reads the setup (`QUIZDOCK_MODE`: `compose`, `full` or `standalone`) and ever
 |---|---|
 | `backup [dir]` | Database dump, media, store and `.env`, into `./backups/quizdock-YYYYMMDD-HHMMSS/` or `dir`. See [Back up an instance](/docs/operator/backup/). |
 | `restore <dir>` | Replaces the database, media and store with a backup, after confirmation. See [Restore an instance](/docs/operator/restore/). |
-| `upgrade [tag]` | Backup, pull, restart with migrations, doctor. See [Upgrade](/docs/operator/upgrade/). |
+| `upgrade [tag]` | Backup or restore point, pull, restart with migrations, doctor. See [Upgrade](/docs/operator/upgrade/). |
+| `rollback [tag]` | Back to the release the last upgrade left, or to `tag`, through its restore point, after confirmation: the database, media and store as they were then. Backup first. Compose and full, with `QUIZDOCK_RESTORE_POINTS` above `0`. See [Upgrade](/docs/operator/upgrade/#go-back-to-an-earlier-release). |
 | `db:roles` | Gives QuizDock, and Keycloak in the full setup, a PostgreSQL role of its own, on an install made before 0.13.2 (Authentik always had its own). Backup first. See [Upgrade](/docs/operator/upgrade/#give-quizdock-its-own-database-role). |
 
 ### Administration, relayed to qd
@@ -57,7 +58,7 @@ It reads the setup (`QUIZDOCK_MODE`: `compose`, `full` or `standalone`) and ever
 | `samples:load <sub\|email>` | Adds the sample quizzes to that account. |
 | `quiz:list [<sub\|email>]` | Quizzes with id, title, owner, status, question count. |
 | `quiz:export <id> <file.zip>` | Writes a quiz bundle to a file on the server, whoever owns the quiz. |
-| `quiz:import <file> <sub\|email>` | Creates a draft for that account from a bundle (zip or `quiz.json`) or a Kahoot `.xlsx` template on the server. |
+| `quiz:import <file> <sub\|email>` | Creates a draft for that account from a bundle (zip or `quiz.json`), a Kahoot `.xlsx` template or a QTI package (2.1, 2.2 or 3) on the server. For the last two, it prints what was converted and what was left out. |
 | `quiz:validate <file>` | Checks a text-only `quiz.json` without writing anything. Exit code 0 when valid, 1 when not. |
 | `quiz:transfer <quiz-id> <sub\|email>` | Hands a quiz over to another account, with the media only it uses and its archived games. Refused while it is being played. |
 | `sessions:purge [--dry-run]` | Deletes the archived games past their retention date, with their results. |
@@ -78,9 +79,9 @@ Variables of the shell environment read by the script itself, not from `.env`:
 | `QUIZDOCK_COMPOSE_FILE` | `docker-compose.prod.yml` | The Compose file |
 | `QUIZDOCK_ENV_FILE` | `.env` | The environment file |
 | `QUIZDOCK_CONTAINER` | `quizdock` | The standalone container's name |
-| `QUIZDOCK_BACKUP_DIR` | `./backups` | Where `backup` writes |
+| `QUIZDOCK_BACKUP_DIR` | `./backups` | Where `backup` writes, and the folder that holds `restore-points/`: Compose mounts it, so give it to every command |
 
-From `.env`, the script reads only `QUIZDOCK_MODE`, `QUIZDOCK_IAM`, `QUIZDOCK_TAG`, `HTTP_PORT`, `KEYCLOAK_PORT`, `AUTHENTIK_PORT`, `POSTGRES_USER`, `POSTGRES_DB`, `QUIZDOCK_DB_USER` and `KEYCLOAK_DB_USER`, and checks the passwords it finds there.
+From `.env`, the script reads only `QUIZDOCK_MODE`, `QUIZDOCK_IAM`, `QUIZDOCK_TAG`, `QUIZDOCK_PREVIOUS_TAG`, `QUIZDOCK_RESTORE_POINTS`, `HTTP_PORT`, `KEYCLOAK_PORT`, `AUTHENTIK_PORT`, `POSTGRES_USER`, `POSTGRES_DB`, `QUIZDOCK_DB_USER` and `KEYCLOAK_DB_USER`, and checks the passwords it finds there.
 
 ## qd, inside the container
 
@@ -93,7 +94,7 @@ docker exec quizdock qd doctor                                       # standalon
 
 ### Operations
 
-Every command above is an operation of the administration, also reachable by its own name. `qd operations` lists them all, with their parameters. A few:
+Most commands above are operations of the administration, also reachable by their own name. `qd operations` lists them all, with their parameters. A few:
 
 ```sh
 ./quizdock qd operations
@@ -171,7 +172,7 @@ The account must have signed in once. A grant outranks the seat and the provider
 ### Upgrade
 
 ```sh
-./quizdock upgrade 0.20.1
+./quizdock upgrade 0.23.0
 ```
 
 ## Annex: the MCP connector (experimental)

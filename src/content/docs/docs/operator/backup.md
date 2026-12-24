@@ -63,7 +63,7 @@ Delete old backups yourself, and copy them off the server: a backup on the same 
 
 ## Before an upgrade
 
-`./quizdock upgrade` takes a backup first, by itself. See [Upgrade](/docs/operator/upgrade/).
+`./quizdock upgrade` takes a backup first, by itself. With `QUIZDOCK_RESTORE_POINTS` above `0`, it keeps that backup as a restore point in `./backups/restore-points/`, for `./quizdock rollback`, and deletes the older ones. See [Upgrade](/docs/operator/upgrade/#go-back-to-an-earlier-release).
 
 ## Without the script
 

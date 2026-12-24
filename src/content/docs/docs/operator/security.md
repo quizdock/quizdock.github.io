@@ -45,7 +45,7 @@ On every push to the development and main branches, every pull request, and ever
 ## What you are responsible for
 
 - **Secrets.** `.env` holds the database passwords and, in the full setup, the provider's passwords and secrets. `./quizdock init` generates them at random and writes `.env` readable by its owner only. A Compose file started without `.env` falls back to the password `live`: never do that on a reachable server.
-- **Backups.** They hold `.env` and personal data. See [Back up an instance](/docs/operator/backup/).
+- **Backups.** They hold `.env` and personal data, and so do the restore points, which the application can read. See [Back up an instance](/docs/operator/backup/).
 - **HTTPS.** Put a reverse proxy with a certificate in front of any instance reachable from outside. See [Reverse proxy](/docs/operator/reverse-proxy/).
 - **Updates.** The images do not update themselves.
 
@@ -76,8 +76,8 @@ Wrong administration tokens are limited to 10 per address and 50 in total per 15
 
 ## Other protections
 
-- **Content-Security-Policy on every page:** scripts, fonts and requests from the instance only, styles too apart from inline style attributes; no inline script, no `eval` (WebAssembly is allowed for the in-browser media converter); no frames; the pages cannot be embedded by another site. Images may come from `https:` addresses, for the images a quiz's text points to.
-- **Wrong PINs:** 30 a minute per client address. Behind a proxy, set `TRUST_PROXY` so the address is the client's. See [Reverse proxy](/docs/operator/reverse-proxy/#trust_proxy-who-may-speak-for-the-client).
+- **Content-Security-Policy on every page:** scripts, fonts and requests from the instance only, styles too apart from inline style attributes; no inline script, no `eval` (WebAssembly is allowed for the in-browser media converter); no frames; the pages cannot be embedded by another site. Images may come from `https:` addresses, for the editor; a text shown to participants keeps the images this instance serves only.
+- **Wrong PINs:** 30 a minute per client address (an IPv6 `/64` counts as one). Behind a proxy, set `TRUST_PROXY` so the address is the client's. See [Reverse proxy](/docs/operator/reverse-proxy/#trust_proxy-who-may-speak-for-the-client).
 - **Uploads** are checked by their content, not their name; SVG is refused.
 - **The setup token** works once and expires 24 hours after it was created. Each start while the setup is open, and each `qd setup.token`, replaces it.
 

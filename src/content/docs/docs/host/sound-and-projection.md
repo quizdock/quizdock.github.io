@@ -13,7 +13,7 @@ The console has three views: **Console** (your controls), **Projection** (what t
 
 To put the projection on the big screen:
 
-1. In the console, choose **Projection window**, at the end of the second row. It opens the projection in a new tab.
+1. In the console, choose **Projection window**, above the stage. It opens the projection in a new tab.
 2. Drag that tab out of the browser window, onto the projector or the second screen.
 3. Choose **Fullscreen** in it.
 4. Click once anywhere in the projection and choose **Turn audio on**.
@@ -26,7 +26,7 @@ The console never plays the quiz's audio, so you can keep it on a laptop facing 
 
 When the projector hangs on another computer than yours, make a screen on that computer the lobby's projection:
 
-1. In the console, choose **⋮** next to **Projection window**: **Project from another device**.
+1. In the console, choose **Project from another device**, the button next to **Projection window**.
 2. On the computer connected to the projector, open the address it shows, or scan its QR code. Its **Share** sends that address alone, through the share sheet or the clipboard.
 3. That screen shows a **Projection code** of 4 digits, in its bottom-left corner.
 4. Type it in **Code shown on that screen** and choose **Make it the projection**. The console says "That screen is now the lobby's projection."
@@ -37,16 +37,16 @@ Only the projection (the window **Projection window** opens, or a screen you pai
 
 ## Lobby audio
 
-The console's gear, **Lobby settings**, holds the lobby's audio in three tabs. Everything is off in a new lobby. Open it in the lobby or at any moment of the game. Next to it, the room sound sets the projection's **Master** level and mutes it; **All audio settings** opens the tabs.
+The console's gear, **Lobby settings**, holds the lobby's audio in three tabs. A new lobby plays no music and no effect until you turn them on. Open it in the lobby or at any moment of the game. Next to it, the room sound sets the projection's **Master** level and mutes it; **All audio settings** opens the tabs.
 
 **Audio**:
 
-- **Projection audio** switches the projection's audio off and on; while it is off the console shows **Lobby muted**, and the levels are kept for when it is back.
+- **Projection audio** switches the projection's audio off and on; while it is off the room sound button turns red (**Room sound muted**), and the levels are kept for when it is back.
 - **Who hears the audio**: **Projection only**, **Projection and remote participants** (the default) or **Every device**. It holds for the whole lobby: the quiz's audio, the music and the effects. Changed during a quiz, it applies from the next step.
 - **Sound level**: every sound of the lobby is brought to **Loud (−14 LUFS, streaming)**, **Balanced (−16 LUFS)** (the default) or **Calm (−23 LUFS, broadcast)**. The files are not changed.
-- Three levels balance the lobby: **Media** (the quiz's own audio and videos), **Music** and **Effects**.
+- Three levels balance the lobby: **Media** (the quiz's own audio and videos), **Music** and **Effects**. Each can be muted on its own.
 
-**Music**: **None** or an audio file from the library. **When it plays**: **While participants answer** (it steps out while a question plays its own audio or video, and between questions, then comes back where it was), **All game, quieter between answers**, **All game**, or **Custom**, a music for each period of the game.
+**Music**: **None** or an audio file from the library. **When it plays**: **While participants answer** (it steps out while a question plays its own audio or video, and between questions, then comes back where it was), **All game, quieter between answers**, or **All game**. **Customize by period** sets a music for each period of the game (**Custom**); **Save this setting…** keeps it under a name, listed under **My settings** in all your lobbies.
 
 **Sound effects**:
 
@@ -59,7 +59,7 @@ The console's gear, **Lobby settings**, holds the lobby's audio in three tabs. E
 | **Countdown** | Over the last five seconds of the time, the end effect on zero. Stops if everyone has answered. |
 | **Time's up** | When the question ends: on zero, or as soon as everyone has answered. |
 
-Each effect is either **Built-in (synthesised)** or **An audio file from the library…**: upload one, or take one of your audio files or of the instance's. **Hear "{name}" (here only)** plays an effect on your own device to check it. When the quiz's [theme](/docs/host/quiz-themes/) has an effect of its own, it plays instead of the built-in one; an effect you pick here still wins.
+Each effect is either **Built-in (synthesised)** (**Hint** and **50:50** have three built-in sounds to choose from) or **An audio file from the library…**: upload one, or take one of your audio files or of the instance's. **Hear "{name}" (here only)** plays an effect on your own device to check it. When the quiz's [theme](/docs/host/quiz-themes/) has an effect of its own, it plays instead of the built-in one; an effect you pick here still wins.
 
 The projection plays all of it. Participants following from home also hear the music and the effects; phones on site stay silent. See [Remote participants](/docs/host/remote-participants/).
 
@@ -84,7 +84,7 @@ Before a question with media, every device that plays it loads the file. The con
 
 ## Each device's own mix
 
-Every device has **This device’s mix**: its own volume and mute for **Questions**, **Music**, **Effects** and **Interface**. It changes only that device. The lobby's music and effects are yours to set.
+A participant's device that plays audio has a speaker button, with its mute and its volume. **Mixer** opens **This device’s mix**: a volume and a mute for **Questions**, **Music**, **Effects** and **Interface**. It changes only that device. The projection has none: its audio is set from the console. The lobby's music and effects are yours to set.
 
 ## Questions
 

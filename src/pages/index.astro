@@ -56,16 +56,16 @@ import { DEMO_URL, DOCKER_HUB_URL, RENDER_DEPLOY_URL, TRANSLATE_URL } from '../s
   <section class="section section-soft">
     <h2>Ready to use, not a prototype</h2>
     <div class="shots">
-      <figure><img src="/screenshots/editor.png" alt="The quiz editor" /><figcaption>The editor: eight question types, slides, media.</figcaption></figure>
+      <figure><img src="/screenshots/editor.png" alt="The quiz editor" /><figcaption>The editor: nine question types, slides, media.</figcaption></figure>
       <figure><img src="/screenshots/console-question.png" alt="The host console during a question" /><figcaption>The host console: pace, timer, who answered.</figcaption></figure>
       <figure><img src="/screenshots/player-play.png" alt="A player's phone during a question" /><figcaption>A player's phone: colour and shape on every answer.</figcaption></figure>
       <figure><img src="/screenshots/projection-reveal.png" alt="The big screen at the reveal" /><figcaption>The big screen at the reveal.</figcaption></figure>
     </div>
     <div class="proof">
-      <div><b><a href={DEMO_URL} target="_blank" rel="noopener">A live demo ↗</a></b><span>Open it, present a sample quiz, join from your phone.</span></div>
+      <div><b><a href={DEMO_URL} target="_blank" rel="noopener">A live demo ↗</a></b><span>Open it, play a sample alone, or present one and join from your phone.</span></div>
       <div><b><a href="/real-time/#benchmarks">Published benchmarks →</a></b><span>Scenario, machine and raw results, with what was not measured.</span></div>
-      <div><b>A web administration</b><span>Settings, accounts, quizzes, media, health, audit, and a setup wizard for a new instance.</span></div>
-      <div><b>An operator script</b><span><code>status</code>, <code>doctor</code>, <code>backup</code>, <code>restore</code>, <code>upgrade</code>.</span></div>
+      <div><b>A web administration</b><span>Settings, look, accounts, quizzes, media, health, audit, and a setup wizard for a new instance.</span></div>
+      <div><b>An operator script</b><span><code>status</code>, <code>doctor</code>, <code>backup</code>, <code>restore</code>, <code>upgrade</code>, <code>rollback</code>.</span></div>
     </div>
   </section>
 
@@ -83,12 +83,14 @@ import { DEMO_URL, DOCKER_HUB_URL, RENDER_DEPLOY_URL, TRANSLATE_URL } from '../s
   <section class="section section-soft">
     <h2>What a game looks like</h2>
     <div class="caps">
-      <div><h3>Eight question types, and slides</h3><p>Single and multiple choice, true/false, text, numeric, ordering, poll, image choice. Slides between questions, laid out in one click; a hint during a question, for part of its points; Markdown, backgrounds, explanations after the reveal.</p></div>
+      <div><h3>Nine question types, and slides</h3><p>Single and multiple choice, true/false, text, numeric, ordering, matching, poll, image choice. Slides between questions, laid out in one click; a hint during a question, for part of its points; Markdown, backgrounds, explanations after the reveal.</p></div>
       <div><h3>Video and audio, started together</h3><p>Media fetched one question ahead and started on the server's clock. Remote participants get the question and its media on their own device.</p></div>
-      <div><h3>Accessible by design</h3><p>Colour and shape on every answer, reduced motion, a longer reading time in one choice of the setup wizard.</p></div>
+      <div><h3>Accessible by design</h3><p>Colour and shape on every answer, high-contrast themes, reduced motion, a longer reading time in one choice of the setup wizard.</p></div>
       <div><h3>Privacy chosen at launch</h3><p>The host decides whether results are kept per player and whether every answer is recorded; players are told which.</p></div>
-      <div><h3>Bring your quizzes</h3><p>Import Kahoot spreadsheets and QuizDock bundles, offer them to the instance's store, take quizzes from the community store if the operator turns it on.</p></div>
+      <div><h3>Bring your quizzes</h3><p>Import Kahoot spreadsheets, QTI packages and QuizDock bundles, offer your quizzes to the instance's store, take quizzes from the community store if the operator turns it on.</p></div>
       <div><h3>Results you keep</h3><p>History per quiz, results per question and per player, standings across several quizzes in one lobby, CSV exports.</p></div>
+      <div><h3>Played alone too</h3><p>A quiz its host offers is listed on the home page: visitors play it at their own pace, with no host, and nothing is kept.</p></div>
+      <div><h3>Your look</h3><p>Themes dress the big screen and the phones, twelve shipped or your own. The interface takes your name, logo and colours, light or dark.</p></div>
     </div>
   </section>
 
@@ -97,7 +99,7 @@ import { DEMO_URL, DOCKER_HUB_URL, RENDER_DEPLOY_URL, TRANSLATE_URL } from '../s
     <div class="paths paths-4">
       <article class="card">
         <h3>Try</h3>
-        <p>The <a href={DEMO_URL} target="_blank" rel="noopener">public demo</a>: shared host account, wiped every hour, uploads off. It may take a minute to wake up.</p>
+        <p>The <a href={DEMO_URL} target="_blank" rel="noopener">public demo</a>: sixteen quizzes to play alone from its home page, or a host account shared by every visitor. Wiped every hour, uploads off. It may take a minute to wake up.</p>
         <a class="btn btn-primary" href={DEMO_URL} target="_blank" rel="noopener">Open the live demo ↗</a>
       </article>
       <article class="card">

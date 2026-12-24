@@ -13,7 +13,7 @@ The administration covers three domains.
 
 | Domain | What it holds |
 |---|---|
-| **Instance** | Settings, accounts and roles, the host seat (local mode), health, the audit, the statistics. |
+| **Instance** | Settings, accounts and roles, the host seat (local mode), health and the restore points, the audit, the statistics. |
 | **Quizzes** | Every quiz and its sessions, whoever owns them: hand one over, export, import for an account, archive, restore, delete, find the ones nobody can reach, purge old sessions. |
 | **Media** | Every file on the instance's media volume, the global media offered to every host, the clean-up. |
 
@@ -25,7 +25,7 @@ An administrator reads everything in the three domains. Changing something depen
 
 | Variable | Effect on the web administration |
 |---|---|
-| `ADMIN_WEB_SCOPE` | `read` (the default): the Instance domain is shown and nothing in it can be changed. `write`: administrators may change settings of levels C2 to C4, roles and the host seat. Quizzes and media are not concerned. |
+| `ADMIN_WEB_SCOPE` | `read` (the default): the Instance domain is shown and nothing in it can be changed. `write`: administrators may change settings of levels C2 to C4, the interface's look, roles and the host seat, and manage the restore points. Quizzes and media are not concerned. |
 | `ADMIN_LOCK` | A comma-separated list of variables the web never changes, whatever the scope (for example `APP_NAME,MEDIA_MAX_VIDEO_MB`). |
 | `ADMIN_TOKEN` | Local mode only (`AUTH_MODE=none`). Local mode has no accounts: whoever types an administrator's name signs in as them, unless that name holds the host seat locked with a passphrase. So the web changes nothing in the Instance and Quizzes domains until this token is set (32 characters or more) and given in the page. The Media domain does not need it. |
 | `ADMIN_OVERRIDES` | `ignore` starts the instance on `.env` alone: every value changed from the administration is kept but not applied. See [Settings](/docs/admin/settings/#safe-mode). |
@@ -57,7 +57,7 @@ Level C1 settings and the variables listed in `ADMIN_LOCK` stay `.env` only, wha
 
 In local mode, the page asks for the token: "Local mode: enter the administration token (ADMIN_TOKEN) to change anything. It is kept in this tab only." When no token is set in `.env`, it says so instead. Ten wrong tokens from one address, or fifty from all addresses together, make the administration wait a quarter of an hour.
 
-An operation that destroys something (deleting a quiz or a file, purging sessions) asks for a confirmation, valid five minutes. So does a change to a level C2 setting, and a role change that keeps or grants the administrator role, or withdraws every role. Some operations first show what they would do (**Preview**).
+An operation that destroys something (deleting a quiz, a file or a restore point, purging sessions) asks for a confirmation, valid five minutes. So does a change to a level C2 setting, and a role change that keeps or grants the administrator role, or withdraws every role. Some operations first show what they would do (**Preview**).
 
 ## The sections
 
@@ -78,11 +78,13 @@ When a newer stable release of QuizDock is out, a notice appears above every pag
 
 The web installs nothing: the upgrade is the operator's job ([Upgrade](/docs/operator/upgrade/)). **Hide until the next version** hides the notice in this browser only.
 
-The notice depends on `UPDATE_CHECK`, on by default. The server then asks GitHub (`api.github.com`) for the latest release at most once a day, and again an hour later when GitHub did not answer. GitHub sees the server's IP address; nothing else is sent. The "No" answer to the Internet question of the [quick setup](/docs/admin/presets/) turns the check off. The same check shows on the [Health](/docs/admin/health/#version) page.
+The notice depends on `UPDATE_CHECK`, on by default. The server then asks GitHub (`api.github.com`) for the latest release at most once a day, and again an hour later when GitHub did not answer. GitHub sees the server's IP address and the version running; nothing else is sent. The "No" answer to the Internet question of the [quick setup](/docs/admin/presets/) turns the check off. The same check shows on the [Health](/docs/admin/health/#version) page.
+
+Once the instance runs a new release, a **What’s new in X** card shows that release's highlights, from its notes on GitHub, above the administration and on the hosts' dashboard. It shows to accounts older than the release, until each one closes it.
 
 ## The command line
 
-Every operation of the web administration is also a `qd` operation, run in the container. The media library's lists are the exception: they are read from the web only. The command line is never limited by `ADMIN_WEB_SCOPE`, `ADMIN_LOCK` or `ADMIN_TOKEN`: a shell in the container already holds every right. Every change made this way is kept in the [audit](/docs/admin/audit/) too, marked "Command line".
+Every operation of the web administration is also a `qd` operation, run in the container. The exceptions are web only: the media library's lists, and what takes a file from the browser, a global media added or a [restore point](/docs/admin/health/#restore-points) uploaded. The command line is never limited by `ADMIN_WEB_SCOPE`, `ADMIN_LOCK` or `ADMIN_TOKEN`: a shell in the container already holds every right. Every change made this way is kept in the [audit](/docs/admin/audit/) too, marked "Command line".
 
 On the server, in the instance's folder:
 
@@ -109,7 +111,7 @@ What the container needs before it starts (database, Redis, `AUTH_MODE`, ports, 
 
 ### The setup token
 
-Whoever reaches a new instance must not become its owner. So the wizard asks for a **setup token**:
+Whoever reaches a new instance must not become its owner. So the wizard asks for a **setup token**, or for the `ADMIN_TOKEN` when the instance has one:
 
 - The instance writes it in its logs when it starts: "This instance is not set up yet. Open it in a browser and give the setup token …".
 - It works only once and expires 24 hours after it was created.

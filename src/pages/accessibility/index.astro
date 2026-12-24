@@ -9,7 +9,7 @@ const faq = [
   },
   {
     q: 'Can colour-blind players tell the answers apart?',
-    a: `<p>Every answer carries a shape as well as a colour, on the big screen and on the phones, so no answer is told by colour alone. There is no colour-blind theme: the colours are fixed.</p>`,
+    a: `<p>Every answer carries a shape as well as a colour, on the big screen and on the phones, so no answer is told by colour alone. A quiz theme can show letters or numbers in place of the shapes, and each theme is checked: its first four colours must stay apart under a simulation of colour blindness to carry the <b>Accessible</b> badge.</p>`,
   },
   {
     q: 'Can I give one player more time?',
@@ -32,7 +32,7 @@ const faq = [
 
 <Page
   title="Accessibility"
-  description="What QuizDock builds in for accessibility, how it is tested, and what is not done yet: no colour-blind theme, no right-to-left, no per-player time, no audit."
+  description="What QuizDock builds in for accessibility, how it is tested, and what is not done yet: no right-to-left, no per-player time, no audit."
   faq={faq}
 >
   <section class="page-hero">
@@ -48,9 +48,17 @@ const faq = [
       <h2>What is implemented?</h2>
       <h3>Colour and shape on every answer</h3>
       <p>
-        Each answer position has a fixed colour and shape: red triangle, blue diamond, yellow circle, green square, purple
-        star, orange hexagon, pink heart, teal cross. The shape appears wherever the answer does: the big screen, the phones,
-        the reveal, ordering and image-choice questions.
+        Each answer position has a colour and a shape. In the default theme: green star, red hexagon, blue cross, yellow
+        crescent, purple heart, orange half-disc, pink four-pointed star, teal bow tie. The shape appears wherever the answer
+        does: the big screen, the phones, the reveal, ordering, matching and image-choice questions.
+      </p>
+      <h3>High-contrast themes, and a check on every theme</h3>
+      <p>
+        A quiz's theme sets its colours, icons, font and background on the big screen and the phones; it can mark the answers
+        with letters or numbers instead of icons, never with the colour alone. Two of the twelve shipped themes are made for
+        accessibility, <b>High contrast</b> and <b>High contrast light</b>. QuizDock measures each theme: contrast of the
+        texts, answers that stand out from the background, colours that stay apart, for colour-blind participants too. Only a
+        theme that passes every check carries the <b>Accessible</b> badge, and the library can list those alone.
       </p>
     </div>
     <div class="shots">
@@ -68,8 +76,7 @@ const faq = [
       <h3>Names for screen readers</h3>
       <p>
         Each answer tile on the phone is named by its text, its picture's alt text or its colour, and says whether it is
-        pressed. Media carry alt text; each picture of an image-choice question needs its own (up to 300 characters). Status
-        messages and alerts are announced, loading is announced, focus is visible, and sortable tables say how they are sorted.
+        pressed. Media carry alt text; each picture of an image-choice question needs its own (up to 300 characters). In a matching question, a paired item says which one it goes with. Status messages and alerts are announced, loading is announced, focus is visible, and sortable tables say how they are sorted.
       </p>
       <h3>Readable backgrounds</h3>
       <p>
@@ -118,8 +125,7 @@ const faq = [
         animation switch.
       </p>
       <p>
-        No accessibility tooling is used: no axe, Lighthouse or pa11y, no end-to-end tests, no automatic contrast check. No
-        testing with assistive technologies is documented.
+        No accessibility tooling is used: no axe, Lighthouse or pa11y. Contrast is computed for the quiz themes and the interface's colours, not for every screen. No testing with assistive technologies is documented.
       </p>
     </div>
   </section>
@@ -128,7 +134,7 @@ const faq = [
     <div class="prose">
       <h2>What is not done?</h2>
       <ul>
-        <li><b>No themes.</b> No answer themes, no colour-blind theme, no letters or numbers on the answers, no contrast check of the palette.</li>
+        <li><b>Not every theme passes.</b> A theme is checked, never refused: one without the <b>Accessible</b> badge can still be used, the default one included.</li>
         <li><b>No right-to-left</b> layout or language.</li>
         <li><b>No extra time per player.</b> The time is the same for the lobby; the host can only add it for everyone.</li>
         <li><b>No minimum touch size rule.</b> The phone's answer tiles are large, but no target size is enforced.</li>

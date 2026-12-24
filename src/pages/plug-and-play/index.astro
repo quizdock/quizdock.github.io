@@ -9,7 +9,7 @@ const faq = [
   },
   {
     q: 'Do I need an identity provider?',
-    a: `<p>No. Local mode (<code>AUTH_MODE=none</code>) is the default and needs none. It suits trusted networks: a name is not a password, so whoever types the host's name takes the seat back. When each person needs their own account, connect an OpenID Connect provider.</p>`,
+    a: `<p>No. Local mode (<code>AUTH_MODE=none</code>) is the default and needs none. It suits trusted networks: a name is not a password, so whoever types the host's name takes the seat back, unless the host locked the seat with a passphrase. When each person needs their own account, connect an OpenID Connect provider.</p>`,
   },
   {
     q: 'Can I start locally and configure OIDC later?',
@@ -17,7 +17,7 @@ const faq = [
   },
   {
     q: 'How do upgrades work?',
-    a: `<p>One command on the server, in the instance's folder: <code>./quizdock upgrade X.Y.Z</code>. It backs up, pulls the image, restarts with the database migrations, waits for the health check and runs <code>doctor</code>. There is no rollback: to go back, restore the backup it took.</p>`,
+    a: `<p>One command on the server, in the instance's folder: <code>./quizdock upgrade X.Y.Z</code>. It backs up, pulls the image, restarts with the database migrations, waits for the health check and runs <code>doctor</code>. To go back, <code>./quizdock rollback</code> when the instance keeps restore points (<code>QUIZDOCK_RESTORE_POINTS</code>, none by default); otherwise, restore the backup it took.</p>`,
   },
   {
     q: 'Can QuizDock configure itself from the browser?',
@@ -47,13 +47,12 @@ const faq = [
     <div class="prose">
       <h2>Can I start without an identity provider?</h2>
       <p>
-        Yes. Local mode is the default. A host opens the <b>Host area</b>, types <b>Your name</b>, chooses how long to
+        Yes. Local mode is the default. A host clicks <b>Sign in</b> at the top of the home page, types <b>Your name</b>, chooses how long to
         <b>Keep the seat</b> (1, 4 or 24 hours, or <b>Never (until I log out)</b>; 4 hours by default) and clicks
         <b>Take the host seat</b>. Participants join with the six-digit PIN and a nickname. Nobody creates an account.
       </p>
       <p>
-        There is one host seat at a time. The name is the key: typing it again on any device signs back in as that host.
-        Local mode is therefore for trusted networks, such as a classroom, a team or a home. It is not a security boundary.
+        There is one host seat at a time. The name is the key: typing it again on any device signs back in as that host. Local mode is therefore for trusted networks, such as a classroom, a team or a home. It is not a security boundary. On an instance reached from the internet, <b>Lock the seat with a passphrase</b> asks for more than the name.
       </p>
       <p><a class="more-link" href="/docs/host/getting-started/">Getting started as a host →</a></p>
     </div>
@@ -63,7 +62,7 @@ const faq = [
     <div class="prose">
       <h2>What does the setup wizard do?</h2>
       <p>
-        A fresh instance says <b>This instance is not set up yet.</b> and offers <b>Set it up</b>. The wizard asks for a
+        A fresh instance says <b>This instance is not fully set up yet.</b> and offers <b>Set it up</b>. The wizard asks for a
         setup token first: whoever reaches a new instance must not own it. The token is written in the instance's logs at
         start (<code>./quizdock logs</code>). It works once and expires 24 hours after it was created.
       </p>
@@ -119,10 +118,14 @@ const faq = [
       <h2>Is there something to play right away?</h2>
       <p>
         Yes: sixteen sample quizzes, one per country (France, Germany, Japan, Taiwan…), with their pictures (and an audio file for France and Türkiye), wait in the
-        store. A host takes one from <b>Store</b> (an empty <b>My quizzes</b> page offers <b>Browse the store</b>)
+        store. A host takes one from the <b>Store</b> (an empty <b>My quizzes</b> page offers <b>Browse the store</b>)
         and gets a copy of their own. An administrator can also add them to a host's quizzes at the wizard's
         <b>Content</b> step, from <b>Administration › Quizzes</b> (<b>Add the sample quizzes</b>), or with
         <code>./quizdock samples:load</code> followed by the account.
+      </p>
+      <p>
+        A host can also play any of their quizzes alone, with <b>Play alone</b>, and offer some on the home page for visitors
+        to play alone. Nothing of those games is kept.
       </p>
     </div>
   </section>
@@ -166,17 +169,19 @@ const faq = [
 ./quizdock doctor    # environment, database, migrations, Redis, media, OIDC
 ./quizdock backup    # database, media, store folder, .env
 ./quizdock restore ./backups/quizdock-YYYYMMDD-HHMMSS
-./quizdock upgrade X.Y.Z</pre>
+./quizdock upgrade X.Y.Z
+./quizdock rollback  # to the release the upgrade left</pre>
       <p>
         <code>backup</code> writes a dated folder under <code>./backups/</code>; it does not schedule itself, and it leaves
         out an optional <code>branding/</code> folder. <code>upgrade</code> backs up, pulls, restarts with the migrations,
-        waits for the health check and runs <code>doctor</code>. There is no rollback: going back means restoring the
-        database and the media from the same backup.
+        waits for the health check and runs <code>doctor</code>. <code>rollback</code> needs a restore point: Compose
+        setups keep them once <code>QUIZDOCK_RESTORE_POINTS</code> is above <code>0</code>. Otherwise, going back means
+        restoring the database and the media from the same backup.
       </p>
       <p>
         When a newer stable release is out, the administration shows <b>QuizDock X.Y.Z is available.</b> with the command
         to run and a link to the release notes. It installs nothing; <b>Hide until the next version</b> dismisses it.
-        <code>./quizdock status</code> says it too. The server asks GitHub at most once a day; <code>UPDATE_CHECK=false</code>
+        <code>./quizdock status</code> says it too. The server asks GitHub at most once a day, and once a week for the notes of the release it runs; <code>UPDATE_CHECK=false</code>
         turns this off.
       </p>
       <p><a class="more-link" href="/docs/operator/cli/">The operator script →</a></p>

@@ -5,26 +5,37 @@ sidebar:
   order: 1
 ---
 
-Here, the host is the **quiz host**: the person who presents the quiz to the lobby. This page takes you from the sign-in screen to your first game. It assumes someone has already installed QuizDock and given you its address. To try QuizDock without installing anything, open the [live demo](https://quizdock-standalone.onrender.com): it shares one host account between every visitor, has media uploads turned off and is wiped every hour.
+Here, the host is the **quiz host**: the person who presents the quiz to the lobby. This page takes you from the sign-in screen to your first game. It assumes someone has already installed QuizDock and given you its address. To try QuizDock without installing anything, open the [live demo](https://quizdock-standalone.onrender.com): it shares one host account between every visitor, has media uploads turned off and is wiped every hour. See [Try QuizDock](/docs/try/).
+
+## The home page
+
+The home page is for joining first:
+
+- **Join a lobby**: the six boxes for a lobby's PIN;
+- **Live lobbies**: the lobbies open at the moment, when the instance lists them. See [Listed on the home page](/docs/host/start-a-room/#listed-on-the-home-page);
+- **Play alone**: the quizzes hosts offer to play without a host. See [Play a quiz alone](/docs/host/start-a-room/#play-a-quiz-alone);
+- one line at the bottom: **Documentation**, **Feedback** and the version. Whoever runs the instance can point **Feedback** elsewhere, or hide it.
+
+Hosts go in at the top right: **Hosting? Sign in**. For a host already signed in, **Continue to my quizzes** is at the top of the page.
 
 ## Sign in
 
-How you sign in depends on how the instance was set up. The sign-in page shows which mode you are in.
+How you sign in depends on how the instance was set up. The sign-in page, **Host area**, shows which mode you are in.
 
 ### Local mode: the host seat
 
 In local mode there are no accounts. One person at a time holds the **host seat**, and everyone else joins lobbies with a PIN.
 
-1. Open the instance and choose **Host area**.
+1. Open the instance and choose **Sign in**, at the top right.
 2. The page shows **Seat free** and **One host at a time here**, or **Held by {name}** when someone else holds it.
 3. Type **Your name**.
-4. In **Keep the seat**, choose how long the seat stays yours: **After 1 hour**, **After 4 hours** (the default), **After 24 hours** or **Never (until I log out)**.
-5. To keep others from using your name, tick **Lock the seat with a passphrase** and type one, 8 characters at least. It is offered ticked when the instance is reached from the internet.
+4. To keep others from using your name, tick **Lock the seat with a passphrase** and type one, 8 characters at least. It is offered ticked when the instance is reached from the internet.
+5. In **Keep the seat**, choose how long the seat stays yours: **After 1 hour**, **After 4 hours** (the default), **After 24 hours** or **Never (until I log out)**.
 6. Choose **Take the host seat**.
 
 Without a passphrase, your name is your key: typing the same name again, on any device, brings you back as host with **Sign back in**. Anyone who types it gets the seat too, so local mode without a passphrase belongs on a network you trust. With a passphrase, **Sign back in** asks for your name and the passphrase on each new device. The lock ends with the seat.
 
-While you hold the seat, its remaining time shows next to your name. You can **Extend the seat for** another period, or **Release the seat** to give it back (you stay signed in as a participant, and **Undo** takes it back). The seat is also released when you choose **Log out** or when it expires. When someone else holds the seat, the sign-in page offers **Join a lobby as a participant** instead.
+While you hold the seat, its remaining time shows next to your name. In the menu your name opens, **Extend** renews it for the period you pick, and **Release the seat** gives it back (you stay signed in as a participant, and **Undo** takes it back for a few seconds). The seat is also released when you choose **Log out** or when it expires. When someone else holds the seat, the sign-in page offers **Join a lobby as a participant** instead.
 
 ### OIDC mode: sign in with your organisation
 
@@ -44,11 +55,13 @@ The role comes from your identity provider, or an administrator of the instance 
 
 Managing is not hosting: a manager without the **Quiz host** role cannot create, edit or present quizzes. A role cannot be changed from **My account**; see [Accounts and roles](/docs/admin/accounts-and-roles/) for how administrators grant them.
 
-The top bar shows **Quizzes** (with its tabs **My quizzes**, **Selections**, **Store** and **Themes**), **Sessions** and **Administration** (for managers only). Your name, at its right, opens the account menu: **Appearance**, **Language**, **My account** and **Log out**. See [Language and appearance](/docs/host/language-and-appearance/).
+The top bar shows **Quizzes** (with its tabs **My quizzes**, or **All quizzes** for a manager, **Selections**, **Store** and **Themes**), **Sessions** and **Administration** (for managers only). While you have a lobby open, it also shows how many are live; see [Close the lobby](/docs/host/start-a-room/#close-the-lobby). Your name, at its right, opens the account menu: **Appearance**, **Language**, **My account** and **Log out**. See [Language and appearance](/docs/host/language-and-appearance/).
+
+**My account** also holds your **Preferences** (the interface language and, in OIDC mode where open access is allowed, **Participant access at launch**) and **My default lobby settings**, what your next lobbies open with. See [Default settings](/docs/host/start-a-room/#default-settings).
 
 ## Start from a sample quiz
 
-QuizDock ships sixteen sample quizzes in English, one per country: **Discover Brazil**, **Discover China**, **Discover Czechia**, **Discover Estonia**, **Discover France**, **Discover Germany**, **Discover India**, **Discover Italy**, **Discover Japan**, **Discover Poland**, **Discover Portugal**, **Discover Russia**, **Discover Spain**, **Discover Taiwan**, **Discover Türkiye** and **Discover the United Kingdom**. Each one uses every question type, with pictures and slides, and every media is credited. They live in **Store**.
+QuizDock ships sixteen sample quizzes in English, one per country: **Discover Brazil**, **Discover China**, **Discover Czechia**, **Discover Estonia**, **Discover France**, **Discover Germany**, **Discover India**, **Discover Italy**, **Discover Japan**, **Discover Poland**, **Discover Portugal**, **Discover Russia**, **Discover Spain**, **Discover Taiwan**, **Discover Türkiye** and **Discover the United Kingdom**. Each one uses every question type except **Matching**, with pictures and slides, and every media is credited. They live in **Store**.
 
 1. Open **Quizzes → Store** (or, on an empty **My quizzes**, **Browse the store**).
 2. Open one of the samples and choose **Create a quiz from this**.
@@ -68,7 +81,7 @@ An administrator can also add the sample quizzes directly to an account from the
 
 To play several quizzes in a row, line them up in a [selection](/docs/host/selections/) and present it in one go.
 
-For a first test on your own, join from your phone, or from a private window of another browser, as a player.
+For a first test on your own, join from your phone, or from a private window of another browser, as a player. To go through a quiz by yourself, without a lobby, [play it alone](/docs/host/start-a-room/#play-a-quiz-alone).
 
 ## Questions
 

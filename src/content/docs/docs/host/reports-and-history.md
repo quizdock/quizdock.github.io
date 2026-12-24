@@ -24,12 +24,14 @@ A session that ends because the host did not come back, or a quiz stopped with *
 
 Players see a notice on their phone that says what is recorded about them.
 
-A quiz another host shares, presented without keeping results, keeps nothing whatever these choices: no session, no results, no answers. See [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
+A quiz another host shares, presented without keeping results, keeps nothing whatever these choices: no session, no results, no answers. See [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares). A quiz [played alone](/docs/host/start-a-room/#play-a-quiz-alone) keeps nothing either.
 
 ## Open a quiz's history
 
 1. Open the quiz in the editor.
 2. In **More**, choose **History**.
+
+Once a quiz has been played, **Results**, on its card in **My quizzes**, leads there too. So does **See the results**, on the console, when you close the lobby.
 
 **Session history** lists the archived sessions of this quiz:
 
@@ -45,7 +47,7 @@ A quiz another host shares, presented without keeping results, keeps nothing wha
 Open a session to see:
 
 - **Participants**, **Overall success** and **Questions** at the top;
-- **Results by question**: for each question, how many **Answers**, the **Success** rate and the **Avg. time**; when a question's hint or 50:50 came during the game, a **Hint** or **50:50** column says when it came, how many answers came after it and the points they lost (and, for the 50:50, how many answers it struck);
+- **Results by question**: for each question, how many **Answers**, the **Success** rate and the **Avg. time**; when a question's hint or 50:50 came during the game, a **Hint** or **50:50** column says when it came, how many answers came after it and the points they lost (and, for the 50:50, how many answers it struck). A question a stopped quiz never reached says **Not played**;
 - **Participants**: **Rank**, **Nickname**, **Score**, **Correct**, **Streak** and **Avg. time** for each participant. With personalised tracking off, this table is replaced by "No individual result was recorded for this session".
 
 When the session was played in a lobby with other quizzes, a **Lobby** section lists them and shows the **Lobby standings**, summed over the archived quizzes of the lobby. The lobby standings need personalised tracking in every one of its sessions.
@@ -70,7 +72,7 @@ Archived sessions are kept for 365 days. After that, whoever runs your instance 
 
 ### I closed the lobby but the session is not in History. Why?
 
-**Archive this quiz's results** was unticked when the lobby closed or when you went **Back to the lobby**, **Keep what was played so far** was unticked when you stopped the quiz, the quiz was deleted while it was played, or it was another host's quiz, presented without keeping results. None of these can be undone.
+**Archive this quiz's results** was unticked when the lobby closed or when you went **Back to the lobby**, **Keep what was played so far** was unticked when you stopped the quiz, the quiz was deleted while it was played, the lobby was closed from the **Open lobbies** page rather than from its console, or it was another host's quiz, presented without keeping results. None of these can be undone.
 
 If nobody answered a question, no session is kept either, even with archiving ticked. This includes a quiz with no players, or one stopped or closed before anyone answered: there is nothing to report.
 

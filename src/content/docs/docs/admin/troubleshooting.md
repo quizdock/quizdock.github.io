@@ -177,6 +177,12 @@ The top of **Administration → Settings** says why the page is read-only, and e
 
 **Fix.** The **Version** card on [Health](/docs/admin/health/#version) says which. The server asks GitHub at most once a day: a release published an hour ago may not show yet.
 
+### The restore points cannot be downloaded, deleted or uploaded
+
+**Cause.** `ADMIN_WEB_SCOPE` is `read`, the default, or the administration token was not given in local mode.
+
+**Fix.** In `.env`: `ADMIN_WEB_SCOPE=write`, then restart; in local mode, give the token. No **Restore points** card at all: `QUIZDOCK_RESTORE_POINTS` is `0`, or the instance runs the standalone image. See [Health](/docs/admin/health/#restore-points).
+
 ### The phone test never reaches the instance
 
 **Cause.** The phone is on another network, the Wi-Fi isolates guests, a firewall, a public address without its name or port, or Docker Desktop's bridge network.

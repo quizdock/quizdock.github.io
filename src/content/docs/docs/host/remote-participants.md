@@ -15,10 +15,12 @@ Remote participation is built and tested on Chromium browsers (Chrome, Edge). Tr
 
 The join form asks every player **Where are you playing from?**:
 
-- **On site**: "I can see the big screen". The phone shows the question's text, a small picture and the answer tiles; the video and the audio are on the projection, unless they reach **Every device**.
+- **On site**: "I can see the big screen". The phone shows the question's text, a small picture and the answers; the video and the audio are on the projection, unless they reach **Every device**.
 - **Remote**: "The question, its video and its audio come to this device".
 
-**On site** is preselected. In the console's **Participants** tab, a remote player is marked with a wifi icon, "Participating remotely". Their avatar carries a wifi badge, on the console and on the projection's lobby, standings and podium.
+One of the two is ticked ahead: the one you set in the lobby, under the invitation, with **Participants**. It is **On site** unless you choose **Remote**, and each player can take the other. You can [keep your choice](/docs/host/start-a-room/#default-settings) for your next lobbies.
+
+In the console's **Participants** column, a remote player is marked with a wifi icon, "Participating remotely". Their avatar carries a wifi badge, on the console and on the projection's lobby, standings and podium.
 
 A remote participant answers on the same clock as everyone else. The question's media is scheduled to start at the same moment on every device that plays it.
 
@@ -36,11 +38,11 @@ The lobby's **Who hears the audio**, in **Lobby settings** → **Audio**, decide
 
 The lobby's music and effects (see [Audio and projection](/docs/host/sound-and-projection/)) follow the same setting: they also reach remote participants, unless it is set to **Projection only**. Phones on site stay silent.
 
-A browser plays audio only after a tap on the page. Remote players get an audio button on their device to turn it on, and can mute their own device at any time.
+A browser plays audio only after a tap on the page. When the quiz has audio, the tap on **Join the lobby** is that tap; when a later quiz of the lobby brings it, the lobby shows **Enable audio** and **Without audio** on the device. The speaker button at the top of the page mutes the device or sets its volume at any time.
 
 ## A bigger screen at home
 
-In the lobby, a player can choose **Share the projection** to open the big screen on a tablet or a computer: "the whole question, big". It gives a link and a QR code to scan with the other device; for a remote participant, that screen plays the audio too. The link carries the PIN, never the participant's seat: they keep answering on their phone.
+In the lobby, a player can choose **Share the projection** to open the big screen on a tablet or a computer: "the whole question, big". It sends a link through the phone's share sheet or, where there is none, copies the link and shows a QR code to scan with the other device; for a remote participant, that screen plays the audio too. The link carries the PIN, never the participant's seat: they keep answering on their phone.
 
 Any player can also switch their phone between **Back to my answers** and **Show the big screen**.
 
@@ -54,7 +56,7 @@ Any player can also switch their phone between **Back to my answers** and **Show
 
 ### Can I run a quiz entirely remotely, with nobody on site?
 
-Yes. Share the PIN or the direct link by message, and ask everyone to choose **Remote** when they join: each one then gets the whole question on their own device. Choose **Projection and remote participants** or **Every device** for the audio.
+Yes. In the lobby, set **Participants** to **Remote**: the join form then has it ticked for everyone, and each one gets the whole question on their own device. Share the PIN or the direct link by message. Choose **Projection and remote participants** or **Every device** for the audio.
 
 ### Does a remote player see the question before the others?
 

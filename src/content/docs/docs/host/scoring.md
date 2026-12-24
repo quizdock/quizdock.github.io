@@ -1,6 +1,6 @@
 ---
 title: Scoring
-description: How QuizDock scores an answer, with examples, the speed bonus, the streak bonus, partial credit, typo tolerance and closest-answer questions.
+description: How QuizDock scores an answer, with examples, the speed bonus, the streak bonus, partial credit, matching, typo tolerance and closest-answer questions.
 sidebar:
   order: 14
 ---
@@ -70,17 +70,31 @@ Example: three right answers out of six. A player ticks two right ones and one w
 - **All or nothing** (default): every item in its place.
 - **Partial credit**: the share of items in the right position. Four items with two swapped: two of four in place, half the timed points.
 
+### Matching
+
+- **Partial credit** (default): the share of right pairs. A wrong pair takes nothing away. Four pairs with two swapped: two of four right, half the timed points.
+- **All or nothing**: every pair right, or nothing.
+
 ### Text input
 
 - **Exact match** (default): the answer must equal one of the accepted answers, once case, accents and extra spaces are set aside. "paris", "PARIS" and " Paris " all match "Paris".
-- **Tolerate typos**: one edit (a letter added, removed or changed) is forgiven when the accepted answer has up to 5 letters, two beyond. "Pari" matches "Paris"; "Lisbonn" matches "Lisbon".
+- **Tolerate typos**: an edit is a letter added, removed or changed. None is forgiven when the accepted answer has up to 3 characters, one up to 5, two beyond. "Pari" matches "Paris"; "Lisbonn" matches "Lisbon"; "8" does not match "7".
 
 ### Numeric
 
-- **Within tolerance** (default): an answer within ± tolerance of the target is right, with the speed bonus.
-- **Closest answer wins**: settled at the reveal, once every answer is in. Answers are ranked by distance to the target (equal distances share a rank). An answer within the tolerance earns full points. The others earn 100, 75, 50 or 30 % of the points by rank, and 10 % beyond the fourth. No speed bonus: precision is the game.
+- **Within tolerance** (default): an answer within ± tolerance of the target is right, with the speed bonus. Numbers are compared as decimals: 0.8 is within 0.1 of 0.7.
+- **Closest answer wins**: settled at the reveal, once every answer is in. Answers are ranked by distance to the target (equal distances share a rank and its points). An answer within the tolerance earns full points. The others earn 100, 75, 50 or 30 % of the points by rank, and 10 % beyond the fourth. No speed bonus: precision is the game.
 
 Example: "In which year did the Eiffel Tower open?", target 1889, tolerance 0, Standard points. Answers 1889, 1887, 1900 and 1850 earn 1000 (exact), 750 (second), 500 (third) and 300 (fourth). The reveal shows the closest answers, and each player sees their own rank and distance.
+
+An answer alone in its game (a quiz played alone, a lobby where one player answered) has no other to be ranked against. Within the tolerance, it earns full points; otherwise it is graded by its distance, as a share of the target:
+
+| Off by | Share of the points |
+|---|---|
+| up to 5 % | 75 % |
+| up to 10 % | 50 % |
+| up to 25 % | 30 % |
+| more, or a target of 0 | 10 % |
 
 An exact answer counts as right for the streak; a near miss neither grows nor breaks it.
 

@@ -37,17 +37,17 @@ Below, **Outside the application** lists the variables read by Docker Compose, t
 |---|---|---|
 | **C1** | "Critical: start-up, data or security." Database, Redis, `AUTH_MODE`, the OIDC client, ports, folders, the `ADMIN_*` variables. | Never. Set in `.env`, then the instance restarted. |
 | **C2** | "High: who may enter, how much may be stored." Open access, the community stores, the media and import limits. | With `ADMIN_WEB_SCOPE=write`. Each change confirmed. |
-| **C3** | "Normal: how the instance behaves." Invitation addresses, game timings. | With `ADMIN_WEB_SCOPE=write`. |
+| **C3** | "Normal: how the instance behaves." Invitation addresses, what the home page lists, game timings. | With `ADMIN_WEB_SCOPE=write`. |
 | **C4** | "Cosmetic: look and wording." Name, language, logo, feedback links, transitions, the update check. | With `ADMIN_WEB_SCOPE=write`. |
 
-A few other variables are internal and also stay in `.env`. A variable named in `ADMIN_LOCK` is never changed from the web either, whatever its level. In local mode, a change also needs the [administration token](/docs/admin/overview/#who-may-do-what).
+A few other variables are internal and also stay in `.env`, as does `SETUP_WIZARD` (C2), read before anyone administers the instance. A variable named in `ADMIN_LOCK` is never changed from the web either, whatever its level. In local mode, a change also needs the [administration token](/docs/admin/overview/#who-may-do-what).
 
 The settings an administrator may change from the web:
 
 | Level | Settings |
 |---|---|
 | C2 | `ALLOW_ANONYMOUS_PARTICIPANTS`, `QUIZ_STORE_URL`, `QUIZ_STORE_HOSTS`, `MEDIA_MAX_BYTES`, `MEDIA_MAX_VIDEO_MB`, `MEDIA_MAX_AUDIO_MB`, `IMPORT_MAX_BYTES` |
-| C3 | `OIDC_NAME_CLAIM`, `LOBBY_LISTING`, `APP_PUBLIC_URL`, `HOST_LAN_IPS`, `PUBLICATION_MAX_MB`, `GAME_READ_DELAY_MS`, `GAME_ALL_ANSWERED_DELAY_MS`, `GAME_AUTO_ADVANCE_MS`, `GAME_MEDIA_WAIT_S` |
+| C3 | `OIDC_NAME_CLAIM`, `LOBBY_LISTING`, `SOLO_LISTING`, `APP_PUBLIC_URL`, `HOST_LAN_IPS`, `PUBLICATION_MAX_MB`, `GAME_READ_DELAY_MS`, `GAME_ALL_ANSWERED_DELAY_MS`, `GAME_AUTO_ADVANCE_MS`, `GAME_MEDIA_WAIT_S` |
 | C4 | `APP_NAME`, `APP_LANG`, `APP_LOGO_URL`, `APP_FEEDBACK_URL`, `UPDATE_CHECK`, `MEDIA_LIBRARY_LINKS`, `LIVE_MOTION` |
 
 ## When a change applies
@@ -58,7 +58,7 @@ The settings an administrator may change from the web:
 | **Next lobby** | "In the lobbies opened after the change; a lobby in progress keeps its own." |
 | **At restart** | "Read once at start: the instance must restart." |
 
-Every setting the web may change applies live, except `LIVE_MOTION`, which applies to the next lobby. The settings that apply at restart are the ones set in `.env` only.
+Every setting the web may change applies live, except `LOBBY_LISTING` and `LIVE_MOTION`, which apply to the next lobby. The settings that apply at restart are the ones set in `.env` only.
 
 ## Change a setting
 

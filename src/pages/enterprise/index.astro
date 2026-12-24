@@ -116,9 +116,10 @@ const faq = [
       <ul>
         <li><b>Statistics</b>: games under way (refreshed every 5 seconds), the instance at a glance, twelve months of history.</li>
         <li><b>Quizzes</b>: every quiz, by owner and status, quizzes nobody can reach; open, export, hand over, archive, restore, delete; import for an account; purge old sessions.</li>
-        <li><b>Media</b>: disk use by owner and kind, usages, clean-up, media offered to every host.</li>
+        <li><b>Media</b>: disk use by owner and kind, usages, clean-up of the unused files, media offered to every host.</li>
         <li><b>Accounts</b>: search, roles, quizzes and games per account, the local host seat.</li>
-        <li><b>Settings</b>, <b>Health</b> and <b>Audit</b>.</li>
+        <li><b>Branding</b> and <b>Interface</b>: name, logo, colours, font, light or dark.</li>
+        <li><b>Settings</b>, <b>Health</b> (with the restore points of past upgrades) and <b>Audit</b>.</li>
       </ul>
       <p>Destructive operations ask for confirmation; several offer a preview first.</p>
     </div>
@@ -163,7 +164,7 @@ const faq = [
       <h2>How is it operated?</h2>
       <ul>
         <li><b>Backup and restore</b>: <code>./quizdock backup</code> dumps the database (and the provider's in the full setup) while the instance runs, and copies media, the store folder and <code>.env</code>. <code>./quizdock restore</code> puts a backup back. Scheduling is yours.</li>
-        <li><b>Upgrade</b>: <code>./quizdock upgrade X.Y.Z</code> backs up, pulls, migrates, waits for health and runs <code>doctor</code>. No rollback but the backup.</li>
+        <li><b>Upgrade</b>: <code>./quizdock upgrade X.Y.Z</code> backs up, pulls, migrates, waits for health and runs <code>doctor</code>. <code>./quizdock rollback</code> goes back to the release it left, when <code>QUIZDOCK_RESTORE_POINTS</code> keeps restore points (none by default); otherwise, restore the backup.</li>
         <li><b>Health</b>: a public <code>/health</code> endpoint (status, version, authentication mode) for your monitoring; the <b>Health</b> page and <code>./quizdock doctor</code> for the checks behind it.</li>
         <li><b>Logs</b>: plain text on the container's standard output, <code>./quizdock logs</code>.</li>
         <li><b>Sizing</b>: one process on one core runs the live games. Measured with the backend on one core: 700 players in one lobby fluid, 1500 at the edge. Deduced from it: 2 vCPU and 2 GB up to 700, 2 vCPU and 4 GB up to 1500. No horizontal scaling.</li>

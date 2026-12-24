@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: 'Do unused files pile up on the server?',
-    a: `<p>No. A clean-up runs at start, then every hour, and deletes files nobody uses that are older than 24 hours. A file still used by a quiz, a live game or an archived result is kept. A file uploaded twice is stored once.</p>`,
+    a: `<p>Only until an administrator clears them. <b>Administration › Media</b> lists the files nothing has used for a day, and <b>Review and clean up…</b> deletes the ones ticked; <b>Automatic clean-up</b>, off by default, does it every hour. A file still used by a quiz, a live game or an archived result is kept. A file uploaded twice is stored once.</p>`,
   },
 ];
 ---
@@ -126,9 +126,9 @@ const faq = [
       </p>
       <p>
         <b>The mixer.</b> Quiz media, music, effects and the interface each have their own channel, then a master with a
-        limiter; music steps aside while a question plays its own media. Every device keeps its own volume and mute. The
+        limiter; music steps aside while a question plays its own media, unless the host lets it play lower. Every device keeps its own volume and mute. The
         lobby's audio settings, all off in a new lobby, offer <b>Question start</b>, <b>Answer received</b>, <b>Hint</b>,
-        <b>50:50</b>, <b>Countdown</b>, <b>Time's up</b> and <b>Music</b>, built in or from the library, with levels for media, music and
+        <b>50:50</b>, <b>Countdown</b>, <b>Time's up</b> and <b>Music</b>; the effects are built in, from the quiz's theme or from the library, with levels for media, music and
         effects, <b>Projection audio</b> and <b>Lobby muted</b>.
       </p>
       <h2>Can the host control playback live?</h2>
@@ -139,8 +139,8 @@ const faq = [
     </div>
     <div class="shots">
       <figure>
-        <img src="/screenshots/console-slide.png" alt="The host console on an intro slide: Autoplay, Pause, Lobby audio, Animations and Projection window in the toolbar, the quiz outline on the right" />
-        <figcaption>The console: lobby audio, animations and the outline of the quiz.</figcaption>
+        <img src="/screenshots/console-slide.png" alt="The host console on an intro slide: the slide as shown, the audio and settings buttons above it, the quiz outline and the participants on the right" />
+        <figcaption>The console: what the room sees, the outline of the quiz and the participants.</figcaption>
       </figure>
     </div>
   </section>
@@ -151,11 +151,10 @@ const faq = [
       <ul>
         <li><b>My media</b>: each host's images, videos and audio files, searchable by name, alt text or credit, with <b>Used in N quizzes</b>. Reusing a file copies its alt text and credit; an unused file can be deleted.</li>
         <li><b>Global media</b>: files an administrator offers to every host. Using one gives the host a copy, credit included. Never cleaned up.</li>
-        <li><b>Administration › Media</b>: disk use by owner and kind, usages, deleting any file, uploading or promoting to global, running the clean-up.</li>
+        <li><b>Administration › Media</b>: disk use by owner and kind, usages, deleting any file, uploading or promoting to global, the clean-up.</li>
       </ul>
       <p>
-        The clean-up runs at start, then hourly, and deletes files unused and older than 24 hours. A file still used by a
-        quiz, a live game or an archived result is kept (<b>Kept for past results</b>). Each file is stored once, named by its
+        Nothing is deleted without an administrator: they review the list of the files unused for a day and clean it up, or turn on the hourly <b>Automatic clean-up</b>, off by default. A file still used by a quiz, a live game or an archived result is kept (<b>Kept for past results</b>). Each file is stored once, named by its
         SHA-256; a file uploaded again is recognised before conversion.
       </p>
     </div>

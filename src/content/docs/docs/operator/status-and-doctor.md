@@ -23,10 +23,13 @@ It prints:
 
 ```text
 ==> health: ok (http://localhost:18080)
-QuizDock 0.20.0
-Latest stable: 0.20.1
-  ! Update available: ./quizdock upgrade 0.20.1
+QuizDock 0.22.0
+Latest stable: 0.23.0
+Play a quiz alone, at your own pace, on one device: …
+  ! Update available: ./quizdock upgrade 0.23.0
 ```
+
+The line before the last is the release's short announcement, when its notes open with one.
 
 With `UPDATE_CHECK=false`, the last lines say `Update check off (UPDATE_CHECK=false).` When GitHub does not answer, they say the latest version is unknown. The same information is on **Administration → Health**. See [Upgrade](/docs/operator/upgrade/).
 
@@ -35,12 +38,13 @@ With `UPDATE_CHECK=false`, the last lines say `Update check off (UPDATE_CHECK=fa
 `GET /health` is public and answers JSON:
 
 ```json
-{ "status": "ok", "service": "quiz-dock-backend", "version": "0.20.1", "contracts": "…", "authMode": "none" }
+{ "status": "ok", "service": "quiz-dock-backend", "version": "0.23.0", "contracts": "…", "authMode": "none" }
 ```
 
-- It says the application process answers, which version it runs and in which mode. It does not check PostgreSQL or Redis: `doctor` does.
-- The images' health checks, the Compose file's and the script's `up` all use it.
-- Point an external monitor at `https://<your instance>/health`.
+- It says the application process answers, which version it runs and in which mode. It does not check PostgreSQL or Redis.
+- The script's `up`, `status`, `upgrade` and `rollback` use it.
+- `GET /health/ready`, public too, also asks PostgreSQL and Redis. It answers `200` with `{ "status": "ok", "database": "ok", "redis": "ok" }`, or `503` when one of them does not answer within two seconds. The images' health checks and the Compose file's use it.
+- Point an external monitor at `https://<your instance>/health`, or at `/health/ready` to watch the database and Redis too.
 
 ## doctor
 
@@ -48,12 +52,12 @@ With `UPDATE_CHECK=false`, the last lines say `Update check off (UPDATE_CHECK=fa
 ./quizdock doctor
 ```
 
-It checks, in groups:
+The script first warns about the passwords of `.env` left to a default or missing. Then it checks, in groups:
 
 | Group | What it checks |
 |---|---|
 | **Environment** | `AUTH_MODE`, `APP_NAME`, `APP_LANG`; every value it cannot read or that is out of range; variables that contradict each other (the same warnings the application logs at start) |
-| **Database** | PostgreSQL is reachable; how many migrations are applied; none pending, none failed |
+| **Database** | PostgreSQL is reachable; how many migrations are applied; none pending, none failed; in Compose, that QuizDock has a role of its own, not the superuser |
 | **Redis** | Redis is reachable |
 | **Media** | `MEDIA_DIR` and `STORE_DIR` are writable |
 | **OIDC** (OIDC mode only) | Whether participants need accounts; the issuer, client and roles claim in use; the discovery document and its token endpoint, reached through `OIDC_INTERNAL_URL` when set; the keys (JWKS); a difference between the discovered issuer and `OIDC_ISSUER` |
@@ -62,7 +66,7 @@ Each line starts with `✓` (fine), `!` (a warning) or `✗` (a failure). It end
 
 The same checks, grouped, are on **Administration → Health**. See [Health](/docs/admin/health/).
 
-`./quizdock upgrade` and `./quizdock restore` run or suggest `doctor` at the end. The fixes for its messages are in [Troubleshooting](/docs/operator/troubleshooting/).
+`./quizdock upgrade` and `./quizdock rollback` run `doctor` at the end, `./quizdock restore` suggests it. The fixes for its messages are in [Troubleshooting](/docs/operator/troubleshooting/).
 
 ## Migrations
 

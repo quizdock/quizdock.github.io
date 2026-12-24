@@ -9,18 +9,20 @@ Players join a lobby with its 6-digit PIN. They need no app and, in local mode, 
 
 ## Hand out the invitation
 
-In the lobby, the invitation fills the centre of the console. Once the quiz has started, choose the PIN at the top of the console to open it again. It shows:
+In the lobby, the invitation fills the centre of the console. Once the quiz has started, choose the PIN in the **Participants** column to open it again. It shows:
 
 - the **QR code to join**, which opens the lobby directly;
 - under **Invite participants**, the address to type and the 6-digit PIN;
 - **Share**: sends the direct link alone, its PIN in it, through the device's share sheet, or copies it to the clipboard ("Link copied to the clipboard."). Over plain `http` on a local network, where the browser offers neither, it shows the address to copy: "Copy this address and send it: …";
 - the **Invitation address** (below).
 
-**Projection window**, at the end of the console's second row, opens the big screen. In the lobby it shows the QR code, the PIN and "Join at" followed by the address to type.
+In the lobby, **Participants**, under the invitation, says where they play: **On site** (the default) or **Remote**. It is the choice ticked ahead on the join form; each participant can change it. Set it before you share the invitation. To open every lobby with the same one, see [Default settings](/docs/host/start-a-room/#default-settings).
+
+**Projection window**, above the stage, opens the big screen. In the lobby it shows the QR code, the PIN and "Join at" followed by the address to type.
 
 The direct link has the form `https://your-instance/join/123456`: it opens the lobby with the PIN already filled in.
 
-When the lobby is listed, players can also join it from the home page, under **Open lobbies**, in one click. See [Start a lobby](/docs/host/start-a-room/#listed-on-the-home-page).
+When the lobby is listed, players can also join it from the home page, under **Live lobbies**, in one click. See [Start a lobby](/docs/host/start-a-room/#listed-on-the-home-page).
 
 ## The invitation address
 
@@ -40,16 +42,25 @@ When the instance is served over HTTPS and you pick an `http://` local address, 
 ## What players do
 
 1. Open the address on the big screen, or scan the QR code.
-2. On **Join a lobby**, type the **PIN, 6 digits** ("Type the PIN shown on the big screen"). It is checked as soon as the 6th digit is in.
+2. On **Join a lobby**, type the **PIN, 6 digits** ("Type the PIN shown on the big screen"). It is checked as soon as the 6th digit is in; the lobby's name shows, and **Continue** goes on. The QR code and the direct link skip this step.
 3. Pick a **Nickname**, 2 to 20 characters, and an avatar (**Random avatar** draws another).
-4. Under **Where are you playing from?**, keep **On site**, or choose **Remote** when they cannot see the big screen. See [Remote participants](/docs/host/remote-participants/).
+4. Under **Where are you playing from?**, keep the choice ticked, or take the other: **On site** when they see the big screen, **Remote** when they do not. See [Remote participants](/docs/host/remote-participants/).
 5. Choose **Join the lobby**, then **I'm ready** in the lobby.
 
-The console lists the players as they arrive, in its **Participants** tab, and the lobby counts who is ready. A ready player's avatar is ringed green, on the console and on the projection; a remote player's carries a wifi badge.
+The console lists the players as they arrive, in its **Participants** column, and the lobby counts who is ready. A ready player's avatar is ringed green, on the console and on the projection; a remote player's carries a wifi badge.
 
 In OIDC mode with **Accounts required**, players sign in with the identity provider first ("Sign in to take part"); the PIN then opens the lobby. With **Open access**, the PIN and a nickname are enough.
 
 A player's phone remembers them: if the connection drops or the page reloads, they come back to the same seat and score. The nickname is also remembered for the next lobby.
+
+## What players see on their phone
+
+- **In the lobby**: their avatar, which they can still change, the quiz to come, how many participants are there and ready, and a notice of what is recorded about them.
+- **During a question**: the time, the question, how to answer, then the answers. After answering, "Answer saved ✓".
+- **After the reveal**: **Correct!**, **Partly right** or **Missed**, their points, the right answer next to theirs, and their ranking. A poll gives no points.
+- **At the end**: their ranking and score, and the feedback card when the quiz has it.
+
+**Leave**, at the top, gives up the seat and the score, after a confirmation. The console's **Participant** view shows you what a phone shows.
 
 ## Questions
 

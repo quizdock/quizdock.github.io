@@ -19,6 +19,8 @@ Most problems in a lobby come from the network address, the browser's audio poli
 | Phones cannot open the address at all | The invitation address is `localhost`, or on a network the phones are not on, or a firewall blocks the port. | See [Phones cannot reach the lobby](#phones-cannot-reach-the-lobby). |
 | Phones warn that the address is not secure | The instance is served over HTTPS and the invitation address is a local `http://` one. | Use the public address when there is one. |
 | Players are asked to sign in | OIDC mode with **Accounts required**. | Players sign in, or choose **Open access** at the next launch if the instance allows it. |
+| "This quiz is no longer offered." | A quiz to play alone was taken off the home page: back to draft, or its host no longer offers it. | Pick another quiz on the home page. |
+| "Too many solo games started from this address. Try again in a minute." | More than 20 games played alone started from one network address within a minute. | Wait a minute, then choose **Play** again. |
 | "You have been removed from the lobby." | The player was banned. | The ban ends after the time chosen (5 minutes by default). |
 
 ## During the game
@@ -44,6 +46,7 @@ Most problems in a lobby come from the network address, the browser's audio poli
 | "Someone saved at the same time. Try again." | Two saves arrived together. | Save again. |
 | "The host seat is held by someone else: you can only join lobbies as a participant." | Local mode: another person holds the seat. | Wait for the seat to expire, ask the holder to release it, or ask an administrator to free it. |
 | "This name does not hold the seat: only its holder signs back in." | The name typed is not the seat holder's. | Type the exact name used to take the seat. |
+| "Wrong passphrase." | Local mode: the seat is locked, and the passphrase typed is not the one it was taken with. | Type it again. After 10 wrong ones from an address, wait 15 minutes. An administrator can free the seat. |
 | "Host role required." | OIDC mode: your account has no host role. | Ask whoever runs your instance for the **Quiz host** role. |
 
 ## Importing
@@ -53,6 +56,8 @@ Most problems in a lobby come from the network address, the browser's audio poli
 | "Not a QuizDock bundle (quiz.json + media/, zipped)." | The file cannot be read, or its structure is not QuizDock's: a `.zip` not made by QuizDock's **Export**, a `quiz.json` that is not JSON or misses a part. | Export the quiz again from QuizDock, or check the `quiz.json` against the format. |
 | "Use the original Kahoot spreadsheet template (.xlsx), with one sheet." | The spreadsheet is not Kahoot's template. | Copy the questions into the official template, or use the chatbot conversion. |
 | "No valid questions found. Check row 9 and the Kahoot template." | No row could be converted. | Check the rows from row 9 down. |
+| "This file is in QTI 1.2, which QuizDock does not read. Export it as QTI 2.1, 2.2 or 3." | The other tool exported an older version of the format. | Export it again in one of these versions. |
+| "No QTI question was found in this package." | The package holds no question QuizDock can find. | Check what the other tool exported. |
 | "File too large to import (at most 50 MB)." | The file is over the instance's import limit. | Lighten the media, or ask whoever runs your instance. |
 
 See [Import a quiz](/docs/host/import-a-quiz/).
@@ -70,7 +75,7 @@ The invitation address cannot change once the quiz has started. If no local addr
 ## No audio
 
 1. Click once anywhere in the projection window, and choose **Turn audio on** if it shows. The click must be in that window, not in the console.
-2. Open **Lobby settings** → **Audio** and check that **Projection audio** is on (the console shows **Lobby muted** when it is off) and that the **Media** level is up.
+2. Open **Lobby settings** → **Audio** and check that **Projection audio** is on (the console's room sound button is red, **Room sound muted**, when it is off) and that the **Media** level is up.
 3. Check the lobby's **Who hears the audio**, in the same tab.
 4. Check the computer's volume and its audio output (HDMI, speakers).
 5. Use Chrome or Edge for the projection.
@@ -81,7 +86,7 @@ The invitation address cannot change once the quiz has started. If no local addr
 |---|---|
 | "QuickTime files (.mov) are not accepted." | A `.mov` reached the server without being converted. Upload it from the editor in Chrome or Edge, which converts it to MP4, or export it as MP4 (H.264) with HandBrake. |
 | "Unsupported video codec (…)." | Often a video shot on an iPhone. Convert it to MP4 H.264 with HandBrake, or set the camera to "Most Compatible". |
-| "This browser cannot convert this video to MP4 H.264." | Use Chrome or Edge, or convert it first with HandBrake. |
+| "This browser cannot convert this video to MP4 H.264." | Use Chrome, Edge or Safari, or convert it first with HandBrake. |
 | "This browser cannot convert this audio to AAC." | Try Chrome or Edge, or convert it first with Audacity. |
 | "File too large (at most 50 MB for this kind of media)." | Shorten or compress the file. The limit is the instance's. |
 | "Too long to fit the 50 MB limit for this kind of media, even compressed." | Shorten the video first. |

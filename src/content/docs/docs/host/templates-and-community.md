@@ -1,27 +1,24 @@
 ---
 title: The store
-description: Take a QuizDock quiz from the store, offered on your instance or published in the community store, offer your own, and share a quiz with the other hosts of your instance.
+description: Take a QuizDock quiz from the store, offered on your instance or published in the community store, offer your own, share a quiz with the other hosts of your instance, and offer one to play alone.
 sidebar:
   order: 8
 ---
 
 You do not have to start from a blank quiz. The **Store** tab of **Quizzes** lists the quizzes the hosts of your instance offer, and, when your instance reads it, the community store's, published by other authors. This page covers taking a quiz from it, presenting a quiz another host shares, and offering or sharing your own.
 
-## Three ways to share, three different things
+## Four ways to share, four different things
 
 | | Who sees it | What they get |
 |---|---|---|
-| **Share with the instance’s other hosts** (quiz settings) | The other hosts of your instance, in their quiz list | Your quiz itself, read-only. They can present it without keeping results, or choose **Create a quiz** to get a copy. |
+| **Share with the instance’s other hosts** (quiz settings) | The other hosts of your instance, in their quiz list | Your quiz itself, read-only. They can present it without keeping results, or choose **Create a quiz from this** to get a copy. |
+| **Offer it on the home page, to play alone** (quiz settings) | Any visitor of the home page who may join a lobby | A game of their own, at their own pace, with no host. Nothing of it is kept. See [Offer a quiz to visitors](/docs/host/start-a-room/#offer-a-quiz-to-visitors). |
 | **Offer to the store** | Every host of your instance, in **Store** | A copy in the store, to take independent copies from. |
 | **Export for publication** | Anyone, once you publish the file in the community store | A file checked against what the community store accepts. |
 
 ## Present a quiz another host shares
 
-A quiz another host shares shows in your quiz list, read-only, with its owner's name. You can present it as it is, without a copy of your own. It must be ready, with at least one question. Choose **Present**:
-
-- on its card in the quiz list;
-- in its read-only view, where it is the main action, next to **Create a quiz**;
-- or pick it in a lobby's quiz picker (**Choose the quiz**, **Change quiz**), where it is marked "by {name}, nothing kept".
+A quiz another host shares shows in your quiz list, read-only, with its owner's name. The list stands on your own quizzes at first: under **Owner**, choose **Everyone** or the host's name. You can present it as it is, without a copy of your own. It must be ready, with at least one question. Choose **Present without keeping results**, on its card in the quiz list or in its read-only view, next to **Create a quiz from this**; or pick it in a lobby's quiz picker (**Choose the quiz**, **Change quiz**), where it is marked "by {name}, nothing kept". **Play alone**, in its card's menu (⋮), plays it at your own pace.
 
 Nothing of such a game is kept: no session in **History** or **Sessions**, no results, no answers. In the lobby, **Record all answers** and **Personalised tracking** are greyed: "Another host’s quiz, presented as it is: nothing of it is kept." No **Archive this quiz's results** is offered when it ends. The players' notice says "Nothing of this quiz is recorded: neither your taking part nor your answers." In a lobby, the quiz counts in the live lobby standings while the lobby is open.
 
@@ -29,7 +26,7 @@ Ratings still reach the quiz: its owner reads them in **Reviews**, as **Anonymou
 
 The owner may edit, unshare or delete the quiz meanwhile: a game in progress plays to its end, as the quiz was when it started. Once the quiz is no longer shared or ready, it cannot be presented again.
 
-To keep the results, choose **Create a quiz** first, and present your copy.
+To keep the results, choose **Create a quiz from this** first, and present your copy.
 
 ## Find a quiz in the store
 
@@ -57,7 +54,7 @@ Quizzes from the community come from other authors: check the source, the licenc
 
 The editor confirms with "Offered to the store (revision 1)." Other hosts take their own copies and change them as they please; your quiz is never modified by what they do. Offering it again later replaces its entry in the store with the new version and raises its revision.
 
-To stop offering it, choose **Withdraw** on it in **Store**. Only its author or an administrator can withdraw it. The copies already taken are not touched.
+To stop offering it, open it in **Store**, then its menu (⋮) and **Withdraw**. Only its author or an administrator can withdraw it. The copies already taken are not touched.
 
 You must hold the rights to the quiz's content and media. Credit each media (author, licence, source) in its **Credit** field; see [Media](/docs/host/media/).
 

@@ -15,13 +15,13 @@ In **Quizzes → My quizzes**, **New quiz** offers:
 |---|---|
 | **Blank quiz** | A new draft, below. |
 | **From the store…** | Opens **Store**, to copy a quiz from it. See [The store](/docs/host/templates-and-community/). |
-| **Import a file…** | A QuizDock bundle, a `quiz.json` or a Kahoot spreadsheet. See [Import a quiz](/docs/host/import-a-quiz/). |
+| **Import a file…** | A QuizDock bundle, a `quiz.json`, a Kahoot spreadsheet or a QTI package. See [Import a quiz](/docs/host/import-a-quiz/). |
 
-**My quizzes** shows your quizzes as a grid or a list (**Display**). Each one shows its first step, as it will look: its first slide, else its cover, else its first question. Its main action (**Present**, or **Publish to present** on a draft) sits at the right.
+**My quizzes** shows your quizzes as a grid or a list (**Display**). Each one shows its first step, as it will look: its first slide, else its cover, else its first question. Its buttons sit at the right: **Results** once it has been played, its main action (**Present**, or **Publish to present** on a draft) and **Edit**. Its menu (⋮) holds **Play alone** on a ready quiz (see [Play a quiz alone](/docs/host/start-a-room/#play-a-quiz-alone)), **Preview**, **History**, **Archive** and **Delete quiz**.
 
 A blank draft is not a blank page: it opens with an intro slide that shows `{title}` and `{description}` on a random gradient, followed by a first multiple-choice question. The intro follows the quiz as you rename it.
 
-The editor header holds the title (edit it in place), the status with the button that changes it (**Publish (ready)**, **Back to draft** or **Restore**), **Present** and **More** (⋮). **More** opens **History**, **Export**, **Export for publication**, **Offer to the store** (once the quiz is ready), **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
+The editor header holds the title (edit it in place), the status with the button that changes it (**Publish (ready)**, **Back to draft** or **Restore**), **Present** and **More** (⋮). **More** opens **History**, **Export**, **Export as QTI 3**, **Export for publication**, **Offer to the store** (once the quiz is ready), **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
 
 ## Settings
 
@@ -33,6 +33,7 @@ Next to the description, the quiz's settings are read at a glance. Each one open
 - **Language**: the language the quiz is written in. The participants' screens follow it, unless the lobby picks another; a new true or false question starts with **True** and **False** in it.
 - **Sharing**:
   - **Share with the instance’s other hosts**: they see the quiz in their list, read-only. They can present it without keeping results, or create their own copy. Unchecked, it stays yours alone. See [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
+  - **Offer it on the home page, to play alone**: any visitor who may join a lobby can play it at their own pace, with no host; nothing of these games is kept. The quiz must be ready. The choice shows only when your instance lists such quizzes, as it does by default. See [Offer a quiz to visitors](/docs/host/start-a-room/#offer-a-quiz-to-visitors).
   - **Licence**: **CC0 — no conditions**, **CC BY 4.0 — credit the author** or **CC BY-SA 4.0 — credit, share alike**. Required to offer the quiz to the store.
   - **Tags**: up to 5 keywords. Press Enter to add one.
 
@@ -42,34 +43,36 @@ Above the list, **The quiz's flow** draws every step on one line: questions and 
 
 ## The editor's columns
 
-On a wide screen the editor shows three columns: the list of steps on the left, the open step's **Preview** and **Timeline** in the centre, and its fields on the right. The fields have two tabs: the step's own (**Question** or **Slide**) and **Element**, the settings of the element picked on the timeline or in the preview. Click a part of the preview, such as the question, an answer or the picture, and the form goes to the field that writes it. On a narrower screen the same parts stack in one column.
+On a wide screen the editor shows three columns: the list of steps on the left, the open step's **Preview** and **Timeline** in the centre, and its fields on the right. The fields have two tabs: the step's own (**Question** or **Slide**) and **Element**, the settings of the element picked on the timeline or in the preview. Click a part of the preview, such as the question, an answer or the picture, and the form goes to the field that writes it. On a narrower screen the same parts stack in one column; on a small one, the open step slides over the list.
 
 ## The list of steps
 
 **Add a step** opens one dialog, in three parts:
 
-1. **Type**: one of the eight [question types](/docs/host/question-types/), or **Slide**.
+1. **Type**: one of the nine [question types](/docs/host/question-types/), or **Slide**.
 2. **Layout**: for a question, where its picture or video goes against the text; for a slide, one of the [slide layouts](/docs/host/slides/#layouts).
 3. **Text, optional, editable later**: the question and its explanation, or the slide's texts.
 
-**Create the step** adds it and opens it. Reorder the list by dragging an item, or with **Move up** and **Move down**. An item that is not complete yet is marked **Unfinished**. A slide is listed by its first heading, its variables filled: the intro slide reads as the quiz's title. The list folds into a narrow rail to give the step more room.
+**Create the step** adds it and opens it. Reorder the list by dragging the open step by its handle, or with **Move up** and **Move down** in a step's menu (⋮), which can also delete it. An item that is not complete yet is marked **Unfinished**. A slide is listed by its first heading, its variables filled: the intro slide reads as the quiz's title. The list folds into a narrow rail to give the step more room.
 
 ## The question form
 
 Every question has:
 
-- **Type**: one of the eight [question types](/docs/host/question-types/), set when the question is added. **Change…** picks another. Changing the type clears the right answers: tick them again under the new rules.
+- **Type**: one of the nine [question types](/docs/host/question-types/), set when the question is added. **Change…** picks another. Changing the type clears the right answers: tick them again under the new rules. Answers the new type has no room for are removed.
+- **Layout**: where the picture or video goes against the text on the big screen: **Below the text**, **Above the text**, **Left of the text**, **Right of the text**, **Behind the text** or **Media alone** (the host reads the question out). **Change…** picks another, even before the media is added.
 - **Question**: up to 1000 characters. See [The text fields](#the-text-fields) below.
-- The answers, as the type asks for them: **Answer choices**, up to 500 characters each, at most 8.
+- The answers, as the type asks for them: **Answer choices**, up to 500 characters each, at most 8; **Pairs to match**, at most 6; **Accepted answers**; or a number.
 - **Points**: **Standard**, **Double** or **Fixed (no speed bonus)**. **Scoring** appears for the types that offer a variant. See [Scoring](/docs/host/scoring/).
+- **The question's flow**: **Minimum duration (s)**, 5 to 240 seconds — a longer media stretches the question to its end plus the quiz's pause — and **Answer shown for (s)**, 1 to 300 seconds, in automatic mode only (empty: the instance's setting, shown as "auto (5 s)"). A new question lasts 20 seconds, 10 for a true or false, 30 for a text input, 45 for a matching. With an audio or a video, **Start the timer when the media ends** lets everyone hear or watch it before answering.
 - **Background**: **The theme’s**, an **Image**, a **Gradient** or a **Colour**, as on a [slide](/docs/host/slides/#background-and-contrast).
 - Its **Timeline**, below.
 
 ### The timeline
 
-Under the question, the **Timeline** lays out what happens while it shows, drawn to scale, on three rows: **Flow** (reading, answers, the right answer shown), the **Picture channel** and the **Sound channel**. **Timeline** and **List** switch between the drawing and a table of the same elements.
+Under the preview, the **Timeline** lays out what happens while the question shows, drawn to scale, on three rows: the **Flow** (reading, answers, the right answer shown), the **Picture channel** and the **Sound channel**. **Timeline** and **List** switch between the drawing and a table of the same elements. A click on the **Flow** row leads to **The question's flow**, above.
 
-**Add an element** offers what the question can still take:
+**+ Element** opens **Add an element**. A kind the question cannot take is greyed, with the reason:
 
 | Element | What it does |
 |---|---|
@@ -83,9 +86,7 @@ Under the question, the **Timeline** lays out what happens while it shows, drawn
 
 A question has a picture or a video, not both, and one audio at most; a video carries its own sound. Click an element to set it in the **Element** tab, or remove it with **Remove this element**.
 
-Click the **Flow** row for **The question's flow**: **Minimum duration (s)**, 5 to 240 seconds, 20 by default — a longer media stretches the question to its end plus the quiz's pause — and **Answer shown for (s)**, 1 to 300 seconds, in automatic mode only (empty: the instance's setting, shown as "auto (5 s)"). With a media, **Start the timer when the media ends** lets everyone hear or watch it before answering.
-
-**Layout** places the picture or video against the text on the big screen: **Below the text**, **Above the text**, **Left of the text**, **Right of the text**, **Behind the text** or **Media alone** (the host reads the question out). **Reset** ("Back to the defaults: {type}") puts the timeline back to the type's defaults, and **Clear all** takes every element off the step: its media, its hint, its 50:50 and its explanation. Both ask first.
+**Reset** ("Back to the defaults: {type}") removes the media, the hint and the 50:50 and puts the durations back to the type's defaults; the explanation stays. **Clear all** takes every element off the step: its media, its hint, its 50:50 and its explanation. Both ask first.
 
 ### The text fields
 

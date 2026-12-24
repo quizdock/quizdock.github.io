@@ -17,7 +17,7 @@ QuizDock exports results as CSV files, from the session reports in **History**. 
 
 To get one:
 
-1. Open the quiz in the editor, then **More** and **History**.
+1. In **My quizzes**, choose **Results** on the quiz, or open it in the editor, then **More** and **History**.
 2. Open a session.
 3. Choose **Export (CSV)** for the leaderboard, or **Export standings (CSV)** in the **Lobby** section, or open a player and choose **Export (CSV)** there.
 
@@ -43,7 +43,7 @@ These exports do not exist in QuizDock today:
 - participant feedback (ratings and comments): read it under **See all {n} reviews**;
 - the sessions of several quizzes, or every session of a quiz, in one file.
 
-**Export** in the editor's **More** menu exports the quiz itself (questions and media) as a bundle, not its results. See [Import a quiz](/docs/host/import-a-quiz/).
+**Export** in the editor's **More** menu exports the quiz itself (questions and media) as a bundle, and **Export as QTI 3** its questions for another tool; neither holds results. See [Import a quiz](/docs/host/import-a-quiz/).
 
 ## Questions
 

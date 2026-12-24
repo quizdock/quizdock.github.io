@@ -19,7 +19,7 @@ QuizDock is configured with environment variables, without rebuilding anything. 
 | `docker run` (standalone) | `--env-file .env`, or `-e NAME=value` flags |
 | Docker Desktop | the container's environment variables, set when it is created |
 
-In Compose, `docker-compose.prod.yml` passes each application variable of the reference below to the container by name, except `SAMPLES_DIR`, and `PORT`, `DATABASE_URL`, `REDIS_URL`, `MEDIA_DIR` and `STORE_DIR`, which it sets to fixed values. A variable the Compose file does not list never reaches the application.
+In Compose, `docker-compose.prod.yml` passes each application variable of the reference below to the container by name, except `SAMPLES_DIR`, and `PORT`, `DATABASE_URL`, `REDIS_URL`, `MEDIA_DIR`, `STORE_DIR` and `RESTORE_POINTS_DIR`, which it sets to fixed values. A variable the Compose file does not list never reaches the application.
 
 ### Apply a change made in .env
 
@@ -48,7 +48,7 @@ Each variable also says when a change applies: **at once**, at the **next lobby*
 
 ## Changes made in the administration
 
-An administrator can change C2 to C4 variables from **Administration → Settings**, or with `qd settings.set`. Such a change is an **override**:
+An administrator can change C2 to C4 variables, `SETUP_WIZARD` aside, from **Administration → Settings**, or with `qd settings.set`. Such a change is an **override**:
 
 - **Precedence:** the default, then `.env`, then the administration. An override wins over `.env`, and `.env` keeps its value underneath.
 - **Storage:** overrides are kept in the database, so they travel with a database backup and survive an upgrade.
@@ -100,7 +100,7 @@ Which address the QR code carries in each setup, and what reaches the Internet: 
 
 <EnvTable group="storage" />
 
-`MEDIA_DIR` and `STORE_DIR` are not in PostgreSQL: back them up with the database, at the same moment. See [Back up an instance](/docs/operator/backup/).
+`MEDIA_DIR` and `STORE_DIR` are not in PostgreSQL: back them up with the database, at the same moment. See [Back up an instance](/docs/operator/backup/). Restore points: see [Go back to an earlier release](/docs/operator/upgrade/#go-back-to-an-earlier-release).
 
 ## Limits
 
@@ -157,6 +157,7 @@ Read by `docker-compose.prod.yml` and the `./quizdock` script, never by the appl
 | Live state (Redis) | volume `redisdata`, append-only file on | in memory only |
 | Media (`MEDIA_DIR`) | volume `mediadata`, at `/data/media` | volume `quizdock`, at `/data/media` |
 | Store folder (`STORE_DIR`) | volume `storedata`, at `/data/store` | volume `quizdock`, at `/data/store` |
+| Restore points (`RESTORE_POINTS_DIR`) | folder `./backups/restore-points`, at `/data/restore-points` | — |
 | Branding folder | `./branding` mounted at `/app/client/branding` (commented out in the Compose file) | `-v "$PWD/branding:/app/client/branding:ro"` |
 
 Compose prefixes its volume names with the project name: `quizdock_pgdata`, `quizdock_mediadata`, and so on.
@@ -169,6 +170,6 @@ Compose prefixes its volume names with the project name: `quizdock_pgdata`, `qui
 - **Read-only store.** The sample quizzes can be previewed and copied, but offering and withdrawing quizzes are refused.
 - **No media uploads,** including imported quizzes that carry media.
 - **Read-only administration.** Visitors can open the administration and see everything; every change is refused.
-- **Hourly reset** to a blank instance: accounts, quizzes, media, archived games, the host seat and the live state. Then `demo_user` is created again, with the sample quizzes among its quizzes. A reset waits while a game is being played, for at most 3 hours. The store is never reset.
+- **Hourly reset** to a blank instance: accounts, quizzes, media, archived games, the host seat and the live state. Then `demo_user` is created again, with the sixteen sample quizzes among its quizzes, each offered to play alone on the home page. A reset waits while a game is being played, for at most 3 hours. The store is never reset.
 
-The pages show a banner, and the home page lists these guards, ending with the fact that a self-hosted instance has none of them. On the standalone image, the list adds that image's own limits.
+The pages show a banner, which each visitor can close for the tab's visit. At the bottom of the home page, **What this demo does not do** opens the list of these guards, ending with the fact that a self-hosted instance has none of them. On the standalone image, the list adds that image's own limits.

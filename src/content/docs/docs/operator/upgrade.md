@@ -1,6 +1,6 @@
 ---
 title: Upgrade
-description: Upgrade QuizDock with ./quizdock upgrade — how a new release is announced, what the command does, why going back is a restore, and the notes for each version.
+description: Upgrade QuizDock with ./quizdock upgrade — how a new release is announced, what the command does, how to go back with restore points, and the notes for each version.
 sidebar:
   order: 12
 ---
@@ -14,7 +14,9 @@ With `UPDATE_CHECK=true` (the default), the instance asks GitHub at most once a 
 - **In the administration**, a notice above the pages says **QuizDock X.Y.Z is available.**, with the command to run, the release's short announcement when its notes open with one, the release notes (**What's new**, **Before upgrading**) and **Hide until the next version**. It installs nothing.
 - **On the server**, `./quizdock status` and `./quizdock version` print `Update available: ./quizdock upgrade X.Y.Z`.
 
-GitHub sees the server's IP address; nothing else is sent. To turn it off, set `UPDATE_CHECK=false`. See [Networking](/docs/operator/networking/#outgoing-connections).
+Once the instance runs a release, hosts and administrators whose account is older than it see a **What’s new in X.Y.Z** card, with the highlights of its notes, until they close it. Those notes are read from GitHub once a week.
+
+GitHub sees the server's IP address and the version running; nothing else is sent. To turn both off, set `UPDATE_CHECK=false`. See [Networking](/docs/operator/networking/#outgoing-connections).
 
 ## Before you upgrade
 
@@ -27,12 +29,12 @@ GitHub sees the server's IP address; nothing else is sent. To turn it off, set `
 On the server, in the instance's folder:
 
 ```sh
-./quizdock upgrade 0.20.1
+./quizdock upgrade 0.23.0
 ```
 
 It:
 
-1. takes a backup into `./backups/` (see [Back up an instance](/docs/operator/backup/));
+1. takes a backup into `./backups/` (see [Back up an instance](/docs/operator/backup/)), or keeps it as a [restore point](#keep-restore-points);
 2. writes the new tag in `.env` as `QUIZDOCK_TAG`, so that later `up` runs it;
 3. Compose and full: fetches the release's Compose files (and, for full, the Keycloak realm or the Authentik blueprint). A file you edited is kept, and the release's version is written next to it as `<file>.new`: compare, then keep yours or adopt it (`mv docker-compose.prod.yml.new docker-compose.prod.yml`);
 4. pulls the images;
@@ -43,13 +45,65 @@ It:
 
 Without a tag, `upgrade` pulls the tag already in `.env` again: with `latest`, that is the latest release.
 
-**Standalone:** the script pulls the standalone image of that release (`standalone-0.20.1`, or `standalone` when the tag is `latest`), then recreates the container; the data stays in the `quizdock` volume.
+**Standalone:** the script pulls the standalone image of that release (`standalone-0.23.0`, or `standalone` when the tag is `latest`), then recreates the container; the data stays in the `quizdock` volume.
 
 Check the result with `./quizdock status`, and the migrations with `./quizdock migrate:status`.
 
-## No rollback
+## Go back to an earlier release
 
-There is no rollback command for operators. An older release tolerates the tables and columns a newer one added, but it ignores them: what was done since the upgrade lives partly there, and some migrations convert data, not just the schema. To go back, restore the backup `upgrade` took, **database and media together**. In Compose and full, on the server, in the instance's folder:
+An older release tolerates the tables and columns a newer one added, but it ignores them: what was done since the upgrade lives partly there, and some migrations convert data, not just the schema. So going back means putting the data back as it was before the upgrade: **everything done since is lost**. `./quizdock rollback` does it through a restore point. Without one, [restore the backup by hand](#without-a-restore-point).
+
+### Keep restore points
+
+Restore points are off by default, and exist in Compose and full only. In `.env`, on the server, before the upgrade:
+
+```dotenv
+QUIZDOCK_RESTORE_POINTS=2
+QUIZDOCK_TAG=0.23.0
+```
+
+- **`QUIZDOCK_RESTORE_POINTS`** is how many to keep. Each upgrade that changes the tag then keeps its backup in `./backups/restore-points/`, named after its date and the release it leaves, in place of the plain backup. The older ones are deleted once the new release answers. Media and store files unchanged since the previous point are hard links to it, not copies.
+- **`QUIZDOCK_TAG`** must name the release running, not `latest`. A restore point remembers the tag it leaves, and one taken on `latest` goes back to `latest`: the newest image. `./quizdock init` writes `latest`; `./quizdock version` says which release runs.
+
+An upgrade to the tag already in `.env` takes a plain backup, not a restore point.
+
+:::caution
+A restore point holds `.env` and personal data, as any backup does. The application's user owns the folder, so that the administration can manage it. Apart from the application, only the group of the user who ran the script reads it.
+:::
+
+**Administration → Health** lists the restore points, says what going back through each one loses, and gives the command. See [Health](/docs/admin/health/#restore-points).
+
+### Roll back
+
+On the server, in the instance's folder:
+
+```sh
+./quizdock rollback          # the release the last upgrade left
+./quizdock rollback 0.22.0   # or any release a restore point goes back to
+```
+
+It:
+
+1. finds the newest restore point that goes back to that release, and stops there if there is none;
+2. asks to continue;
+3. takes a backup of the current state into `./backups/`;
+4. stops the application, empties its database and loads the restore point's;
+5. copies the restore point's media and store back (files added since stay on the disk, with nothing using them);
+6. writes the release in `.env` as `QUIZDOCK_TAG`;
+7. pulls its image, starts it, waits for `/health` and runs `doctor`.
+
+What to know before:
+
+- **What is lost:** whatever was entered since the restore point was taken: quizzes, results, accounts, settings changed in the administration, media.
+- **What does not go back:** the Compose files, which stay the newer release's, the rest of `.env`, PostgreSQL, Redis, and the full setup's identity provider with its accounts.
+- **Without a release named**, it goes back one upgrade only. To go further back, name the release.
+- **Standalone** has no restore point and no rollback.
+
+Older copies of the `quizdock` script do not have the command: download it again, in the instance's folder, with `curl -fsSLO https://raw.githubusercontent.com/quizdock/quizdock/main/quizdock`.
+
+### Without a restore point
+
+Restore the backup `upgrade` took, **database and media together**. In Compose and full, on the server, in the instance's folder:
 
 1. Set the older `QUIZDOCK_TAG` in `.env`.
 2. Restore the backup taken just before the upgrade:
@@ -61,7 +115,7 @@ There is no rollback command for operators. An older release tolerates the table
    The restore starts the application again at the end, on the tag now in `.env`.
 3. `./quizdock doctor`
 
-Everything done since the upgrade is lost. See [Restore an instance](/docs/operator/restore/).
+`restore` does not empty the database first, as `rollback` does: the tables a newer release added stay, and they can keep some older tables from being replaced. Prefer a restore point. See [Restore an instance](/docs/operator/restore/).
 
 ## Upgrade by hand (Compose)
 
@@ -69,7 +123,7 @@ On the server, in the instance's folder:
 
 ```sh
 ./quizdock backup
-# set QUIZDOCK_TAG=0.20.1 in .env, then:
+# set QUIZDOCK_TAG=0.23.0 in .env, then:
 docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 docker compose -f docker-compose.prod.yml logs migrate
@@ -107,6 +161,55 @@ What changes for an operator, by release. Read every note between your version a
 ### From v1: a broken C1 variable refuses to start
 
 Since 0.13, the application logs every variable it cannot read (it uses the default instead) or that is out of range (it uses it as is), and `doctor` lists them. A critical one (level C1, for example `AUTH_MODE=OIDC` instead of `oidc`) is only a warning for now. **From v1, the instance will refuse to start** with it. Fix what the log names before then. See [Configuration](/docs/operator/configuration/#warnings-at-start).
+
+### 0.24: matching questions, quizzes to play alone listed
+
+- **Reload the pages left open during the upgrade**, once: a phone, a projection or a console opened before it does not understand the new server. Best done with no game in progress. From this release on, a game's pages left open reload themselves after an upgrade.
+- **The home page lists the quizzes offered to play alone** by default (`SOLO_LISTING=listed`). Nothing shows until a host offers one, in the quiz's settings. `SOLO_LISTING=unlisted` turns it off. A Compose file kept from 0.23 still passes `unlisted` when `.env` says nothing: adopt the `<file>.new`.
+- **Quiz exports:** a quiz with a matching question is exported as bundle version 12, which earlier releases refuse. Other quizzes are exported as before.
+
+Two migrations, applied on start, which only add. Each question also gets a stored QTI item, written in the background after the first start: nothing to do.
+
+### 0.23: quizzes to play alone
+
+- **New setting** `SOLO_LISTING`, `unlisted` in this release: with `listed`, the home page lists the quizzes their hosts offer to play alone. Changeable from the administration.
+- The Compose files pass it on: `./quizdock upgrade` fetches them.
+
+One migration, applied on start: a `solo_listed` column on the quizzes, off for every quiz.
+
+### 0.22: restore points
+
+- **Download the `quizdock` script again** (`curl -fsSLO https://raw.githubusercontent.com/quizdock/quizdock/main/quizdock`) and set `QUIZDOCK_RESTORE_POINTS` in `.env` before upgrading, to keep a restore point from this upgrade on: see [Go back to an earlier release](#go-back-to-an-earlier-release). An older script upgrades without one.
+- The Compose files mount `./backups/restore-points/` in the application's container.
+
+No migration.
+
+### 0.21: a store on your network
+
+- **New setting** `QUIZ_STORE_PRIVATE_HOSTS`, `.env` only: the hosts of a store of your own on your network. See [Networking](/docs/operator/networking/#outgoing-connections).
+
+One migration, applied on start: two columns and an index on the quizzes, which recognise a file imported twice.
+
+### 0.20: media clean-up on request, audio set in the lobby
+
+- **Unused media are no longer deleted by themselves.** The hourly pass deletes them only with **Automatic clean-up** on, and it is off by default. Until then, the disk keeps them, and an administrator deletes them through **Review and clean up…**. See [Media](/docs/admin/media/#clean-up).
+- **Audio settings move to the lobby.** A quiz's loudness target and audio target, and those of its questions and slides, are no longer read: a lobby starts on the defaults, and its host changes them.
+- **Quiz exports:** a quiz with a 50:50 is exported as bundle version 10, one with a slide's layout as version 11. Earlier releases refuse both. Other quizzes are exported as before.
+
+Six migrations, applied on start. One copies every question and slide into new tables; the former tables stay.
+
+### 0.19: the host seat's passphrase
+
+- **New setting** `SETUP_WIZARD`: `skip` makes a fresh instance start set up, without the wizard. An instance already in use is not concerned.
+
+One migration, applied on start: the passphrase that may lock the [host seat](/docs/admin/accounts-and-roles/#the-host-seat-local-mode) in local mode, kept as a hash.
+
+### 0.18: lobbies listed on the home page
+
+- **New setting** `LOBBY_LISTING`, `unlisted` by default (`listed` in the standalone image): with `listed`, the home page lists the lobbies opened from then on.
+- **Quiz exports:** a quiz with a hint, a slide's own media, or a picture framed, behind the text or alone is exported as bundle version 9, which earlier releases refuse. Other quizzes are exported as before.
+
+Four migrations, applied on start, which only add.
 
 ### 0.17.2: signed in again through the provider
 

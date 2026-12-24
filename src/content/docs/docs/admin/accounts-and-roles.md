@@ -14,7 +14,7 @@ An account holds a set of roles. An account with no role is a participant.
 | Role | In the app | What it allows |
 |---|---|---|
 | none | "Participant" | Join lobbies with a PIN. |
-| `host` | "Host" | Its own quizzes: create, edit and present them, offer them to the store. |
+| `host` | "Quiz host" | Its own quizzes: create, edit and present them, offer them to the store. |
 | `admin` | "Administrator" ("Manager" under **My account**) | Read the whole instance and administer it. On its own, it creates, edits and presents nothing, and does not take the host seat. |
 
 The two roles add up: `host,admin` is the usual account of the person who runs a small instance, with the whole instance to administer and quizzes of their own.
@@ -47,8 +47,8 @@ An account appears once its owner has signed in at least once. Its **subject** i
 From the web, this needs `ADMIN_WEB_SCOPE=write` (and the administration token in local mode).
 
 1. Open the account's actions, then **Grant or revoke a role…**.
-2. Tick or untick **Host** ("Creates quizzes and hosts games.") and **Administrator** ("Reaches the administration.").
-3. **Save**. A confirmation is asked when **Administrator** stays ticked, or when both are unticked. Unticking **Administrator** while **Host** stays ticked is not confirmed.
+2. Tick or untick **Quiz host** ("Creates quizzes and hosts games.") and **Administrator** ("Reaches the administration.").
+3. **Save**. A confirmation is asked when **Administrator** stays ticked, or when both are unticked. Unticking **Administrator** while **Quiz host** stays ticked is not confirmed.
 
 The dialog changes only what the administration grants. A role the identity provider gives stays, whatever is ticked: remove it in the provider.
 
@@ -66,11 +66,11 @@ The command line is never limited by `ADMIN_WEB_SCOPE`, and it records its chang
 
 ## The host seat (local mode)
 
-Local mode has no identity provider. A host types a name and takes the **host seat**, with an optional expiry (1 h, 4 h, 24 h or none). While the seat is held, everyone else can only join lobbies as a participant. It is freed when its holder logs out, or once its expiry is past.
+Local mode has no identity provider. A host types a name and takes the **host seat**, with an optional expiry (1 h, 4 h, 24 h or none). While the seat is held, everyone else can only join lobbies as a participant. It is freed when its holder releases it or logs out, or once its expiry is past.
 
 Without a passphrase, the name is the only key: typing the holder's name again, on any device, resumes the seat. That is why local mode is for trusted networks, and why the web administration needs `ADMIN_TOKEN` there.
 
-Taking the seat, the host may **Lock the seat with a passphrase** (offered checked when the instance is reached from the internet). The holder's name then brings them back only with that passphrase, given once on each device. The lock ends with the seat. A forgotten passphrase: free the seat, below.
+Taking the seat, the host may **Lock the seat with a passphrase** (offered checked when the instance is reached from the internet). The passphrase has 8 characters at least. The holder's name then brings them back only with it, given once on each device. The lock ends with the seat. A forgotten passphrase: free the seat, below.
 
 **Administration → Accounts** shows who holds the seat and since when ("Held by Alice, since …"), or "Free: the next one to claim it hosts." **Free the seat** frees it, whoever holds it: for a seat claimed with no expiry by someone who left. This needs `ADMIN_WEB_SCOPE=write` and the token.
 
@@ -88,6 +88,10 @@ An account granted `host` does not need the seat, and others can still take the 
 In local mode, the PIN is the only barrier: a participant types it, then a nickname.
 
 In OIDC mode, there are two barriers. The account opens the application; the PIN opens one lobby. So every participant signs in by default, and their results are attached to their account.
+
+### Quizzes to play alone
+
+A host may offer a quiz to play alone, in its settings. The home page then lists it, and any visitor allowed to join a lobby starts it in one click, without a PIN; nothing is kept. In OIDC mode, a visitor without an account plays it only when `ALLOW_ANONYMOUS_PARTICIPANTS` is `true`. `SOLO_LISTING=unlisted` turns the list off for the instance: see [Settings](/docs/admin/settings/).
 
 ### Open access (OIDC mode)
 

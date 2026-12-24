@@ -5,7 +5,7 @@ sidebar:
   order: 11
 ---
 
-This page puts a backup taken with `./quizdock backup` back in place, on the same server or on a new one.
+This page puts a backup taken with `./quizdock backup` back in place, on the same server or on a new one. To go back to the release an upgrade left, see [Go back to an earlier release](/docs/operator/upgrade/#go-back-to-an-earlier-release).
 
 :::danger
 A restore **replaces** the current database, and in the full setup the provider's database (Keycloak or Authentik), with the backup's. Everything changed since the backup is lost. Take a backup of the current state first if you might need it.
@@ -32,7 +32,7 @@ A restore **replaces** the current database, and in the full setup the provider'
 **Compose and full:**
 
 1. Stops the application container.
-2. Loads `database.sql` into the QuizDock database. The dump starts by dropping the objects it recreates.
+2. Loads `database.sql` into the QuizDock database. The dump starts by dropping the objects it recreates; the database is not emptied first.
 3. Full setup: stops the provider (Keycloak, or Authentik's server and worker), loads its dump, starts it again.
 4. Copies `media/` and `store/` into their volumes.
 5. Starts the application.
@@ -43,6 +43,7 @@ A restore **replaces** the current database, and in the full setup the provider'
 
 - **`.env`.** The backup's `env` file is not put back. Compare it with the current `.env` and copy what you need. In particular, the database password in `.env` must stay the one the current database volume was created with.
 - **Files added since the backup.** Media and store are copied over the current folders; files the backup does not have stay where they are. The media clean-up deletes the files no media points to, once an administrator runs it or turns on **Automatic clean-up** ([Media](/docs/admin/media/#clean-up)).
+- **Tables of a newer release.** A backup from an older release leaves the tables added since in place, and they can keep some of the older ones from being replaced. `./quizdock rollback` empties the database first.
 - **The `branding/` folder**, which the backup does not hold.
 
 Keep the database and the media from the **same** backup. A database older than the media folder is detected: the application then stops deleting stored files and says so in its log, but the media it cannot find are not shown until the two match.

@@ -19,6 +19,8 @@ Start with `./quizdock status` and `./quizdock doctor`, on the server, in the in
 | `doctor`: `PostgreSQL: …` or `Redis: …` | The database or the cache is down or unreachable | `./quizdock status`; `./quizdock logs postgres` or `redis`. |
 | `doctor`: `/data/media: …` (not writable) | The volume's permissions are wrong | The folder must belong to uid `65532`. A fresh named volume gets it by itself; a folder mounted from the server needs `chown 65532:65532`. |
 | The application fails to connect to PostgreSQL after `POSTGRES_PASSWORD` was changed | PostgreSQL keeps the password it was created with | Put the former password back in `.env`, or change it inside PostgreSQL first. |
+| `./quizdock rollback` ends with `no restore point goes back to …` | No restore point was kept: `QUIZDOCK_RESTORE_POINTS` was `0` at the upgrade, or the point was deleted | Restore the backup taken before the upgrade: see [Upgrade](/docs/operator/upgrade/#without-a-restore-point). |
+| `./quizdock rollback` starts the same release again | The restore point was taken while `QUIZDOCK_TAG` was `latest`, and goes back to `latest` | Set `QUIZDOCK_TAG` to the older release in `.env`, then follow [Without a restore point](/docs/operator/upgrade/#without-a-restore-point), with the restore point's folder. |
 
 ## Configuration
 

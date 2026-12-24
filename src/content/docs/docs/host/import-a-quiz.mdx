@@ -1,17 +1,17 @@
 ---
 title: Import a quiz
-description: Import a QuizDock bundle, a quiz.json file or a Kahoot spreadsheet, move quizzes between instances, and convert a quiz from another tool with a chatbot.
+description: Import a QuizDock bundle, a quiz.json file, a Kahoot spreadsheet or a QTI package, move quizzes between instances, export questions as QTI 3, and convert a quiz from another tool with a chatbot.
 sidebar:
   order: 7
 ---
 import Guide from '../../../../generated/quiz-format-guide.md';
 
-QuizDock imports three kinds of file from the dashboard: its own bundle (`.zip`), its own quiz file (`quiz.json`) and a Kahoot spreadsheet (`.xlsx`). For anything else (a PDF, screenshots, another tool's export) a chatbot can write the `quiz.json` for you. An import creates a new draft in your bank; nothing you already have is changed. Importing the very same file again opens the copy it made the first time, as long as you have not changed or archived it.
+QuizDock imports four kinds of file from the dashboard: its own bundle (`.zip`), its own quiz file (`quiz.json`), a Kahoot spreadsheet (`.xlsx`) and a QTI package (`.zip`) or question (`.xml`), a format other assessment tools export. For anything else (a PDF, screenshots, a tool without a QTI export) a chatbot can write the `quiz.json` for you. An import creates a new draft in your bank; nothing you already have is changed. Importing the very same file again opens the copy it made the first time, as long as you have not changed or archived it.
 
 ## Import from the dashboard
 
 1. In **My quizzes**, choose **New quiz → Import a file…**.
-2. Pick a `.zip`, `.json` or `.xlsx` file.
+2. Pick a `.zip`, `.json`, `.xlsx` or `.xml` file.
 3. The quiz opens in the editor as a new **Draft** (or, for a file you already imported, as the copy you left untouched). Check it, then **Publish (ready)**.
 
 | File | What it holds |
@@ -19,8 +19,9 @@ QuizDock imports three kinds of file from the dashboard: its own bundle (`.zip`)
 | `.zip`, a QuizDock bundle | The whole quiz, with its media and its [theme](/docs/host/quiz-themes/), as **Export** writes it. |
 | `.json`, a `quiz.json` | The quiz's text only: questions, answers, slides, no media. |
 | `.xlsx`, a Kahoot spreadsheet | Questions written in Kahoot's official template. |
+| `.zip` or `.xml`, in QTI 3, 2.2 or 2.1 | Questions exported by another tool, with their pictures. |
 
-A file is limited to 50 MB by default; whoever runs your instance can change it. An invalid file is refused as a whole. An error in a question or a slide names the item and the field at fault: "Item 3 of the bundle is invalid (…)." A file that cannot be read, or whose structure is not QuizDock's, gets "Not a QuizDock bundle (quiz.json + media/, zipped)."
+A file is limited to 50 MB by default; whoever runs your instance can change it. An invalid bundle or `quiz.json` is refused as a whole. An error in a question or a slide names the item and the field at fault: "Item 3 of the bundle is invalid (…)." A file that cannot be read, or whose structure is not QuizDock's, gets "Not a QuizDock bundle (quiz.json + media/, zipped)."
 
 ## Kahoot spreadsheet
 
@@ -41,6 +42,42 @@ The editor shows a report on top, such as "12 questions imported from Kahoot." a
 
 A Kahoot quiz's web address is not an import source: the spreadsheet template is. To bring an existing kahoot, use the chatbot conversion below.
 
+## QTI package
+
+QTI (Question and Test Interoperability) is an exchange format between assessment tools. QuizDock reads a content package, a `.zip` with its `imsmanifest.xml`, or a single question in an `.xml` file, in QTI 3, 2.2 or 2.1. Each question becomes an ordinary QuizDock question, in the order of the package's test, and is edited and played like any other.
+
+| In the file | In QuizDock |
+|---|---|
+| Choice, one right answer | **Multiple choice (single answer)** |
+| Choice, several right answers | **Multiple choice (multiple answers)** |
+| Choice between 2 or 4 pictures | **Image choice** |
+| Choice of one, with no right answer | **Poll** |
+| Choices to put in order | **Reorder** |
+| Two lists that go one to one, 2 to 6 pairs | **Matching** |
+| A text to type | **Text input**, with the texts it accepts |
+| A number to type | **Numeric**, with its margin as the tolerance |
+
+A question's picture comes with it, and a feedback given for the whole question becomes its **Explanation**.
+
+The editor shows a report on top, with:
+
+- how many questions came in, and how many are still to finish;
+- the **questions to check**: QuizDock could not grade them exactly as the file does, and took the nearest scoring. Each one says what changed, and a click opens it;
+- the **questions not imported**, each with its reason.
+
+A question is left out when QuizDock cannot ask it as it is: a way to answer it does not have (a long text to write, an area to pick on a picture, words to place in a text, a slider…), several questions in one, a formula, a table, a sound or a video, values drawn at random, no right answer given, more than 8 choices, two lists that do not go one to one, a picture missing from the package.
+
+What does not come across:
+
+- the time and the points: they are those of a new question;
+- the feedback given answer by answer;
+- the shuffling: choices to shuffle are shuffled once, then keep that order;
+- the language and the licence, as for a Kahoot spreadsheet.
+
+A typed answer is compared QuizDock's way, case and accents ignored, whatever the file says. A file in QTI 1.2 is refused: export it as QTI 2.1, 2.2 or 3. So is a file none of whose questions can be imported; the reasons are listed.
+
+QTI leaves much to each tool, and few of them were tried: go through the quiz before playing it.
+
 ## Move a quiz with a bundle
 
 A bundle carries a whole quiz from one account or one instance to another.
@@ -51,6 +88,16 @@ A bundle carries a whole quiz from one account or one instance to another.
 The import is a new draft with its own copy of the media; the original quiz is not linked to it. The same file imported twice opens the first copy while it is untouched. Past sessions and results do not travel with a bundle.
 
 **Export for publication** is a different file, checked for the community store; see [The store](/docs/host/templates-and-community/).
+
+## Export the questions as QTI 3
+
+To use a quiz's questions in another assessment tool, open **More** in the editor and choose **Export as QTI 3**. A dialog says what the file will hold, then **Download** gives a `.qti.zip` package.
+
+- **What goes**: the finished questions, in the quiz's order, with their pictures, sounds, videos and explanations. An unfinished question does not go.
+- **Graded more strictly by another tool**: tolerated typos count as wrong, and **Closest answer wins** becomes an answer within the tolerance.
+- **What stays in QuizDock**: the slides, the times and the points, the hints and 50:50s, the layouts and the theme.
+
+What the other tool makes of the file depends on its own support of QTI 3: check the questions there. For a backup, or to bring the quiz to another QuizDock, choose **Export**: only the bundle keeps the whole quiz.
 
 ## Convert from another tool with a chatbot
 
@@ -91,6 +138,7 @@ Pick each question's type from what the source asks the players to do:
 - a typed answer: text_input, with every spelling the source accepts;
 - a number or a slider: numeric, with the source's margin as the tolerance;
 - answers to put in order (a puzzle): ordering;
+- two lists whose items go in pairs, one to one, 6 pairs at most: matching;
 - a survey with no correct answer: poll;
 - word clouds, open-ended or brainstorm questions have no equivalent: leave them out.
 A page of information between questions becomes a slide.
@@ -115,6 +163,7 @@ Rules:
 | Type answer | **Text input**, with the accepted spellings |
 | Slider | **Numeric**, with its margin as the tolerance |
 | Puzzle | **Reorder** |
+| Two lists to pair, 6 pairs at most | **Matching** |
 | Poll | **Poll** (no points) |
 | Slide | A slide with a heading and a text |
 | Double points / no points | The same, per question |
@@ -136,7 +185,7 @@ This guide is generated from the importer of the current release, so it always d
 
 ### Can I import a CSV file?
 
-No. QuizDock imports its own bundle and `quiz.json`, and Kahoot's `.xlsx` template. For a CSV or any other spreadsheet, use the chatbot conversion above.
+No. QuizDock imports its own bundle and `quiz.json`, Kahoot's `.xlsx` template and QTI files. For a CSV or any other spreadsheet, use the chatbot conversion above.
 
 ### Does importing a quiz bring its results?
 

@@ -51,6 +51,8 @@ The Compose file sets no logging options: Docker's own defaults apply, including
 | `Sign-in failed: …` | A sign-in refused by the provider or by the token checks. |
 | `Media without their file (database older than …?): stored files kept` | The database is older than the media folder (a restore of one without the other). |
 | `Files in … but no media in the database: stray files kept` | The media folder holds files and the database has no media: the clean-up deletes nothing. |
+| `Media sweep paused: the database holds a newer release's data (…)` | An older release runs on the database of a newer one: no media is deleted meanwhile. |
+| `… question item(s) written` | After an upgrade, the questions got the stored form this release adds. Nothing to do. |
 | `DEMO_MODE: shared host account "demo_user", uploads disabled, hourly reset` | The instance runs as a public demo. |
 | `Redis: …` | The connection to Redis failed or dropped. |
 

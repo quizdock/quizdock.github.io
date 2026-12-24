@@ -18,7 +18,7 @@ The standard answer of each question equals the defaults: choosing it on a new i
 | **Yes** (`connected`, standard): "The editor offers free media libraries online." | `true` | the seven default libraries |
 | **No** (`offline`): "A local network only: no links to online libraries." | `false` | `none` |
 
-With **No**, the administration no longer asks GitHub for new releases, and the editor shows no links to online media libraries. See [Air-gapped](/docs/operator/air-gapped/) for the rest of an instance without Internet.
+With **No**, the instance no longer asks GitHub about releases (no update notice, no **What’s new** card), and the editor shows no links to online media libraries. See [Air-gapped](/docs/operator/air-gapped/) for the rest of an instance without Internet.
 
 ### Who plays?
 

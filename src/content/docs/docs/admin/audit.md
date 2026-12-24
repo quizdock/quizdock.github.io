@@ -9,7 +9,7 @@ The audit answers "who changed what, when, and how did it end?". **Administratio
 
 ## What is recorded
 
-- Every change: a setting, a role, the host seat, a quiz handed over, archived, restored, imported or deleted, a media added, withdrawn or deleted, the clean-up run, sessions purged, the quick setup, every change made in the setup wizard.
+- Every change: a setting, a role, the host seat, a quiz handed over, archived, restored, imported or deleted, a media added, withdrawn or deleted, the clean-up run, sessions purged, a restore point downloaded, deleted or taken back, the interface's look, the quick setup, every change made in the setup wizard.
 - Every refusal of an operation: an account without the admin role turned away, a change refused by `ADMIN_WEB_SCOPE`, `ADMIN_LOCK` or the level of a setting, a wrong or missing administration token, invalid parameters, an expired confirmation, a wrong setup token.
 
 Reading something (a list, a preview) is not recorded, unless it is refused. A request turned away before the operation runs is not recorded either: too many calls or wrong tokens (`429`), a missing or expired setup session.

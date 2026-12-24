@@ -28,14 +28,14 @@ The four settings are level C4. **Branding** changes them as **Settings** does (
 
 ### Feedback links
 
-The home page offers **Report a bug**, **Suggest a feature**, **Fix a translation** and **Ask a question**.
+At the bottom of the home page, **Feedback** opens **Report a bug**, **Suggest a feature**, **Fix a translation** and **Ask a question**. **Documentation**, beside it, leads to QuizDock's documentation.
 
 | `APP_FEEDBACK_URL` | The links |
 |---|---|
-| empty | The QuizDock repository, its forms filled in with the version, the browser and the language, and an invitation to star QuizDock on GitHub. |
-| another GitHub repository (`https://github.com/owner/repo`) | The same forms, in that repository. Copy QuizDock's `.github/ISSUE_TEMPLATE/` folder into it. |
-| any other address | A single **Send feedback** link. |
-| `none` | No links. |
+| empty | The QuizDock repository, its forms filled in with the version, the browser and the language, translations fixed on Weblate, and an invitation to star QuizDock on GitHub. |
+| another GitHub repository (`https://github.com/owner/repo`) | The same forms, in that repository, without **Documentation** nor the invitation. Copy QuizDock's `.github/ISSUE_TEMPLATE/` folder into it. |
+| any other address | A single **Send feedback** link, in place of **Feedback** and **Documentation**. |
+| `none` | No links, **Documentation** included. |
 
 ## Interface
 
@@ -166,7 +166,7 @@ The home page, the participant's phone, the projected screen and the host's cons
 | `qd-lobby`, `qd-roster` | The projection's lobby; its list of participants. | |
 | `qd-join`, `qd-join-pin`, `qd-join-qr` | How to join: the reminder in the projection's top band (a chip on a slide), the PIN, the QR code. | |
 | `qd-band` | The projection's top and bottom bands. | `data-band`: `top`, `bottom` |
-| `qd-timer` | A question's clock. | `data-tone`: `ok`, `warning`, `critical`, `paused` |
+| `qd-timer` | A question's clock. | `data-tone`: `reading` (before the answers open), `ok`, `warning`, `critical`, `paused` |
 | `qd-chrono` | The console's clock and its ± buttons. | |
 | `qd-prompt` | A question's text. | |
 | `qd-rules` | The line under it (one answer, several, double points…). | |

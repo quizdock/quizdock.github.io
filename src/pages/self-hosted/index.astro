@@ -5,7 +5,7 @@ import { DEMO_URL, DOCKER_HUB_URL } from '../../site';
 const faq = [
   {
     q: 'Can QuizDock run without Internet?',
-    a: `<p>Yes, on an isolated local network. Answer <b>No</b> to <b>Does this instance reach the Internet?</b> in the setup wizard: the update check is turned off and the links to online media libraries are hidden. Leave the community store unset (the default), and use local mode or an identity provider on your network. The server then makes no outgoing request. Images from the web in a quiz are loaded by the browser, not the server.</p>`,
+    a: `<p>Yes, on an isolated local network. Answer <b>No</b> to <b>Does this instance reach the Internet?</b> in the setup wizard: the update check is turned off and the links to online media libraries are hidden. Leave the community store unset (the default), and use local mode or an identity provider on your network. The server then makes no outgoing request.</p>`,
   },
   {
     q: 'Where is QuizDock data stored?',
@@ -13,7 +13,7 @@ const faq = [
   },
   {
     q: 'Does QuizDock send data to a cloud service?',
-    a: `<p>No telemetry, no analytics, no e-mail. One request is on by default: the update check, which asks <code>api.github.com</code> for the latest release at most once a day. GitHub sees the server's IP address and its version, nothing else. Set <code>UPDATE_CHECK=false</code>, or answer <b>No</b> to the wizard's Internet question, to turn it off.</p>`,
+    a: `<p>No telemetry, no analytics, no e-mail. One request is on by default: the update check, which asks <code>api.github.com</code> for the latest release at most once a day, and once a week for the notes of the release running. GitHub sees the server's IP address and its version, nothing else. Set <code>UPDATE_CHECK=false</code>, or answer <b>No</b> to the wizard's Internet question, to turn it off.</p>`,
   },
   {
     q: 'Can QuizDock run on a local network?',
@@ -47,9 +47,9 @@ const faq = [
     <div class="prose">
       <h2>What runs on my server?</h2>
       <p>
-        With Compose, four services: the QuizDock application, which serves the pages, the API and the game's WebSocket
-        itself; PostgreSQL 16; Redis 7, with its append-only file on a volume; and a one-shot service that applies the
-        database migrations at each start. The full setup adds Keycloak or Authentik with its own database. The standalone image puts
+        With Compose, three services: the QuizDock application, which serves the pages, the API and the game's WebSocket
+        itself; PostgreSQL 16; Redis 7, with its append-only file on a volume. Two one-shot services run at each start: one
+        gives QuizDock its own database role, the other applies the migrations. The full setup adds Keycloak or Authentik with its own database. The standalone image puts
         the application, PostgreSQL and Redis in one container, for trying QuizDock; it is not hardened for serious production.
       </p>
     </div>
@@ -77,7 +77,7 @@ const faq = [
       <table>
         <thead><tr><th>Request</th><th>To</th><th>Default</th><th>What is sent</th></tr></thead>
         <tbody>
-          <tr><td>Update check</td><td><code>api.github.com</code></td><td>On (<code>UPDATE_CHECK=true</code>), at most once a day, when an administration page, <code>./quizdock status</code> or <code>version</code> asks</td><td>Nothing but the request: GitHub sees the server's IP and its version in the user agent.</td></tr>
+          <tr><td>Update check</td><td><code>api.github.com</code></td><td>On (<code>UPDATE_CHECK=true</code>), at most once a day, when an administration page, <code>./quizdock status</code> or <code>version</code> asks; once a week for the notes of the release running</td><td>Nothing but the request: GitHub sees the server's IP and its version in the user agent.</td></tr>
           <tr><td>Community store</td><td>The registries in <code>QUIZ_STORE_URL</code>, files only from allowed hosts (<code>QUIZ_STORE_HOSTS</code>)</td><td>Off (<code>QUIZ_STORE_URL</code> empty)</td><td>No identity, no quiz, no result.</td></tr>
           <tr><td>Identity provider</td><td>Your provider's discovery, token and key endpoints</td><td>Only with <code>AUTH_MODE=oidc</code></td><td>The standard OpenID Connect exchanges. The provider can be on your internal network.</td></tr>
         </tbody>
@@ -85,14 +85,13 @@ const faq = [
     </div>
     <div class="prose">
       <p>
-        Nothing else: no telemetry, no analytics, no e-mail, no webhooks. The free media libraries offered in the editor
+        Nothing else: no telemetry, no analytics, no e-mail, no webhooks. A public demo (<code>DEMO_MODE</code>) can count its visits, only if its operator gives it a counter of their own. The free media libraries offered in the editor
         are plain links the host's browser opens; the server fetches nothing from them.
       </p>
       <p>
         Outside the application itself: images are pulled from Docker Hub, and <code>./quizdock init</code> downloads its
         Compose files from <code>raw.githubusercontent.com</code>. In the browser, the pages load scripts, styles, fonts and
-        connections from the instance only. Two exceptions: a picture in a quiz's Markdown may come from any
-        <code>https</code> address, and so may a logo set with <code>APP_LOGO_URL</code>.
+        connections from the instance only. One exception: a logo set with <code>APP_LOGO_URL</code> may come from any address.
       </p>
       <p><a class="more-link" href="/privacy/">What is stored, and who decides →</a></p>
     </div>
@@ -105,15 +104,14 @@ const faq = [
         Yes, on an isolated local network. Answer <b>No</b> to <b>Does this instance reach the Internet?</b> in the setup
         wizard, or run <code>./quizdock qd presets.apply --internet=offline</code>: the update check is turned off and the
         media library links are hidden. With the community store left unset (the default), and local mode or an identity
-        provider on your network, the server makes no outgoing request. Images from the web in a quiz are loaded by the
-        browser, not the server.
+        provider on your network, the server makes no outgoing request.
       </p>
       <h2>And on an air-gapped network?</h2>
       <p>
-        The running instance needs nothing from outside, as above. What is not documented is getting it there: the images
-        (for instance with <code>docker save</code> and <code>docker load</code>) and the files <code>./quizdock init</code>
-        downloads (the Compose file, and for the full setup its overlay and the Keycloak realm or Authentik blueprint). You can carry them in
-        yourself, but there is no tested procedure.
+        The running instance needs nothing from outside, as above. You carry in the images, with <code>docker save</code> and
+        <code>docker load</code>, and the files <code>./quizdock init</code> downloads (the Compose file, and for the full
+        setup its overlay and the Keycloak realm or Authentik blueprint); offline, <code>init</code> keeps the files in place.
+        The Documentation gives the steps.
       </p>
       <p><a class="more-link" href="/docs/operator/air-gapped/">Isolated and air-gapped networks →</a></p>
     </div>
@@ -143,7 +141,8 @@ const faq = [
         <code>fr</code> or <code>pt-BR</code>). A <code>branding/</code> folder mounted into the application holds a logo, a square
         <code>favicon.png</code> and an <code>override.css</code> loaded last, to change any CSS variable or rule; or point
         <code>APP_LOGO_URL</code> at a logo elsewhere. <code>APP_FEEDBACK_URL</code> says where the feedback links lead, and
-        <code>none</code> hides them. There is no colour setting: the palette changes through <code>override.css</code>.
+        <code>none</code> hides them. In the administration, <b>Interface</b> sets the colours, the font, the corners, the
+        background of the home page, and light or dark.
       </p>
       <p><a class="more-link" href="/docs/admin/branding/">Branding →</a></p>
     </div>

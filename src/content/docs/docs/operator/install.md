@@ -119,7 +119,7 @@ A fresh instance offers a setup wizard: usage, health, identity, address, access
 ./quizdock logs quizdock    # Compose; for standalone: ./quizdock logs
 ```
 
-Look for the line `This instance is not set up yet. Open it in a browser and give the setup token …`, then stop following the log with Ctrl+C. The token works once and expires 24 hours after it was created. Each start, while the setup is open, writes a new one and the previous one stops working. A new one, on the server, in the instance's folder:
+Look for the line `This instance is not set up yet. Open it in a browser and give the setup token …`, then stop following the log with Ctrl+C. The token works once and expires 24 hours after it was created. When `ADMIN_TOKEN` is set, it opens the wizard too, in place of the setup token. Each start, while the setup is open, writes a new one and the previous one stops working. A new one, on the server, in the instance's folder:
 
 ```sh
 ./quizdock qd setup.token

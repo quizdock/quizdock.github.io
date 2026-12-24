@@ -139,6 +139,7 @@ chmod +x quizdock
           <tr><td><code>latest</code></td><td>The current stable release.</td></tr>
           <tr><td><code>standalone</code></td><td>The current stable release, as one container with PostgreSQL and Redis.</td></tr>
           <tr><td><code>standalone-X.Y.Z</code></td><td>That exact release, as one container.</td></tr>
+          <tr><td><code>X.Y.Z-rc.N</code></td><td>A release candidate, to try before the release; also <code>standalone-X.Y.Z-rc.N</code>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -163,8 +164,11 @@ chmod +x quizdock
         <code>doctor</code>. A standalone instance moves to that release's standalone image.
       </p>
       <p>
-        Migrations cannot be rolled back: going back means restoring the database and the media from the same backup. Read
-        the <b>Upgrading</b> section of the release notes first. A newer release is announced in the administration and by
+        With <code>QUIZDOCK_RESTORE_POINTS</code> above <code>0</code> in <code>.env</code> (<code>0</code> by default), each
+        upgrade that changes the release keeps a restore point, and <code>./quizdock rollback</code> goes back to the release
+        it left: the database, the media and the store as they were, what was entered since lost. Without one, or with the
+        standalone image, going back means restoring the backup the upgrade took. Read the <b>Upgrading</b> section of the
+        release notes first. A newer release is announced in the administration and by
         <code>./quizdock status</code>, with the command to run.
       </p>
       <p><a class="more-link" href="/docs/operator/upgrade/">Upgrade an instance →</a></p>

@@ -9,11 +9,11 @@ const faq = [
   },
   {
     q: 'Can QuizDock run in a classroom without Internet?',
-    a: '<p>Yes. Answer <b>No</b> to “Does this instance reach the Internet?” in the setup wizard: the update check and the links to online media libraries are turned off. In local mode, the server then makes no outgoing request; images from the web in a quiz are loaded by the browser. See <a href="/docs/operator/air-gapped/">Air-gapped</a>.</p>',
+    a: '<p>Yes. Answer <b>No</b> to “Does this instance reach the Internet?” in the setup wizard: the update check and the links to online media libraries are turned off. In local mode, the server then makes no outgoing request. See <a href="/docs/operator/air-gapped/">Air-gapped</a>.</p>',
   },
   {
     q: 'Can I bring my Kahoot quizzes?',
-    a: '<p>Yes, as a spreadsheet made with Kahoot’s official template (.xlsx): wording, answer order, correct answers and time limits come across; pictures do not. A link to a Kahoot quiz cannot be imported. See <a href="/docs/host/import-a-quiz/">Import a quiz</a>.</p>',
+    a: '<p>Yes, as a spreadsheet made with Kahoot’s official template (.xlsx): wording, answer order, correct answers and time limits come across; pictures do not. A link to a Kahoot quiz cannot be imported. A QTI package (2.1, 2.2 or 3) exported from another tool imports too, with a report of what changed and what was left out. See <a href="/docs/host/import-a-quiz/">Import a quiz</a>.</p>',
   },
   {
     q: 'Can several teachers use the same instance?',
@@ -44,7 +44,7 @@ const faq = [
     <div class="prose">
       <h2>How fast can I get a quiz on the projector?</h2>
       <p>
-        In local mode, open the <b>Host area</b>, type your name and choose <b>Take the host seat</b>. In
+        In local mode, click <b>Sign in</b> on the home page, type your name and choose <b>Take the host seat</b>. In
         <b>My quizzes</b>, pick a quiz marked ready and choose <b>Present</b>. The lobby shows a 6-digit PIN and a
         QR code; <b>Projection window</b> opens the big screen for the projector, and <b>Fullscreen</b> fills it.
         <b>Start the quiz</b> as soon as the class is in.
@@ -89,7 +89,8 @@ const faq = [
         No. <b>Import</b> in <b>My quizzes</b> takes a spreadsheet made with Kahoot’s official template: the
         wording, the answer order, the correct answers and the time limits come across, and the report says
         how many questions were imported. Pictures and audio do not; incomplete rows arrive marked
-        <b>Unfinished</b>.
+        <b>Unfinished</b>. A QTI package (2.1, 2.2 or 3) imports the same way; the questions QuizDock cannot ask are left
+        out, and the report names them.
       </p>
       <p>
         For a PDF, a worksheet or a photo of a paper quiz, the Documentation gives a prompt and a format guide
@@ -114,6 +115,12 @@ const faq = [
         by question, are kept only if <b>Record all answers</b> was on for that session. See
         <a href="/docs/host/reports-and-history/">Reports and history</a> and
         <a href="/docs/host/export-results/">Export results</a>.
+      </p>
+      <h2>Can students practise on their own?</h2>
+      <p>
+        Yes, when the instance is reachable from where they are. Tick <b>Offer it on the home page, to play alone</b> in a
+        ready quiz's settings: students play it at their own pace, as often as they like. Nothing of those games is kept,
+        so there is no result to read.
       </p>
     </div>
   </section>

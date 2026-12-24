@@ -95,7 +95,7 @@ The default fits a proxy on the same machine or the same private network. Set it
 The API and the game socket answer the application's own pages only.
 
 - A browser opening the game socket from a page of another origin is refused, in every mode.
-- In OIDC mode, a request that changes something and comes from another origin gets `403 auth.cross_origin`, even from the same site (another port, a sibling subdomain).
+- In OIDC mode, a request that changes something and comes from another origin gets `403 auth.cross_origin`, even from the same site (another port, a sibling subdomain). So does, in local mode, a request from the browser of a host whose seat is locked with a passphrase.
 - There are no CORS headers: a page served elsewhere cannot call the API.
 
 Serving QuizDock at one address, as above, satisfies it. Do not serve the pages from one host name and the API from another.

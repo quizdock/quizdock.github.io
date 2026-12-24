@@ -23,9 +23,11 @@ The previews of the quiz (the preview page, the question and slide forms, the ca
 
 | Shipped theme | What it is |
 |---|---|
-| **Classic** | QuizDock's settled colours and animal icons. The default. |
-| **Sober**, **Kids**, **Festive** | Classic's answers in another mood: background, accent, font, motion. |
-| **Night** | Classic's colours on a dark background. |
+| **Classic** | QuizDock's settled colours, with geometric icons. The default. |
+| **Sober** | Quieter colours, the answers marked by letters, little motion. |
+| **Kids** | Classic's colours with animal icons, a round font and livelier motion. |
+| **Festive** | Classic's colours with party icons, a dark gradient and confetti. |
+| **Night** | Classic's colours with night-sky icons, on a dark background. |
 | **High contrast**, **High contrast light** | The accessible ones. |
 | **Halloween**, **Christmas**, **New year**, **Easter**, **Summer** | Seasonal: a picture, their season's icons, their own colours. |
 
@@ -41,7 +43,7 @@ A shipped theme opens read-only, with its preview. **New theme from it** creates
 | **From a shipped theme…** | Takes you to the shipped themes: choose **New theme from it** on one. |
 | **Import a file…** | Imports a theme file (below). |
 
-A card's menu holds **Export** and **Delete**. A theme used by a quiz, or the instance's default, cannot be deleted: the menu says why.
+On a host's theme, the card's menu (⋮) holds **Export** and **Delete**. A theme used by a quiz, or the instance's default, cannot be deleted: the menu says why.
 
 ## The editor
 
@@ -50,7 +52,7 @@ A theme stores only what it changes. The rest follows the shipped theme it comes
 | Part | What you set |
 |---|---|
 | **Background** | A **Colour**, a **Gradient** or a **Picture** (one of your own, or a shipped seasonal one), with **Light text** or **Dark text**. A picture is laid as a **Watermark**, **Cover** (with a **Veil**), **Whole** or a **Pattern**, with its size, opacity, blur and greyscale. |
-| **Answers** | The colour of each of the eight answers, and its icon: **Icon…** picks one from the bank (animals, food, sports, seasons…, with a search), **Choose a set of eight…** gives all eight at once, **Upload an SVG…** takes your own (square, single colour). **Marked by**: **Icons**, **Letters A–H** or **Numbers 1–8**. Text and icons on the answers are always white. |
+| **Answers** | The colour of each of the eight answers, and its icon: the button at the end of its line picks one from the bank (animals, food, sports, seasons…, with a search), or **Upload an SVG…** takes your own (square, single colour); **Choose a set of eight…** gives all eight at once. **Marked by**: **Icons**, **Letters A–H** or **Numbers 1–8**. Text and icons on the answers are always white. |
 | **Accent** | The standings' bars, the "ready" and "you" marks. |
 | **Font** | One of the shipped fonts, or **Import a font (.woff2)…** with its licence (OFL 1.1, CC0, CC BY or CC BY-SA). |
 | **Effects** | **Question start**, **Answer received**, **Countdown** and **Time's up**: built-in or an effect of the theme. An effect you pick for the lobby in **Lobby settings** still wins. |
@@ -77,7 +79,7 @@ Only a theme that passes every check carries the **Accessible** badge, in the th
 - **Export**, in a host's theme's menu, downloads a `.quizdock-theme.zip` file: the theme and its files.
 - **New theme → Import a file…** adds such a file to the themes, as yours. When the same theme is already there, it is used instead of a copy.
 
-A quiz's own [export](/docs/host/import-a-quiz/#move-a-quiz-with-a-bundle) carries its theme too. On import, a theme the instance cannot use gives the quiz the shipped theme it comes from, or the instance's default; the import says so.
+A quiz's own [export](/docs/host/import-a-quiz/#move-a-quiz-with-a-bundle) carries its theme too. On import, a theme the instance cannot use gives the quiz the shipped theme it comes from, or the instance's default: check **Theme** in the quiz's settings.
 
 ## During a game
 
@@ -85,4 +87,4 @@ A game takes the quiz's theme when the lobby opens it, and keeps it until the en
 
 ## The instance's default
 
-An administrator chooses **Make it the instance's default** in a theme's menu. Every quiz on **Instance default** takes it, from its next game.
+An administrator chooses **Make it the instance's default** in a theme's menu (⋮). Every quiz on **Instance default** takes it, from its next game.

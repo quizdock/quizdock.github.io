@@ -1,13 +1,13 @@
 ---
 title: Quizzes of the instance
-description: Find any quiz of a QuizDock instance, whoever owns it; open, export, hand over, archive, restore or delete it; import a quiz for an account; add the sample quizzes; purge old sessions.
+description: Find any quiz of a QuizDock instance, whoever owns it; open, export, hand over, archive, restore or delete it; import a quiz for an account; add the sample quizzes; purge old sessions; turn on the community store.
 sidebar:
   order: 3
 ---
 
 **Administration → Quizzes** lists every quiz of the instance, whoever owns it. An administrator uses it to look after the quizzes of people who left, to move a quiz to a colleague, and to keep the database tidy.
 
-These operations need the admin role. `ADMIN_WEB_SCOPE` does not concern them; in local mode, changes need the [administration token](/docs/admin/overview/#who-may-do-what).
+These operations need the admin role. `ADMIN_WEB_SCOPE` does not concern them, the [community store](#the-community-store) aside; in local mode, changes need the [administration token](/docs/admin/overview/#who-may-do-what).
 
 ## Find a quiz
 
@@ -62,8 +62,8 @@ Export it first if anyone may need it again. Deleting a quiz also removes the fe
 
 | Button | What it does |
 |---|---|
-| **Import a quiz for an account** | Creates a draft for an account from a bundle: a zip, a `quiz.json`, or a Kahoot spreadsheet. The file is limited by `IMPORT_MAX_BYTES` (50 MB by default). |
-| **Add the sample quizzes** | Adds the sample quizzes to an account, ready to present. |
+| **Import a quiz for an account** | Creates a draft for an account from a bundle: a zip, a `quiz.json`, a Kahoot spreadsheet, or a QTI package from another tool (2.1, 2.2 or 3). The file is limited by `IMPORT_MAX_BYTES` (50 MB by default). |
+| **Add the sample quizzes** | Adds the sixteen sample quizzes to an account, ready to present. |
 | **Purge old sessions** | Deletes the archived sessions past their retention date, with their results. **Preview** first says what it would delete. |
 
 An account is given by its subject (`local:<name>` in local mode) or its e-mail.
@@ -78,6 +78,15 @@ From the command line:
 ./quizdock samples:load local:alice
 ./quizdock sessions:purge --dry-run                 # what it would delete
 ```
+
+## The community store
+
+The **Community store** card, above the list, turns on the stores whose quizzes hosts can take. It is off by default: the instance then makes no request to any store.
+
+- The switch turns on **The official store**, or turns every store off.
+- **Other stores** adds up to four more by their address.
+
+The card changes `QUIZ_STORE_URL`, a level C2 setting: it needs `ADMIN_WEB_SCOPE=write`, and each change is confirmed. The server then reads these stores, which see its address; no user data is sent. Hosts see the change at their next page load, and the copies they took stay theirs. See [The store](/docs/host/templates-and-community/#the-community-store).
 
 ## Questions
 

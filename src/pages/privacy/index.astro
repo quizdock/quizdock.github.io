@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: 'Does QuizDock use cookies?',
-    a: `<p>Only with an identity provider: two cookies, HttpOnly and SameSite=Lax, for the sign-in. No tracking or advertising cookies, in any mode. Other preferences stay in the browser's own storage.</p>`,
+    a: `<p>Only for the sign-in: two with an identity provider; one in local mode, for a host who locks the seat with a passphrase. They are HttpOnly and SameSite=Lax. No tracking or advertising cookies, in any mode. Other preferences stay in the browser's own storage.</p>`,
   },
 ];
 ---
@@ -53,8 +53,8 @@ const faq = [
         <thead><tr><th>Where</th><th>What</th></tr></thead>
         <tbody>
           <tr><td>PostgreSQL</td><td><b>Accounts</b>: the identifier from the provider (or a local name), display name, e-mail if the provider gives one, roles, language, preferences.<br /><b>Archived sessions</b>: host, PIN, lobby, number of players, success rate, a copy of the quiz, the host's privacy choices, the date to keep it until.<br /><b>Results per participant</b>: nickname, score, rank, counts, average time, best streak, linked to the account if there is one.<br /><b>Each answer</b>: only with <b>Record all answers</b>.<br /><b>Feedback</b>: nickname, a 1 to 5 rating, an optional comment.<br /><b>Audit</b>: who did what in the administration, with the client's IP address.</td></tr>
-          <tr><td>Redis</td><td>Live games (4 hours), sign-in sessions (forgotten after 24 hours unused), the sign-in handshake (10 minutes), a count of wrong PINs per address (60 seconds).</td></tr>
-          <tr><td>Disk</td><td>Uploaded media and the store folder.</td></tr>
+          <tr><td>Redis</td><td>Live games (4 hours), sign-in sessions (forgotten after 24 hours unused), the sign-in handshake (10 minutes), the session of a locked host seat (30 days at most), counts per address: wrong PINs and games started alone (60 seconds), wrong passphrases (15 minutes).</td></tr>
+          <tr><td>Disk</td><td>Uploaded media and the store folder. The backups, and the restore points if the operator keeps some: each holds a copy of the database.</td></tr>
         </tbody>
       </table>
     </div>
@@ -66,13 +66,17 @@ const faq = [
       <p>In the lobby, under <b>Before starting</b>. The choices are fixed once the game starts.</p>
       <ul>
         <li><b>Personalised tracking</b>, on by default. On, results are recorded under each participant's account or nickname. Off, no individual result is kept, only the group's overall results. Unavailable in open access.</li>
-        <li><b>Record all answers</b>, off by default. Keeps every answer of every participant; it needs tracking on. The app warns that this is personal data: inform participants, purge afterwards. An author can also turn it on for the next time a ready quiz is played.</li>
+        <li><b>Record all answers</b>, off by default. Keeps every answer of every participant; it needs tracking on. The app warns that this is personal data: inform participants, purge afterwards.</li>
         <li><b>Let participants pick their display name</b>, with an identity provider. Results stay attached to the account either way: a chosen name is not anonymity.</li>
         <li><b>Archive this quiz's results</b>, ticked by default when the quiz ends. Unticked, nothing of the session is archived.</li>
       </ul>
+      <p>
+        Two kinds of games never keep a result: another host's shared quiz, presented as it is, and a quiz played alone.
+      </p>
       <h2>What are participants told?</h2>
-      <p>The player page shows the notice that matches the host's choices, one of five:</p>
+      <p>The player page shows the notice that matches the host's choices, one of six:</p>
       <ul>
+        <li>“Nothing of this quiz is recorded: neither your taking part nor your answers.”</li>
         <li>“Your individual results are not recorded — only the group’s overall results are.”</li>
         <li>“Your taking part and your score are recorded under your account.”</li>
         <li>“Your taking part and your score are recorded under your account — and every one of your answers is kept.”</li>
@@ -90,7 +94,7 @@ const faq = [
       <ul>
         <li><b>Archived sessions</b>: marked to be kept 365 days after they ended. Fixed, not configurable. Deleted only when someone runs <code>./quizdock sessions:purge</code> (<code>--dry-run</code> to preview) or <b>Purge old sessions</b> in <b>Administration › Quizzes</b>; schedule it with cron if needed. The statistics history goes with them.</li>
         <li><b>Feedback</b> stays with its quiz. <b>The audit</b> is never deleted.</li>
-        <li><b>Unused media</b> are deleted by the hourly clean-up after 24 hours.</li>
+        <li><b>Unused media</b> stay until an administrator cleans them up, or turns on the hourly <b>Automatic clean-up</b>, off by default.</li>
         <li><b>Live games</b> expire from Redis after 4 hours.</li>
       </ul>
       <p><a class="more-link" href="/docs/admin/privacy-and-retention/">Privacy and retention for administrators →</a></p>
@@ -107,7 +111,7 @@ const faq = [
       </p>
       <h2>What does the browser keep?</h2>
       <p>
-        <b>Cookies</b>: with an identity provider only, two, HttpOnly and SameSite=Lax, for the sign-in. No tracking or
+        <b>Cookies</b>: for the sign-in only, HttpOnly and SameSite=Lax. Two with an identity provider; one in local mode, for a host who locks the seat with a passphrase. No tracking or
         advertising cookies in any mode.
       </p>
       <p>
@@ -117,9 +121,9 @@ const faq = [
       </p>
       <p>
         <b>Content Security Policy</b>: scripts, styles, fonts and connections come from the instance only, and no frame is
-        allowed. So there are no analytics, no CDN, no web fonts, no embeds; text uses the system's fonts. Two exceptions,
-        both images: a picture in a quiz's Markdown may come from any <code>https</code> address, and so may a logo set
-        with <code>APP_LOGO_URL</code>.
+        allowed. So there are no analytics, no CDN, no embeds; the fonts are the system's or served by the instance. One exception: a
+        logo set with <code>APP_LOGO_URL</code> may come from any address. A web picture written in a quiz's text is never
+        loaded on the participants' screens; only the editor may show it to the author.
       </p>
     </div>
   </section>
@@ -128,8 +132,7 @@ const faq = [
     <div class="prose">
       <h2>Does the server send data anywhere?</h2>
       <p>
-        One request is on by default: the update check asks <code>api.github.com</code> for the latest release, at most
-        once a day. GitHub sees the server's IP address and version, nothing else; <code>UPDATE_CHECK=false</code> turns it
+        One request is on by default: the update check asks <code>api.github.com</code> for the latest release, at most once a day, and once a week for the notes of the release running. GitHub sees the server's IP address and version, nothing else; <code>UPDATE_CHECK=false</code> turns it
         off. The community store is off by default and sends no identity, quiz or result. With an identity provider,
         the server talks to it. There is no telemetry, no e-mail and no webhook.
       </p>
