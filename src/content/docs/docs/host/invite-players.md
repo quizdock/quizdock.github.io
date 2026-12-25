@@ -31,7 +31,7 @@ The QR code, the link and the "Join at" line all point at the **Invitation addre
 - **the instance's address**: the invitation address set for the whole instance, by whoever runs it or by an administrator from the phone test of **Health**. Every lobby starts from it; use it whenever it is offered.
 - **this page**: the address in your browser's address bar.
 - the network addresses detected for the computer running QuizDock, on a local instance: pick the one of the network the players are on.
-- **Other address…**: type one, such as `http://192.168.1.20:8080`, then **Apply**.
+- **Other address…**: type one, such as `http://192.0.2.100:8080`, then **Apply**.
 
 **Why this address?** explains the choice in the console. It ends with a link to **Test the addresses from a phone, and set the instance's** for administrators, and says who sets it for everyone else. The usual trap is `localhost` or `127.0.0.1`: they only work on the computer itself, so a phone scanning that QR code gets nowhere. On a local instance, players must be on the same Wi-Fi or network as the computer, and its firewall must let the port through.
 

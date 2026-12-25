@@ -23,8 +23,8 @@ The address chosen is kept for the game (the console, the projection and the sha
 | Setup | What the console offers by itself | Configure |
 |---|---|---|
 | A server with a domain name, behind a reverse proxy | The page's address, which is the public one | `APP_PUBLIC_URL=https://quiz.example.org` to offer it first |
-| Docker Desktop on a Mac or a PC | No local address: Docker's virtual machine hides the computer's network | `HOST_LAN_IPS=192.168.1.20` (the computer's address, from its network settings) |
-| Linux server, the shipped Compose file or the standalone container with `-p` | No local address: the container sits on a Docker bridge network | `HOST_LAN_IPS=192.168.1.20` |
+| Docker Desktop on a Mac or a PC | No local address: Docker's virtual machine hides the computer's network | `HOST_LAN_IPS=192.0.2.100` (the computer's address, from its network settings) |
+| Linux server, the shipped Compose file or the standalone container with `-p` | No local address: the container sits on a Docker bridge network | `HOST_LAN_IPS=192.0.2.100` |
 | Linux server, container on the host network (`--network host`) | The server's local addresses, detected | Nothing, or `HOST_LAN_IPS` to offer only one |
 | Console opened on `localhost` | The page's own address is useless to phones: the console preselects `APP_PUBLIC_URL`, or the address used last, or a local one when it knows one | One of the above |
 
