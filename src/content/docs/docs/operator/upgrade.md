@@ -34,14 +34,15 @@ On the server, in the instance's folder:
 
 It:
 
-1. takes a backup into `./backups/` (see [Back up an instance](/docs/operator/backup/)), or keeps it as a [restore point](#keep-restore-points);
-2. writes the new tag in `.env` as `QUIZDOCK_TAG`, so that later `up` runs it;
-3. Compose and full: fetches the release's Compose files (and, for full, the Keycloak realm or the Authentik blueprint). A file you edited is kept, and the release's version is written next to it as `<file>.new`: compare, then keep yours or adopt it (`mv docker-compose.prod.yml.new docker-compose.prod.yml`);
-4. pulls the images;
-5. restarts the instance: the `migrate` service applies the migrations, then the application starts;
-6. prints the last 20 lines of the migration's output;
-7. waits for `/health`;
-8. runs `doctor`.
+1. Compose and full: pulls the release's image, and stops there, with nothing changed, if it cannot;
+2. takes a backup into `./backups/` (see [Back up an instance](/docs/operator/backup/)), or keeps it as a [restore point](#keep-restore-points);
+3. writes the new tag in `.env` as `QUIZDOCK_TAG`, so that later `up` runs it;
+4. Compose and full: fetches the release's Compose files (and, for full, the Keycloak realm or the Authentik blueprint). A file you edited is kept, and the release's version is written next to it as `<file>.new`: compare, then keep yours or adopt it (`mv docker-compose.prod.yml.new docker-compose.prod.yml`);
+5. pulls the other images;
+6. restarts the instance: the `migrate` service applies the migrations, then the application starts;
+7. prints the last 20 lines of the migration's output;
+8. waits for `/health`;
+9. runs `doctor`.
 
 Without a tag, `upgrade` pulls the tag already in `.env` again: with `latest`, that is the latest release.
 
@@ -59,16 +60,13 @@ Restore points are off by default, and exist in Compose and full only. In `.env`
 
 ```dotenv
 QUIZDOCK_RESTORE_POINTS=2
-QUIZDOCK_TAG=0.23.0
 ```
 
-- **`QUIZDOCK_RESTORE_POINTS`** is how many to keep. Each upgrade that changes the tag then keeps its backup in `./backups/restore-points/`, named after its date and the release it leaves, in place of the plain backup. The older ones are deleted once the new release answers. Media and store files unchanged since the previous point are hard links to it, not copies.
-- **`QUIZDOCK_TAG`** must name the release running, not `latest`. A restore point remembers the tag it leaves, and one taken on `latest` goes back to `latest`: the newest image. `./quizdock init` writes `latest`; `./quizdock version` says which release runs.
-
-An upgrade to the tag already in `.env` takes a plain backup, not a restore point.
+It is how many to keep. Each upgrade that changes the release then keeps its backup in `./backups/restore-points/`, named after its date and the release it leaves, in place of the plain backup. The older ones are deleted once the new release answers. Media and store files unchanged since the previous point are hard links to it, not copies.
+`QUIZDOCK_TAG` may stay on `latest`: the restore point remembers the release that was running. An upgrade that brings no newer release takes a plain backup, not a restore point.
 
 :::caution
-A restore point holds `.env` and personal data, as any backup does. The application's user owns the folder, so that the administration can manage it. Apart from the application, only the group of the user who ran the script reads it.
+A restore point holds `.env` and personal data, as any backup does. The application's user owns the folder, so that the administration can manage it. Apart from the application, only the group of the user who ran the script reads it; the copy of `.env` is readable by that user alone, not by the application.
 :::
 
 **Administration → Health** lists the restore points, says what going back through each one loses, and gives the command. See [Health](/docs/admin/health/#restore-points).
@@ -84,22 +82,23 @@ On the server, in the instance's folder:
 
 It:
 
-1. finds the newest restore point that goes back to that release, and stops there if there is none;
+1. finds the newest restore point that goes back to that release and pulls its image, and stops there if there is none or if it cannot;
 2. asks to continue;
 3. takes a backup of the current state into `./backups/`;
 4. stops the application, empties its database and loads the restore point's;
 5. copies the restore point's media and store back (files added since stay on the disk, with nothing using them);
 6. writes the release in `.env` as `QUIZDOCK_TAG`;
-7. pulls its image, starts it, waits for `/health` and runs `doctor`.
+7. starts it, waits for `/health` and runs `doctor`.
 
 What to know before:
 
 - **What is lost:** whatever was entered since the restore point was taken: quizzes, results, accounts, settings changed in the administration, media.
 - **What does not go back:** the Compose files, which stay the newer release's, the rest of `.env`, PostgreSQL, Redis, and the full setup's identity provider with its accounts.
+- **The instance stays on the release named.** If it followed `latest`, `./quizdock upgrade latest` follows the releases again.
 - **Without a release named**, it goes back one upgrade only. To go further back, name the release.
 - **Standalone** has no restore point and no rollback.
 
-Older copies of the `quizdock` script do not have the command: download it again, in the instance's folder, with `curl -fsSLO https://raw.githubusercontent.com/quizdock/quizdock/main/quizdock`.
+Older copies of the `quizdock` script do not have the command, or go back to `latest` when the instance follows it: download it again, in the instance's folder, with `curl -fsSLO https://raw.githubusercontent.com/quizdock/quizdock/main/quizdock`.
 
 ### Without a restore point
 

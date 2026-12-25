@@ -132,7 +132,7 @@ Each quiz scores from zero; **Lobby standings** and the **Lobby podium** add the
 
 **Stop** → **Close the lobby…** ends it for good: the PIN is invalidated and the participants are disconnected. During a quiz or at the podium, **Archive this quiz's results** is ticked by default: the leaderboard and statistics then stay available in [History](/docs/host/reports-and-history/).
 
-While a lobby is open, the top bar shows how many are live, on every page. It opens the list of your **Open lobbies**, each leading to its console; **See all lobbies** opens their page, with **Projection**, **Resume** to go back to the console and **Close the lobby…** to end one. Closed from that page, a lobby keeps nothing of the quiz being played: to keep its results, close it from the console.
+While a lobby is open, the top bar shows how many are live, on every page. It opens the list of your **Open lobbies**, each leading to its console; **See all lobbies** opens their page, with **Projection**, **Resume** to go back to the console and **Close the lobby…** to end one. When a quiz is being played, **Keep what was played so far** is ticked: untick it to keep nothing.
 
 ## If you lose the connection
 

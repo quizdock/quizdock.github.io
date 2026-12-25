@@ -104,7 +104,7 @@ Tick the right picture. Turn on **Several right answers** to let players tick ev
 
 ### Can I make a question that gives no points?
 
-Use a **Poll** for an opinion question. For a question with a right answer, every type in the editor gives points; **Fixed (no speed bonus)** removes the speed factor. A quiz imported with no-points questions keeps them; saving such a question in the editor gives it **Standard** points.
+Use a **Poll** for an opinion question. For a question with a right answer, every type in the editor gives points; **Fixed (no speed bonus)** removes the speed factor. A question imported with no points keeps **No points**, which the editor offers for that question only.
 
 ### Is there a word cloud or open-ended question?
 

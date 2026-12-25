@@ -45,7 +45,7 @@ On every push to the development and main branches, every pull request, and ever
 ## What you are responsible for
 
 - **Secrets.** `.env` holds the database passwords and, in the full setup, the provider's passwords and secrets. `./quizdock init` generates them at random and writes `.env` readable by its owner only. A Compose file started without `.env` falls back to the password `live`: never do that on a reachable server.
-- **Backups.** They hold `.env` and personal data, and so do the restore points, which the application can read. See [Back up an instance](/docs/operator/backup/).
+- **Backups.** They hold `.env` and personal data, and so do the restore points. The application can read a restore point, except its copy of `.env`. See [Back up an instance](/docs/operator/backup/).
 - **HTTPS.** Put a reverse proxy with a certificate in front of any instance reachable from outside. See [Reverse proxy](/docs/operator/reverse-proxy/).
 - **Updates.** The images do not update themselves.
 

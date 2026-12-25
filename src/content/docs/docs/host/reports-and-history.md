@@ -72,7 +72,7 @@ Archived sessions are kept for 365 days. After that, whoever runs your instance 
 
 ### I closed the lobby but the session is not in History. Why?
 
-**Archive this quiz's results** was unticked when the lobby closed or when you went **Back to the lobby**, **Keep what was played so far** was unticked when you stopped the quiz, the quiz was deleted while it was played, the lobby was closed from the **Open lobbies** page rather than from its console, or it was another host's quiz, presented without keeping results. None of these can be undone.
+**Archive this quiz's results** was unticked when the lobby closed or when you went **Back to the lobby**, **Keep what was played so far** was unticked when you stopped the quiz or closed its lobby from the **Open lobbies** page, the quiz was deleted while it was played, or it was another host's quiz, presented without keeping results. None of these can be undone.
 
 If nobody answered a question, no session is kept either, even with archiving ticked. This includes a quiz with no players, or one stopped or closed before anyone answered: there is nothing to report.
 
