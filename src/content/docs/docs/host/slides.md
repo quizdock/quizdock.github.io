@@ -14,6 +14,8 @@ A new slide takes its layout in **Add a step**, under **Layout**, with its first
 - The arrangements: **Title**, **Title and subtitle**, **Title and text**, **Title, text, media**, **Media and title**, **Text | media**, **Media | text**, **Title over media**, **Media only**, **Two columns**, **Title, two columns**, **Three columns**, **Section**, **Quote** and **Welcome** (the quiz's title and how to join, filled in by the lobby).
 - **Place the media**: **Media above**, **Media below**, **Media left**, **Media right**, **Media behind** and **Media alone**. They only move the picture or video; your texts stay as they are. When the layout has a place for the media, **Media in the layout** stands for the first four.
 
+On a phone held upright, columns stack one under the other, in reading order, and so does a picture beside its text. The big screen keeps them side by side.
+
 Under **Content**, the slide shows its **Layout** and **Change**, which offers **Lay out the slide** (another arrangement) and **Place the media**. Your texts follow to the new arrangement, and **Undo** brings the previous one back. A text the new one has no place for is named below the fields ("No place in this layout: …"): it is kept aside while the slide is open, and not saved.
 
 ## Content

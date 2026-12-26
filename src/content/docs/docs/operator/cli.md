@@ -172,7 +172,7 @@ The account must have signed in once. A grant outranks the seat and the provider
 ### Upgrade
 
 ```sh
-./quizdock upgrade 0.23.0
+./quizdock upgrade 0.24.0
 ```
 
 ## Annex: the MCP connector (experimental)

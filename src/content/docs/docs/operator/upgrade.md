@@ -29,7 +29,7 @@ GitHub sees the server's IP address and the version running; nothing else is sen
 On the server, in the instance's folder:
 
 ```sh
-./quizdock upgrade 0.23.0
+./quizdock upgrade 0.24.0
 ```
 
 It:
@@ -46,7 +46,7 @@ It:
 
 Without a tag, `upgrade` pulls the tag already in `.env` again: with `latest`, that is the latest release.
 
-**Standalone:** the script pulls the standalone image of that release (`standalone-0.23.0`, or `standalone` when the tag is `latest`), then recreates the container; the data stays in the `quizdock` volume.
+**Standalone:** the script pulls the standalone image of that release (`standalone-0.24.0`, or `standalone` when the tag is `latest`), then recreates the container; the data stays in the `quizdock` volume.
 
 Check the result with `./quizdock status`, and the migrations with `./quizdock migrate:status`.
 
@@ -77,7 +77,7 @@ On the server, in the instance's folder:
 
 ```sh
 ./quizdock rollback          # the release the last upgrade left
-./quizdock rollback 0.22.0   # or any release a restore point goes back to
+./quizdock rollback 0.23.0   # or any release a restore point goes back to
 ```
 
 It:
@@ -122,7 +122,7 @@ On the server, in the instance's folder:
 
 ```sh
 ./quizdock backup
-# set QUIZDOCK_TAG=0.23.0 in .env, then:
+# set QUIZDOCK_TAG=0.24.0 in .env, then:
 docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 docker compose -f docker-compose.prod.yml logs migrate
