@@ -11,7 +11,7 @@ A theme is the look of a quiz on the live screens: the projection and the player
 
 In the editor's settings, open **Theme** and choose a thumbnail:
 
-- **Instance default ({name})**: the theme an administrator set for the instance, Classic unless they changed it. A new quiz starts here.
+- **Default ({name})**: the theme an administrator set for the instance, Classic unless they changed it. A new quiz starts here.
 - a theme shipped with QuizDock;
 - a theme made by a host of your instance.
 
@@ -87,4 +87,4 @@ A game takes the quiz's theme when the lobby opens it, and keeps it until the en
 
 ## The instance's default
 
-An administrator chooses **Make it the instance's default** in a theme's menu (⋮). Every quiz on **Instance default** takes it, from its next game.
+An administrator chooses **Make it the default** in a theme's menu (⋮). Every quiz on **Default** takes it, from its next game.

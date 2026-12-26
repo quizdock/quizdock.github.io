@@ -57,7 +57,7 @@ The selection's page lists its **Launches**, newest first: each lobby you opened
 
 ## Share a selection
 
-Under **Sharing**, tick **Share with the instance’s other hosts**. They see it among their selections, read-only, and can:
+Under **Sharing**, tick **Share with the other hosts**. They see it among their selections, read-only, and can:
 
 - **Present** it: they play the quizzes they may read, and each one shared with them is played keeping nothing (see [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares));
 - **Create a selection from this**: their own selection, on the same quizzes. It copies none of them, and nothing links the two afterwards.

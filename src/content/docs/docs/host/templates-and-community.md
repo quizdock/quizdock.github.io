@@ -11,7 +11,7 @@ You do not have to start from a blank quiz. The **Store** tab of **Quizzes** lis
 
 | | Who sees it | What they get |
 |---|---|---|
-| **Share with the instance’s other hosts** (quiz settings) | The other hosts of your instance, in their quiz list | Your quiz itself, read-only. They can present it without keeping results, or choose **Create a quiz from this** to get a copy. |
+| **Share with the other hosts** (quiz settings) | The other hosts of your instance, in their quiz list | Your quiz itself, read-only. They can present it without keeping results, or choose **Create a quiz from this** to get a copy. |
 | **Offer it on the home page, to play alone** (quiz settings) | Any visitor of the home page who may join a lobby | A game of their own, at their own pace, with no host. Nothing of it is kept. See [Offer a quiz to visitors](/docs/host/start-a-room/#offer-a-quiz-to-visitors). |
 | **Offer to the store** | Every host of your instance, in **Store** | A copy in the store, to take independent copies from. |
 | **Export for publication** | Anyone, once you publish the file in the community store | A file checked against what the community store accepts. |
@@ -32,10 +32,10 @@ To keep the results, choose **Create a quiz from this** first, and present your 
 
 **Store** lists, in one list:
 
-- the quizzes offered on your instance, marked **This instance**, including the sixteen sample quizzes QuizDock ships, one per country (**Discover France**, **Discover Japan**…);
+- the quizzes offered on your instance, marked **Local**, including the sixteen sample quizzes QuizDock ships, one per country (**Discover France**, **Discover Japan**…);
 - when your instance reads the community store, the quizzes other authors publish, each marked with where it comes from, such as **github.com/quizdock**, its repository under its title.
 
-Search, filter by origin (**All**, **This instance**, **Community**), language and tags, and sort (**Recently offered**, **Title (A–Z)**, **Most questions**). Open a quiz to preview its questions and slides, its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
+Search, filter by origin (**All**, **Local**, **Community**), language and tags, and sort (**Recently offered**, **Title (A–Z)**, **Most questions**). Open a quiz to preview its questions and slides, its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
 
 ## Take a quiz
 

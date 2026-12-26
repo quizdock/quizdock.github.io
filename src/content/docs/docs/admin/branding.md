@@ -64,7 +64,7 @@ From the command line, `qd look.get`, `qd look.set` and `qd look.reset` do the s
 
 ## The default quiz theme
 
-Every quiz left on **Instance default** takes the instance's default theme, Classic until an administrator changes it. In **Quizzes → Themes**, choose **Make it the instance's default** in a theme's menu. It applies from each quiz's next game. A theme that is the default cannot be deleted. See [Quiz themes](/docs/host/quiz-themes/).
+Every quiz left on **Default** takes the instance's default theme, Classic until an administrator changes it. In **Quizzes → Themes**, choose **Make it the default** in a theme's menu. It applies from each quiz's next game. A theme that is the default cannot be deleted. See [Quiz themes](/docs/host/quiz-themes/).
 
 ## The branding folder
 

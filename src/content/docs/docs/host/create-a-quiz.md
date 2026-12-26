@@ -32,7 +32,7 @@ Next to the description, the quiz's settings are read at a glance. Each one open
 - **Audio**: **Pause after a media**. When a question's audio or video lasts longer than its timer, the question is stretched to the end of the media plus this pause, so nothing is cut mid-play. 1 second by default. The sound level and who hears the audio are the lobby's; see [Audio and projection](/docs/host/sound-and-projection/).
 - **Language**: the language the quiz is written in. The participants' screens follow it, unless the lobby picks another; a new true or false question starts with **True** and **False** in it.
 - **Sharing**:
-  - **Share with the instance’s other hosts**: they see the quiz in their list, read-only. They can present it without keeping results, or create their own copy. Unchecked, it stays yours alone. See [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
+  - **Share with the other hosts**: they see the quiz in their list, read-only. They can present it without keeping results, or create their own copy. Unchecked, it stays yours alone. See [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
   - **Offer it on the home page, to play alone**: any visitor who may join a lobby can play it at their own pace, with no host; nothing of these games is kept. The quiz must be ready. The choice shows only when your instance lists such quizzes, as it does by default. See [Offer a quiz to visitors](/docs/host/start-a-room/#offer-a-quiz-to-visitors).
   - **Licence**: **CC0 — no conditions**, **CC BY 4.0 — credit the author** or **CC BY-SA 4.0 — credit, share alike**. Required to offer the quiz to the store.
   - **Tags**: up to 5 keywords. Press Enter to add one.
