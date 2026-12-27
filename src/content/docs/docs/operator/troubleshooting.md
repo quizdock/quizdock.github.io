@@ -87,6 +87,7 @@ Start with `./quizdock status` and `./quizdock doctor`, on the server, in the in
 | `doctor`: *Roles read from the access token* or *A Bearer token accepted on its claims alone* | A way of reading tokens that ends in 1.0: see [Deprecated until 1.0](/docs/operator/oidc/#deprecated-until-10). |
 | The session cookie has no `Secure` flag behind HTTPS | The proxy's `X-Forwarded-Proto` is not believed: name the proxy in `TRUST_PROXY`. |
 | `403 auth.host_required` | The user is signed in but has no `host` role in the claim `OIDC_ROLES_CLAIM` points at. |
+| `Bearer token refused: it is for another application` | A program sends a token issued to another client: add `OIDC_CLIENT_ID` to its audience at the provider, or set `OIDC_AUDIENCE`. See [Bearer tokens](/docs/operator/oidc/#bearer-tokens). |
 | `unexpected "aud" claim value` | The tokens' `aud` differs from `OIDC_AUDIENCE`: fix it, or leave `OIDC_AUDIENCE` empty. |
 | A redirect loop, or `invalid redirect_uri` | Add `<origin>/auth/callback` to the client's valid redirect URIs. |
 | Signed out after a while | Refresh tokens are not issued, or the session was unused for 24 hours: issue refresh tokens for the client. |

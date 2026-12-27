@@ -55,7 +55,7 @@ OIDC_CLIENT_SECRET=                                   # confidential client only
 OIDC_SCOPE=openid profile email                       # scopes asked at sign-in
 OIDC_ROLES_CLAIM=roles                                # dotted path to the roles array, in the ID token
 OIDC_INTERNAL_URL=                                    # when the backend reaches the provider elsewhere
-OIDC_AUDIENCE=                                        # optional: expected `aud`
+OIDC_AUDIENCE=                                        # optional: `aud` a Bearer token must carry
 OIDC_NAME_CLAIM=                                      # optional: display-name claim
 APP_PUBLIC_URL=https://quiz.example.org
 ```
@@ -95,7 +95,12 @@ The account must have signed in once to exist. `user:set-role … player` withdr
 
 ## Bearer tokens
 
-A client that is not a browser sends `Authorization: Bearer <access token>`. QuizDock is then the resource server: it checks the token's signature against the provider's keys, its issuer, its expiry and, when `OIDC_AUDIENCE` is set, its audience. The account, its name and its roles are the access token's.
+A client that is not a browser sends `Authorization: Bearer <access token>`. QuizDock is then the resource server: it checks the token's signature against the provider's keys, its issuer, its expiry and whom it is for. The account, its name and its roles are the access token's.
+
+The provider signs the tokens of all its applications with the same keys, so a token must be meant for QuizDock:
+
+- **By default**, it names `OIDC_CLIENT_ID` in its audience (`aud`), or was issued to that client (`azp` or `client_id`). For a program with its own client, have the provider add QuizDock's client to the audience: in Keycloak, an *Audience* mapper on that program's client.
+- **With `OIDC_AUDIENCE` set**, its audience must contain that value instead.
 
 An ID token must not open the API: QuizDock's own travels in the browser when it signs out (`id_token_hint`). The provider says which token is an access token, in one of two standard ways:
 
