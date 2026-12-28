@@ -9,7 +9,7 @@ A lobby is a live game: one PIN, one console for you, one big screen, and the pl
 
 ## Open a lobby
 
-A quiz must be **Ready** to be played. On a draft, the dashboard shows **Publish to present** instead.
+A quiz must be **Ready** to be played. On a draft, the quiz list and the editor show **Publish to present** instead.
 
 1. Choose **Present**, on the quiz in **My quizzes** or in the editor, or on a [selection](/docs/host/selections/).
 2. In OIDC mode, if the instance allows open access, a **Participant access** dialog asks how participants join:

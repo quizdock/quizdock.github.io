@@ -42,13 +42,13 @@ Search, filter by origin (**All**, **Local**, **Community**), language and tags,
 - **A quiz of your instance:** choose **Create a quiz from this**.
 - **A community quiz:** choose **Download a copy**, which gives its size. Your instance downloads it: the card shows the download while it runs. If it fails, the card says why, with **Try again**.
 
-Either way, you get an independent copy in **My quizzes**, as a new draft with its own media: yours to rename, cut, publish and present. Nothing is pushed back to you afterwards: if the author offers a new version, your copy does not change. Taking a community quiz again, while the store holds the same version, opens that copy, as long as you have not changed or archived it.
+Either way, you get an independent copy in **My quizzes**, with its own media: yours to rename, cut and present. It is ready to present at once, unless one of its steps is unfinished: it is then a draft. Nothing is pushed back to you afterwards: if the author offers a new version, your copy does not change. Taking a community quiz again, while the store holds the same version, opens that copy, as long as you have not changed or archived it.
 
 Quizzes from the community come from other authors: check the source, the licence, the answers and the media credits before you play one. **Report a problem** opens the author's issue tracker with the quiz's details filled in.
 
 ## Offer a quiz to the store
 
-1. Mark the quiz ready (**Publish (ready)**).
+1. Mark the quiz ready (**Publish to present**).
 2. In its settings, under **Sharing**, choose a **Licence** (CC0, CC BY 4.0 or CC BY-SA 4.0). A quiz in the store is meant to be reused, so the licence is required: it travels with every copy. Add a few **Tags**, and check the quiz's **Language**, so that other hosts find it.
 3. In **More**, choose **Offer to the store**, then confirm.
 

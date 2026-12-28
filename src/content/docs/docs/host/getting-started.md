@@ -65,7 +65,7 @@ QuizDock ships sixteen sample quizzes in English, one per country: **Discover Br
 
 1. Open **Quizzes → Store** (or, on an empty **My quizzes**, **Browse the store**).
 2. Open one of the samples and choose **Create a quiz from this**.
-3. An independent copy lands in **My quizzes** as a draft. Choose **Publish (ready)**, then **Present**, or change it first.
+3. An independent copy lands in **My quizzes**, ready to play. Choose **Present**, or change it first.
 
 An administrator can also add the sample quizzes directly to an account from the administration.
 
@@ -73,7 +73,7 @@ An administrator can also add the sample quizzes directly to an account from the
 
 1. In **My quizzes**, choose **New quiz → Blank quiz**. A draft opens with an intro slide and a first question.
 2. Write your questions. See [Create a quiz](/docs/host/create-a-quiz/) and [Question types](/docs/host/question-types/).
-3. Choose **Publish (ready)**. A quiz must be ready to be played.
+3. Choose **Publish to present**. A quiz must be ready to be played.
 4. Choose **Present**. A lobby opens with a 6-digit PIN.
 5. Choose **Projection window** and move it to the big screen.
 6. Players open the address shown on the screen, or scan the QR code, type the PIN and a nickname. See [Invite players](/docs/host/invite-players/).

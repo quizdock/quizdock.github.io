@@ -21,7 +21,7 @@ In **Quizzes → My quizzes**, **New quiz** offers:
 
 A blank draft is not a blank page: it opens with an intro slide that shows `{title}` and `{description}` on a random gradient, followed by a first multiple-choice question. The intro follows the quiz as you rename it.
 
-The editor header holds the title (edit it in place), the status with the button that changes it (**Publish (ready)**, **Back to draft** or **Restore**), **Present** and **More** (⋮). **More** opens **History**, **Export**, **Export as QTI 3**, **Export for publication**, **Offer to the store** (once the quiz is ready), **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
+The editor header holds the title (edit it in place), the status, the main action and **More** (⋮). The main action, on the right, is what the quiz needs next: **Publish to present** on a draft, **Present** once it is ready, **Restore** when it is archived. A ready quiz also has **Back to draft** beside its status. **More** opens **History**, **Export**, **Export as QTI 3**, **Export for publication**, **Offer to the store** (once the quiz is ready), **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
 
 ## Settings
 
@@ -112,7 +112,7 @@ The step's **Preview** shows it as it is being written, on the **Projection** or
 
 Archiving asks first, from the editor's **More** or from a quiz's menu in **My quizzes**.
 
-**Publish (ready)** needs at least one question and every step complete. When something is missing, a checklist names each step to finish, with **Open** to go to it. A ready quiz offers **Back to draft**, **Present** and **Archive**.
+**Publish to present** needs at least one question and every step complete. When something is missing, a checklist names each step to finish, with **Open** to go to it. A ready quiz offers **Back to draft**, **Present** and **Archive**.
 
 A ready quiz only takes complete questions and slides. To save an unfinished one, the editor offers to move the quiz back to draft first.
 

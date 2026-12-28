@@ -40,7 +40,7 @@ Most problems in a lobby come from the network address, the browser's audio poli
 
 | Symptom or message | Cause | Fix |
 |---|---|---|
-| "The quiz must be “ready” to be played (RG-02)." | The quiz is a draft. | Choose **Publish (ready)**. |
+| "The quiz must be “ready” to be played (RG-02)." | The quiz is a draft. | Choose **Publish to present**. |
 | "{n} steps are unfinished: complete them to publish the quiz." | Some questions or slides are incomplete. | Open each one from the checklist and finish it. |
 | "This quiz is being played in a lobby: close the lobby first." | You tried to delete a quiz that a lobby is playing. | Close the lobby, then delete. |
 | "Someone saved at the same time. Try again." | Two saves arrived together. | Save again. |
