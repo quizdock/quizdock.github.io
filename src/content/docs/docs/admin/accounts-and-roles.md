@@ -14,7 +14,7 @@ An account holds a set of roles. An account with no role is a participant.
 | Role | In the app | What it allows |
 |---|---|---|
 | none | "Participant" | Join lobbies with a PIN. |
-| `host` | "Quiz host" | Its own quizzes: create, edit and present them, offer them to the store. |
+| `host` | "Quiz host" | Its own quizzes: create, edit, present and publish them. |
 | `admin` | "Administrator" ("Manager" under **My account**) | Read the whole instance and administer it. On its own, it creates, edits and presents nothing, and does not take the host seat. |
 
 The two roles add up: `host,admin` is the usual account of the person who runs a small instance, with the whole instance to administer and quizzes of their own.
@@ -91,7 +91,7 @@ In OIDC mode, there are two barriers. The account opens the application; the PIN
 
 ### Quizzes to play alone
 
-A host may offer a quiz to play alone, in its settings. The home page then lists it, and any visitor allowed to join a lobby starts it in one click, without a PIN; nothing is kept. In OIDC mode, a visitor without an account plays it only when `ALLOW_ANONYMOUS_PARTICIPANTS` is `true`. `SOLO_LISTING=unlisted` turns the list off for the instance: see [Settings](/docs/admin/settings/).
+A host may offer a quiz to play alone, from its **Publish** window. The home page then lists it, and any visitor allowed to join a lobby starts it in one click, without a PIN; nothing is kept. In OIDC mode, a visitor without an account plays it only when `ALLOW_ANONYMOUS_PARTICIPANTS` is `true`. `SOLO_LISTING=unlisted` turns the list off for the instance: see [Settings](/docs/admin/settings/).
 
 ### Open access (OIDC mode)
 

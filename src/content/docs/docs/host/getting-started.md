@@ -50,7 +50,7 @@ The role comes from your identity provider, or an administrator of the instance 
 | Role | What it lets you do |
 |---|---|
 | **Participant** | Join lobbies with a PIN. |
-| **Quiz host** | Your own quizzes: create, edit and present them, and offer them to the store. |
+| **Quiz host** | Your own quizzes: create, edit, present and publish them. |
 | **Manager** | Read the whole instance and administer it. |
 
 Managing is not hosting: a manager without the **Quiz host** role cannot create, edit or present quizzes. A role cannot be changed from **My account**; see [Accounts and roles](/docs/admin/accounts-and-roles/) for how administrators grant them.
@@ -73,7 +73,7 @@ An administrator can also add the sample quizzes directly to an account from the
 
 1. In **My quizzes**, choose **New quiz → Blank quiz**. A draft opens with an intro slide and a first question.
 2. Write your questions. See [Create a quiz](/docs/host/create-a-quiz/) and [Question types](/docs/host/question-types/).
-3. Choose **Publish to present**. A quiz must be ready to be played.
+3. Choose **Mark as ready**. A quiz must be ready to be played.
 4. Choose **Present**. A lobby opens with a 6-digit PIN.
 5. Choose **Projection window** and move it to the big screen.
 6. Players open the address shown on the screen, or scan the QR code, type the PIN and a nickname. See [Invite players](/docs/host/invite-players/).

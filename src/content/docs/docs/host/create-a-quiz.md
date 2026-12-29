@@ -1,6 +1,6 @@
 ---
 title: Create a quiz
-description: Create a quiz in the QuizDock editor, set its audio and sharing options, add questions and slides, preview it and publish it.
+description: Create a quiz in the QuizDock editor, set its audio and sharing options, add questions and slides, preview it and mark it as ready.
 sidebar:
   order: 2
 ---
@@ -17,11 +17,11 @@ In **Quizzes → My quizzes**, **New quiz** offers:
 | **From the store…** | Opens **Store**, to copy a quiz from it. See [The store](/docs/host/templates-and-community/). |
 | **Import a file…** | A QuizDock bundle, a `quiz.json`, a Kahoot spreadsheet or a QTI package. See [Import a quiz](/docs/host/import-a-quiz/). |
 
-**My quizzes** shows your quizzes as a grid or a list (**Display**). Each one shows its first step, as it will look: its first slide, else its cover, else its first question. Its buttons sit at the right: **Results** once it has been played, its main action (**Present**, or **Publish to present** on a draft) and **Edit**. Its menu (⋮) holds **Play alone** on a ready quiz (see [Play a quiz alone](/docs/host/start-a-room/#play-a-quiz-alone)), **Preview**, **History**, **Archive** and **Delete quiz**.
+**My quizzes** shows your quizzes as a grid or a list (**Display**). Each one shows its first step, as it will look: its first slide, else its cover, else its first question. Its buttons sit at the right: **Results** once it has been played, its main action (**Present**, or **Mark as ready** on a draft) and **Edit**. Its menu (⋮) holds **Play alone** on a ready quiz (see [Play a quiz alone](/docs/host/start-a-room/#play-a-quiz-alone)), **Preview**, **History**, **Archive** and **Delete quiz**.
 
 A blank draft is not a blank page: it opens with an intro slide that shows `{title}` and `{description}` on a random gradient, followed by a first multiple-choice question. The intro follows the quiz as you rename it.
 
-The editor header holds the title (edit it in place), the status, the main action and **More** (⋮). The main action, on the right, is what the quiz needs next: **Publish to present** on a draft, **Present** once it is ready, **Restore** when it is archived. A ready quiz also has **Back to draft** beside its status. **More** opens **History**, **Export**, **Export as QTI 3**, **Export for publication**, **Offer to the store** (once the quiz is ready), **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
+The editor header holds the title (edit it in place), the status, the main action and **More** (⋮). The main action, on the right, is what the quiz needs next: **Mark as ready** on a draft, **Present** once it is ready, **Restore** when it is archived. A ready quiz also has **Back to draft** beside its status, and **Publish** before **Present**: the places where people can find it (see [The store](/docs/host/templates-and-community/#publish-a-quiz)). **More** opens **History**, **Export**, **Export as QTI 3**, **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
 
 ## Settings
 
@@ -30,12 +30,13 @@ Next to the description, the quiz's settings are read at a glance. Each one open
 - **Participant feedback**: **Allow participant feedback** offers a rating panel (1 to 5 stars and an optional comment) at the end of the quiz, every time it is played. It is on for a new quiz. Once reviews come in, **See all {n} reviews** opens them.
 - **Theme**: the quiz's look on the big screen and the phones. See [Quiz themes](/docs/host/quiz-themes/).
 - **Audio**: **Pause after a media**. When a question's audio or video lasts longer than its timer, the question is stretched to the end of the media plus this pause, so nothing is cut mid-play. 1 second by default. The sound level and who hears the audio are the lobby's; see [Audio and projection](/docs/host/sound-and-projection/).
-- **Language**: the language the quiz is written in. The participants' screens follow it, unless the lobby picks another; a new true or false question starts with **True** and **False** in it.
-- **Sharing**:
-  - **Share with the other hosts**: they see the quiz in their list, read-only. They can present it without keeping results, or create their own copy. Unchecked, it stays yours alone. See [The store](/docs/host/templates-and-community/#present-a-quiz-another-host-shares).
-  - **Offer it on the home page, to play alone**: any visitor who may join a lobby can play it at their own pace, with no host; nothing of these games is kept. The quiz must be ready. The choice shows only when your instance lists such quizzes, as it does by default. See [Offer a quiz to visitors](/docs/host/start-a-room/#offer-a-quiz-to-visitors).
-  - **Licence**: **CC0 — no conditions**, **CC BY 4.0 — credit the author** or **CC BY-SA 4.0 — credit, share alike**. Required to offer the quiz to the store.
-  - **Tags**: up to 5 keywords. Press Enter to add one.
+- **Language**: the language the quiz is written in, any there is: find it by its name, or type its code. A new quiz takes the language of your screens. The participants' screens follow the quiz's, unless the lobby picks another; when QuizDock does not speak it, their buttons stay in the instance's language. A new true or false question starts with **True** and **False** in it.
+- **Sharing**: where the quiz can be found, with **Publish** to change it, and what a store sorts it by:
+  - **Licence**: **CC0 — no conditions**, **CC BY 4.0 — credit the author** or **CC BY-SA 4.0 — credit, share alike**.
+  - **Topic**, **Audience** and **Difficulty**, each from a short list.
+  - **Tags**: optional, up to 3 keywords for the search. Press Enter to add one.
+
+  A store asks for the first four; see [The store](/docs/host/templates-and-community/#publish-a-quiz).
 
 ## The quiz's flow
 
@@ -112,7 +113,7 @@ The step's **Preview** shows it as it is being written, on the **Projection** or
 
 Archiving asks first, from the editor's **More** or from a quiz's menu in **My quizzes**.
 
-**Publish to present** needs at least one question and every step complete. When something is missing, a checklist names each step to finish, with **Open** to go to it. A ready quiz offers **Back to draft**, **Present** and **Archive**.
+**Mark as ready** needs at least one question and every step complete. When something is missing, a checklist names each step to finish, with **Open** to go to it. A ready quiz offers **Back to draft**, **Present** and **Archive**.
 
 A ready quiz only takes complete questions and slides. To save an unfinished one, the editor offers to move the quiz back to draft first.
 

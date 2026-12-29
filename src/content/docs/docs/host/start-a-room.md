@@ -9,7 +9,7 @@ A lobby is a live game: one PIN, one console for you, one big screen, and the pl
 
 ## Open a lobby
 
-A quiz must be **Ready** to be played. On a draft, the quiz list and the editor show **Publish to present** instead.
+A quiz must be **Ready** to be played. On a draft, the quiz list and the editor show **Mark as ready** instead.
 
 1. Choose **Present**, on the quiz in **My quizzes** or in the editor, or on a [selection](/docs/host/selections/).
 2. In OIDC mode, if the instance allows open access, a **Participant access** dialog asks how participants join:
@@ -150,9 +150,9 @@ Nothing is kept: no session in the history, no results, no rating.
 
 A quiz can also be played alone from the home page, by visitors:
 
-1. Open the quiz, then its settings, on the **Sharing** tab.
-2. Tick **Offer it on the home page, to play alone**. It is off by default, and shown only when the instance lists such quizzes, which it does unless whoever runs it chose otherwise (see [Settings](/docs/admin/settings/)).
-3. The quiz must be **Ready**: a draft is not listed.
+1. Open the quiz. It must be **Ready**: a draft is not listed.
+2. Choose **Publish** and switch on **Solo mode (home page)**. It is off by default, and shown only when the instance lists such quizzes, which it does unless whoever runs it chose otherwise (see [Settings](/docs/admin/settings/)).
+3. Choose **Done**.
 
 The home page lists these quizzes under **Play alone**, each with its cover, its number of questions, its length and its language, six at first; **Load more** shows the following ones. A visitor opens one, types a nickname and chooses **Play**. At the end they get their score, **Play again** and **Back to the home page**.
 
