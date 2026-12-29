@@ -11,7 +11,7 @@ A selection is a named list of quizzes, in order, to present into a lobby in one
 
 **Quizzes** has a **Selections** tab, next to **My quizzes**, **Store** and **Themes**. It lists your selections and those other hosts share with you, as cards or a list. **Search the selections**, **Owner** and **Sort by** narrow and order it. **Owner** shows once another host shares one with you: it stands on **Me** at first; choose **Everyone** or a host's name to see theirs.
 
-Each selection shows its first quizzes, its number of quizzes ("3 quizzes · 2 playable" when some cannot be played), and its owner when it is another host's. A selection you share carries **Shared**. Its main action is **Present**. On yours, **⋮** holds **Delete**: its quizzes and the results of its launches stay. On another host's, **Create a selection from this** sits next to **Present**.
+Each selection shows its first quizzes, its number of quizzes ("3 quizzes · 2 playable" when some cannot be played), and its owner when it is another host's. A selection you share carries **Shared**. Its main action is **Present**. On yours, **⋮** holds **Delete**: its quizzes and the results of its launches stay. The icon at the left of **Present** opens yours (**Edit**), or, on another host's, makes your own from it (**Create a selection from this**).
 
 ## Make a selection
 
