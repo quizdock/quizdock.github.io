@@ -48,11 +48,20 @@ Open a quiz to preview its questions and slides, with its author and its licence
 
 Choose **Install**, on the quiz's card or on its page. You stay in the store, and the button becomes **Open**. A community quiz is downloaded by your instance: the card shows the download while it runs. If it fails, the card says why, with **Try again**.
 
-You get an independent copy in **My quizzes**, with its own media: yours to rename, cut and present. It is ready to present at once, unless one of its steps is unfinished: it is then a draft. Nothing is pushed back to you afterwards: if the author publishes a new version, your copy does not change.
+You get an independent copy in **My quizzes**, with its own media: yours to rename, cut and present. It is ready to present at once, unless one of its steps is unfinished: it is then a draft. Your copy never changes by itself.
 
 The store remembers what you installed, for you alone: **Open** leads to your copy even after you changed it, and **Install** comes back once you archive or delete it. For a second copy, open the quiz's page and choose **Another copy**. A quiz you published in the local store yourself shows **Open** too: it leads to the original.
 
 Quizzes from the community come from other authors: check the source, the licence, the answers and the media credits before you play one. **Report a problem** opens the author's issue tracker with the quiz's details filled in.
+
+### Update an installed quiz
+
+When the store holds a new version of a quiz you installed, its card says **New version** and its button becomes **Update**.
+
+- **You left your copy as it was:** the new version takes its place. It is still the same quiz, in your selections and with its past results.
+- **You changed your copy:** it stays as it is. Choose **Install beside** to get the new version as another quiz.
+
+Nothing is updated without your click. Copies installed with an earlier release of QuizDock are not recognised: install the quiz again.
 
 ## Publish a quiz
 
@@ -94,7 +103,7 @@ The [authors' guide](https://github.com/quizdock/quizdock-store/blob/main/CONTRI
 
 ### Does someone who copied my quiz get my changes?
 
-No. A copy is independent from the moment it is installed. **Update** replaces its entry in the store, so later copies get the new version; earlier copies stay as they were.
+No. A copy is independent from the moment it is installed. **Update** replaces its entry in the store: later copies get the new version, and hosts who installed an earlier one are offered it in the store.
 
 ### Can other hosts change a quiz I share with them?
 
