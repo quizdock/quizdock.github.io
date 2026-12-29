@@ -9,7 +9,7 @@ Anyone may pick the language of their own interface; signed in, also whether it 
 
 ## Interface language
 
-QuizDock speaks English, French, Spanish, Chinese (simplified and traditional), Turkish, German, Hindi, Italian, Japanese, Polish, Russian, Portuguese (Portugal and Brazil) and Czech. The instance's language (`APP_LANG`, see [Branding](/docs/admin/branding/)) is the default for everyone; a browser's own language is not used.
+QuizDock speaks English, French, Spanish, Chinese (simplified and traditional), Turkish, German, Hindi, Italian, Japanese, Polish, Russian, Portuguese (Portugal and Brazil), Czech and Swedish. The instance's language (`APP_LANG`, see [Branding](/docs/admin/branding/)) is the default for everyone; a browser's own language is not used.
 
 | Who | Where to pick it | Kept |
 |---|---|---|
