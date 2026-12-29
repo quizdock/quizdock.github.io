@@ -50,6 +50,8 @@ Choose **Install**, on the quiz's card or on its page. You stay in the store, an
 
 You get an independent copy in **My quizzes**, with its own media: yours to rename, cut and present. It is ready to present at once, unless one of its steps is unfinished: it is then a draft. Your copy never changes by itself.
 
+**Publish**, the icon beside **Open**, puts the quiz where others can find it, without leaving the store: on the home page to play alone, or in the other hosts' list. It is the same window as in the editor and in a quiz's menu (⋮) in **My quizzes**.
+
 The store remembers what you installed, for you alone: **Open** leads to your copy even after you changed it, and **Install** comes back once you archive or delete it. For a second copy, open the quiz's page and choose **Another copy**. A quiz you published in the local store yourself shows **Open** too: it leads to the original.
 
 Quizzes from the community come from other authors: check the source, the licence, the answers and the media credits before you play one. **Report a problem** opens the author's issue tracker with the quiz's details filled in.

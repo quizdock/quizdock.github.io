@@ -154,7 +154,7 @@ A quiz can also be played alone from the home page, by visitors:
 2. Choose **Publish** and switch on **Solo mode (home page)**. It is off by default, and shown only when the instance lists such quizzes, which it does unless whoever runs it chose otherwise (see [Settings](/docs/admin/settings/)).
 3. Choose **Done**.
 
-The home page lists these quizzes under **Play alone**, each with its cover, its number of questions, its length and its language, six at first; **Load more** shows the following ones. A visitor opens one, types a nickname and chooses **Play**. At the end they get their score, **Play again** and **Back to the home page**.
+The home page lists these quizzes under **Play alone**, before the sample quizzes when your instance shows them, each with its cover, its number of questions, its length and its language, six at first; **Load more** shows the following ones. A visitor opens one, types a nickname and chooses **Play**. At the end they get their score, **Play again** and **Back to the home page**.
 
 Whoever may join a lobby may play: anyone in local mode; in OIDC mode, people with an account, and everyone when the instance allows open access. These games keep nothing either, so you see neither who played nor their scores.
 

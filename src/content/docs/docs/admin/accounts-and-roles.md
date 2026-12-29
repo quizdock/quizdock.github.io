@@ -91,7 +91,7 @@ In OIDC mode, there are two barriers. The account opens the application; the PIN
 
 ### Quizzes to play alone
 
-A host may offer a quiz to play alone, from its **Publish** window. The home page then lists it, and any visitor allowed to join a lobby starts it in one click, without a PIN; nothing is kept. In OIDC mode, a visitor without an account plays it only when `ALLOW_ANONYMOUS_PARTICIPANTS` is `true`. `SOLO_LISTING=unlisted` turns the list off for the instance: see [Settings](/docs/admin/settings/).
+A host may offer a quiz to play alone, from its **Publish** window. The home page then lists it, and any visitor allowed to join a lobby starts it in one click, without a PIN; nothing is kept. In OIDC mode, a visitor without an account plays it only when `ALLOW_ANONYMOUS_PARTICIPANTS` is `true`. On a new installation, the sixteen sample quizzes are listed too, after the hosts' own; they belong to no host, and `SOLO_SAMPLES=unlisted` takes them off. An installation upgraded from an earlier release starts without them: set `SOLO_SAMPLES` to `listed` to have them. `SOLO_LISTING=unlisted` turns the whole list off for the instance: see [Settings](/docs/admin/settings/).
 
 ### Open access (OIDC mode)
 

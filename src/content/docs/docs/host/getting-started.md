@@ -13,7 +13,7 @@ The home page is for joining first:
 
 - **Join a lobby**: the six boxes for a lobby's PIN;
 - **Live lobbies**: the lobbies open at the moment, when the instance lists them. See [Listed on the home page](/docs/host/start-a-room/#listed-on-the-home-page);
-- **Play alone**: the quizzes hosts offer to play without a host. See [Play a quiz alone](/docs/host/start-a-room/#play-a-quiz-alone);
+- **Play alone**: the quizzes hosts offer to play without a host, and the sample quizzes on a new installation. See [Play a quiz alone](/docs/host/start-a-room/#play-a-quiz-alone);
 - one line at the bottom: **Documentation**, **Feedback** and the version. Whoever runs the instance can point **Feedback** elsewhere, or hide it.
 
 Hosts go in at the top right: **Hosting? Sign in**. For a host already signed in, **Continue to my quizzes** is at the top of the page.
