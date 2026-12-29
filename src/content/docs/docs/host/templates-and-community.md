@@ -56,6 +56,12 @@ The store remembers what you installed, for you alone: **Open** leads to your co
 
 Quizzes from the community come from other authors: check the source, the licence, the answers and the media credits before you play one. **Report a problem** opens the author's issue tracker with the quiz's details filled in.
 
+### Like a quiz
+
+The heart on a community quiz thanks its author. Click it to like the quiz, again to take your like back. The number shows from the first like.
+
+Your instance sends the quiz's identifier and a random number, nothing about you nor your server. Only stores that count likes show hearts: a **Local** or **Built-in** quiz has none.
+
 ### Update an installed quiz
 
 When the store holds a new version of a quiz you installed, its card says **New version** and its button becomes **Update**.

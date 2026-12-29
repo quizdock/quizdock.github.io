@@ -86,7 +86,7 @@ The **Community store** card, above the list, turns on the stores whose quizzes 
 - The switch turns on **The official store**, or turns every store off.
 - **Other stores** adds up to four more by their address.
 
-The card changes `QUIZ_STORE_URL`, a level C2 setting: it needs `ADMIN_WEB_SCOPE=write`, and each change is confirmed. The server then reads these stores, which see its address; no user data is sent. Hosts see the change at their next page load, and the copies they took stay theirs. See [The store](/docs/host/templates-and-community/#the-community-store).
+The card changes `QUIZ_STORE_URL`, a level C2 setting: it needs `ADMIN_WEB_SCOPE=write`, and each change is confirmed. The server then reads these stores, which see its address; no user data is sent. A like sends the quiz's identifier and a random number, nothing else. Hosts see the change at their next page load, and the copies they took stay theirs. See [The store](/docs/host/templates-and-community/#the-community-store).
 
 ## Questions
 
