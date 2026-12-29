@@ -37,11 +37,11 @@ To keep the results, choose **Create a quiz from this** first, and present your 
 **Store** lists, in one list:
 
 - the quizzes offered on your instance, marked **Local**, including the sixteen sample quizzes QuizDock ships, one per country (**Discover France**, **Discover Japan**…);
-- when your instance reads the community store, the quizzes other authors publish, each marked with where it comes from, such as **github.com/quizdock**, its repository under its title.
+- when your instance reads the community store, the quizzes other authors publish, each marked with where it comes from, such as **github.com/quizdock**.
 
 Search by title, tag, topic or author, and filter by **Language**, **Topic**, **Difficulty** and **Audience**: each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone the four are behind **Filters**. You can also keep one origin (**All**, **Local**, **Community**) and sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
 
-Open a quiz to preview its questions and slides, its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
+Open a quiz to preview its questions and slides, with its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
 
 ## Take a quiz
 
