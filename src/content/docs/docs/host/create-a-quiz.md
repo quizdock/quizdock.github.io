@@ -33,7 +33,7 @@ Next to the description, the quiz's settings are read at a glance. Each one open
 - **Language**: the language the quiz is written in, any there is: find it by its name, or type its code. A new quiz takes the language of your screens. The participants' screens follow the quiz's, unless the lobby picks another; when QuizDock does not speak it, their buttons stay in the instance's language. A new true or false question starts with **True** and **False** in it.
 - **Sharing**: where the quiz can be found, with **Publish** to change it, and what a store sorts it by:
   - **Licence**: **CC0 — no conditions**, **CC BY 4.0 — credit the author** or **CC BY-SA 4.0 — credit, share alike**.
-  - **Topic**, **Audience** and **Difficulty**, each from a short list.
+  - **Category**, **Audience** and **Difficulty**, each from a short list.
   - **Tags**: optional, up to 3 keywords for the search. Press Enter to add one.
 
   A store asks for the first four; see [The store](/docs/host/templates-and-community/#publish-a-quiz).

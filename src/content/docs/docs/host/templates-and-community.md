@@ -39,7 +39,7 @@ To keep the results, choose **Create a quiz from this** first, and present your 
 - the quizzes offered on your instance, marked **Local**, including the sixteen sample quizzes QuizDock ships, one per country (**Discover France**, **Discover Japan**…);
 - when your instance reads the community store, the quizzes other authors publish, each marked with where it comes from, such as **github.com/quizdock**.
 
-Search by title, tag, topic or author, and filter by **Language**, **Topic**, **Difficulty** and **Audience**: each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone the four are behind **Filters**. You can also keep one origin (**All**, **Local**, **Community**) and sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
+Search by title, tag, category or author, and filter by **Language**, **Category**, **Difficulty** and **Audience**: each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone the four are behind **Filters**. You can also keep one origin (**All**, **Local**, **Community**) and sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
 
 Open a quiz to preview its questions and slides, with its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
 
@@ -56,7 +56,7 @@ Quizzes from the community come from other authors: check the source, the licenc
 
 1. Mark the quiz ready (**Mark as ready**).
 2. Choose **Publish**, switch on the places you want, then **Done**. Nothing is sent before.
-3. When a store lacks something, a second window asks for it: the **Licence** (CC0, CC BY 4.0 or CC BY-SA 4.0), the **Topic**, the **Audience** and the **Difficulty**. **Tags** are optional, three at most, for the search. The quiz keeps your answers; they are also in its settings, under **Sharing**. **Later** publishes in the other places and leaves the store aside.
+3. When a store lacks something, a second window asks for it: the **Licence** (CC0, CC BY 4.0 or CC BY-SA 4.0), the **Category**, the **Audience** and the **Difficulty**. **Tags** are optional, three at most, for the search. The quiz keeps your answers; they are also in its settings, under **Sharing**. **Later** publishes in the other places and leaves the store aside.
 
 The window closes at once and the quiz's page says how each place went: **Published**, or why it failed, with **Try again**. One failure does not stop the others.
 
