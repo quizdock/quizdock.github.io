@@ -40,6 +40,8 @@ To keep the results, choose **Create a quiz from this** first (the copy icon on 
 - the quizzes the hosts of your instance published, marked **Local**;
 - when your instance reads the community store, the QuizDock project's own quizzes, marked **Official**, and those of other authors, each marked with where it comes from, such as **github.com/alice**.
 
+Each quiz shows once. A sample quiz QuizDock ships is also published in the community store: when your instance reads it, the card is the **Official** one, with its latest version; otherwise it is the **Built-in** one. Either way it is the same quiz, and the store knows it if you already installed it.
+
 Search by title, tag, category or author, and filter by **Language**, **Category**, **Difficulty**, **Audience** and **Origin** (**Built-in**, **Local**, **Official**, **Community**): each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone they are behind **Filters**. You can also sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
 
 Open a quiz to preview its questions and slides, with its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
