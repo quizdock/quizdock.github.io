@@ -64,8 +64,8 @@ The top bar shows **Quizzes** (with its tabs **My quizzes**, or **All quizzes** 
 QuizDock ships sixteen sample quizzes in English, one per country: **Discover Brazil**, **Discover China**, **Discover Czechia**, **Discover Estonia**, **Discover France**, **Discover Germany**, **Discover India**, **Discover Italy**, **Discover Japan**, **Discover Poland**, **Discover Portugal**, **Discover Russia**, **Discover Spain**, **Discover Taiwan**, **Discover Türkiye** and **Discover the United Kingdom**. Each one uses every question type except **Matching**, with pictures and slides, and every media is credited. They live in **Store**.
 
 1. Open **Quizzes → Store** (or, on an empty **My quizzes**, **Browse the store**).
-2. Open one of the samples and choose **Create a quiz from this**.
-3. An independent copy lands in **My quizzes**, ready to play. Choose **Present**, or change it first.
+2. On one of the samples, choose **Install**.
+3. An independent copy lands in **My quizzes**, ready to play. Choose **Open** to change it, or **Present** it from **My quizzes**.
 
 An administrator can also add the sample quizzes directly to an account from the administration.
 
