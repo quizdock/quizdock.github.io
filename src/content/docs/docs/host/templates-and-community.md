@@ -36,10 +36,11 @@ To keep the results, choose **Create a quiz from this** first, and present your 
 
 **Store** lists, in one list:
 
-- the quizzes offered on your instance, marked **Local**, including the sixteen sample quizzes QuizDock ships, one per country (**Discover France**, **Discover Japan**…);
-- when your instance reads the community store, the quizzes other authors publish, each marked with where it comes from, such as **github.com/quizdock**.
+- the sixteen sample quizzes QuizDock ships, one per country (**Discover France**, **Discover Japan**…), marked **Built-in**;
+- the quizzes the hosts of your instance published, marked **Local**;
+- when your instance reads the community store, the QuizDock project's own quizzes, marked **Official**, and those of other authors, each marked with where it comes from, such as **github.com/alice**.
 
-Search by title, tag, category or author, and filter by **Language**, **Category**, **Difficulty** and **Audience**: each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone the four are behind **Filters**. You can also keep one origin (**All**, **Local**, **Community**) and sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
+Search by title, tag, category or author, and filter by **Language**, **Category**, **Difficulty**, **Audience** and **Origin** (**Built-in**, **Local**, **Official**, **Community**): each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone they are behind **Filters**. You can also sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
 
 Open a quiz to preview its questions and slides, with its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
 
