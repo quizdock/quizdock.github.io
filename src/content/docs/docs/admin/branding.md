@@ -28,13 +28,13 @@ The four settings are level C4. **Branding** changes them as **Settings** does (
 
 ### Feedback links
 
-At the bottom of the home page, **Feedback** opens **Report a bug**, **Suggest a feature**, **Fix a translation** and **Ask a question**. **Documentation**, beside it, leads to QuizDock's documentation.
+At the bottom of the home page, **Something wrong, or missing? Tell us** opens **Report a bug**, **Suggest a feature**, **Fix a translation** and **Ask a question**. **Documentation**, beside it, leads to QuizDock's documentation.
 
 | `APP_FEEDBACK_URL` | The links |
 |---|---|
 | empty | The QuizDock repository, its forms filled in with the version, the browser and the language, translations fixed on Weblate, and an invitation to star QuizDock on GitHub. |
 | another GitHub repository (`https://github.com/owner/repo`) | The same forms, in that repository, without **Documentation** nor the invitation. Copy QuizDock's `.github/ISSUE_TEMPLATE/` folder into it. |
-| any other address | A single **Send feedback** link, in place of **Feedback** and **Documentation**. |
+| any other address | The same phrase as a single link to that address, without **Documentation** nor the star. |
 | `none` | No links, **Documentation** included. |
 
 ## Interface
