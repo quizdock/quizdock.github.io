@@ -67,10 +67,10 @@ Delete old backups yourself, and copy them off the server: a backup on the same 
 
 ## Without the script
 
-The same backup by hand, in Compose, on the server, in the instance's folder (user and database as in `.env`):
+The same backup by hand, in Compose, on the server, in the instance's folder:
 
 ```sh
-docker compose -f docker-compose.prod.yml exec -T postgres pg_dump -U quizdock --clean --if-exists quizdock > database.sql
+docker compose -f docker-compose.prod.yml exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" --clean --if-exists "$POSTGRES_DB"' > database.sql
 docker compose -f docker-compose.prod.yml cp quizdock:/data/media ./media
 docker compose -f docker-compose.prod.yml cp quizdock:/data/store ./store
 cp .env env

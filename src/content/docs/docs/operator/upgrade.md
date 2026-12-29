@@ -1,17 +1,17 @@
 ---
 title: Upgrade
-description: Upgrade QuizDock with ./quizdock upgrade — how a new release is announced, what the command does, how to go back with restore points, and the notes for each version.
+description: Upgrade QuizDock with ./quizdock upgrade, Docker Compose, docker run, Portainer or Render — what to back up, how to go back, and the notes for each version.
 sidebar:
   order: 12
 ---
 
-A new release is a new image. Its database migrations run by themselves at start. This page upgrades an instance and lists what to know for each version.
+A new release is a new image. Its database migrations run by themselves at start. This page upgrades an instance, [with the `quizdock` script](#upgrade) or [without it](#installed-another-way), and lists what to know for each version.
 
 ## Know when a release is out
 
 With `UPDATE_CHECK=true` (the default), the instance asks GitHub at most once a day for the latest stable release:
 
-- **In the administration**, a notice above the pages says **QuizDock X.Y.Z is available.**, with the command to run, the release's short announcement when its notes open with one, the release notes (**What's new**, **Before upgrading**) and **Hide until the next version**. It installs nothing.
+- **In the administration**, a notice above the pages says **QuizDock X.Y.Z is available.**, with the `quizdock` script's command, a link to [the other ways](#installed-another-way), the release's short announcement when its notes open with one, the release notes (**What's new**, **Before upgrading**) and **Hide until the next version**. It installs nothing.
 - **On the server**, `./quizdock status` and `./quizdock version` print `Update available: ./quizdock upgrade X.Y.Z`.
 
 Once the instance runs a release, hosts and administrators whose account is older than it see a **What’s new in X.Y.Z** card, with the highlights of its notes, until they close it. Those notes are read from GitHub once a week.
@@ -26,7 +26,7 @@ GitHub sees the server's IP address and the version running; nothing else is sen
 
 ## Upgrade
 
-On the server, in the instance's folder:
+With the `quizdock` script, on the server, in the instance's folder:
 
 ```sh
 ./quizdock upgrade 0.24.0
@@ -50,9 +50,159 @@ Without a tag, `upgrade` pulls the tag already in `.env` again: with `latest`, t
 
 Check the result with `./quizdock status`, and the migrations with `./quizdock migrate:status`.
 
+## Installed another way
+
+The command in the notice belongs to the [`quizdock` script](/docs/operator/install/#with-the-quizdock-script). Without it, the upgrade is done with the tool that installed QuizDock:
+
+| How it was installed | Go to |
+|---|---|
+| Docker Compose, without the script | [Docker Compose without the script](#docker-compose-without-the-script) |
+| One `docker run`, with the all-in-one image | [A single docker run](#a-single-docker-run) |
+| A container or a stack in Portainer | [Portainer](#portainer) |
+| The **Deploy to Render** button | [Render](#render) |
+| A server without Internet access | [Upgrade offline](/docs/operator/air-gapped/#upgrade-offline) |
+
+The steps are the same everywhere: back up, get the new image, start again on the **same data** and the **same variables**, check. In every setup the migrations run by themselves at start: nothing to launch. The examples go to `0.24.0`: put the release you want. Read [Before you upgrade](#before-you-upgrade) first.
+
+### Docker Compose without the script
+
+The data is in the volumes of the `postgres` service and of the application (`/data/media`, `/data/store`). On the server, in the folder of `docker-compose.prod.yml`, with the same `-f` files and profile as at the installation:
+
+1. Back up the database, the media, the store and `.env`: see [Without the script](/docs/operator/backup/#without-the-script).
+2. Get the release's Compose file, compare it with yours, then adopt it:
+
+   ```sh
+   curl -fsSL -o new.yml https://raw.githubusercontent.com/quizdock/quizdock/v0.24.0/docker-compose.prod.yml
+   diff docker-compose.prod.yml new.yml
+   mv new.yml docker-compose.prod.yml
+   ```
+
+   Carry over what you had changed in yours. The full setup's files are listed in [Air-gapped installation](/docs/operator/air-gapped/).
+3. Set `QUIZDOCK_TAG=0.24.0` in `.env`.
+4. Get the images and start again. The `migrate` service applies the migrations before the application starts:
+
+   ```sh
+   docker compose -f docker-compose.prod.yml pull
+   docker compose -f docker-compose.prod.yml up -d
+   ```
+
+5. Check:
+
+   ```sh
+   docker compose -f docker-compose.prod.yml logs migrate
+   docker compose -f docker-compose.prod.yml exec quizdock /nodejs/bin/node dist/cli.js doctor
+   ```
+
+**To go back**, put the older `QUIZDOCK_TAG` in `.env`, then empty the database and load the backup. **Everything done since is lost.**
+
+```sh
+docker compose -f docker-compose.prod.yml stop quizdock
+docker compose -f docker-compose.prod.yml exec -T postgres sh -c 'psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public; ALTER SCHEMA public OWNER TO pg_database_owner; GRANT USAGE ON SCHEMA public TO PUBLIC;"'
+docker compose -f docker-compose.prod.yml exec -T postgres sh -c 'psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database.sql
+docker compose -f docker-compose.prod.yml up -d
+```
+
+The media and the store are still on their volumes, unless files were deleted since.
+
+The script also works in a folder set up by hand: [download it](/docs/operator/install/#with-the-quizdock-script) there, without running `init`, and `./quizdock upgrade 0.24.0` does all of this. For the full setup, first set `QUIZDOCK_MODE=full` in `.env`, and `QUIZDOCK_IAM=authentik` with Authentik.
+
+### A single docker run
+
+Everything is in the volume mounted at `/data`: the database, the media and the store. A new container on the same volume finds it all. On the machine that runs Docker, with the container and the volume both named `quizdock`, as in [Install](/docs/operator/install/#with-docker-run-standalone):
+
+1. See how the container was started: its volume, its port and its variables must be given again. The variables may include secrets.
+
+   ```sh
+   docker inspect -f '{{range .Mounts}}{{if .Name}}{{.Name}}{{else}}{{.Source}}{{end}}:{{.Destination}}{{end}}' quizdock
+   docker port quizdock
+   docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' quizdock
+   ```
+
+2. Get the new image, stop the container and copy its volume. The copy is the backup:
+
+   ```sh
+   docker pull fchaussin/quizdock:standalone-0.24.0
+   docker stop quizdock
+   docker run --rm --user 0 -v quizdock:/from:ro -v quizdock-before:/to \
+     --entrypoint cp fchaussin/quizdock:standalone-0.24.0 -a /from/. /to/
+   ```
+
+   Use a new volume name for each copy.
+3. Remove the container, not the volume, and start the new one with the **same options** as the first time (`-p`, `-v`, `-e` or `--env-file`):
+
+   ```sh
+   docker rm quizdock
+   docker run -d --name quizdock --restart unless-stopped \
+     -p 18080:3000 -v quizdock:/data fchaussin/quizdock:standalone-0.24.0
+   ```
+
+4. Check. The migrations are in the log, at the start:
+
+   ```sh
+   docker logs quizdock
+   docker exec quizdock qd doctor
+   ```
+
+**Started without `-v`?** The data is in a volume Docker named itself, a long identifier shown by the first command. Use that identifier in place of `quizdock` before `:/data` and `:/from`, and never `docker rm -v`, which deletes it. A container started with `--rm` loses that volume when it stops: do not stop it before you have [exported the quizzes](/docs/host/import-a-quiz/#move-a-quiz-with-a-bundle).
+
+**To go back**, start the older image on the copy. **Everything done since is lost.**
+
+```sh
+docker rm -f quizdock
+docker run -d --name quizdock --restart unless-stopped \
+  -p 18080:3000 -v quizdock-before:/data fchaussin/quizdock:standalone-0.23.0
+```
+
+### Portainer
+
+These steps follow [Portainer's documentation](https://docs.portainer.io/user/docker/containers/edit); they were not tried on a Portainer of ours. Portainer does not back QuizDock up: do that in a shell on the server first.
+
+**A container** of the all-in-one image:
+
+1. In a shell on the server, stop it and copy its volume, as in [A single docker run](#a-single-docker-run), step 2.
+2. In **Containers**, select it, then **Duplicate/Edit**.
+3. Change the image's tag to `standalone-0.24.0`. If you keep `standalone`, turn on **Always pull the image**, or the copy already on the server may be used.
+4. In the advanced settings, check that **Volumes** still maps `/data` to the same volume, and that the variables are there.
+5. **Deploy the container**, then **Replace**.
+
+**A stack** made from `docker-compose.prod.yml`:
+
+1. In a shell on the server, back up. **Containers** shows the names of the stack's two containers, PostgreSQL and the application:
+
+   ```sh
+   docker exec <postgres-container> sh -c 'pg_dump -U "$POSTGRES_USER" --clean --if-exists "$POSTGRES_DB"' > database.sql
+   docker cp <quizdock-container>:/data/media ./media
+   docker cp <quizdock-container>:/data/store ./store
+   ```
+
+   Keep a copy of the stack's variables too.
+2. In **Stacks**, select the stack, then **Editor**. Bring in what the release changed in [`docker-compose.prod.yml`](https://github.com/quizdock/quizdock/blob/main/docker-compose.prod.yml).
+3. Under **Environment variables**, set `QUIZDOCK_TAG` to `0.24.0`. An exact release makes sure the new image is fetched.
+4. **Update the stack**. A stack deployed from Git is edited in its repository, then **Pull and redeploy**.
+
+Check: the container's log shows the migrations (in a stack, the `migrate` service's), and **Administration → Health** the version running.
+
+**To go back**, a container takes its older tag and the volume's copy at `/data`. A stack needs its database emptied and loaded again, as [with Compose](#docker-compose-without-the-script), with `docker exec -i <postgres-container>` in place of `docker compose … exec -T postgres`.
+
+### Render
+
+:::caution
+The **Deploy to Render** button makes a free service, which **keeps no data**: the accounts, quizzes and results are lost each time it sleeps, restarts or is deployed, upgrade included. There is nothing to back up on the server. [Export each quiz](/docs/host/import-a-quiz/#move-a-quiz-with-a-bundle) you want to keep, and import it again afterwards.
+:::
+
+Render does not deploy a new image by itself. These steps follow [Render's documentation](https://render.com/docs/deploying-an-image):
+
+1. In the Render Dashboard, open the service.
+2. **Manual Deploy → Deploy latest reference**. The button's service follows the `standalone` tag: this gets the latest release. The variables stay in the service's **Environment**.
+3. When the deploy is live, **Administration → Health** shows the version running.
+
+**To go back**, set the image to `docker.io/fchaussin/quizdock:standalone-0.23.0` in the service's **Settings**, under **Image**, and deploy again. It starts empty, as after any deploy.
+
+**With a persistent disk**, on a paid service, what is under the disk's mount path is kept: for QuizDock, `/data`. We have not tried QuizDock on such a disk. Before an upgrade, dump the database rather than count on the disk's snapshots: Render [advises against restoring them](https://render.com/docs/disks#restoring-a-custom-database) for a database.
+
 ## Go back to an earlier release
 
-An older release tolerates the tables and columns a newer one added, but it ignores them: what was done since the upgrade lives partly there, and some migrations convert data, not just the schema. So going back means putting the data back as it was before the upgrade: **everything done since is lost**. `./quizdock rollback` does it through a restore point. Without one, [restore the backup by hand](#without-a-restore-point).
+An older release tolerates the tables and columns a newer one added, but it ignores them: what was done since the upgrade lives partly there, and some migrations convert data, not just the schema. So going back means putting the data back as it was before the upgrade: **everything done since is lost**. This section is for the `quizdock` script; each [other way](#installed-another-way) has its own steps. `./quizdock rollback` does it through a restore point. Without one, [restore the backup by hand](#without-a-restore-point).
 
 ### Keep restore points
 
@@ -115,21 +265,6 @@ Restore the backup `upgrade` took, **database and media together**. In Compose a
 3. `./quizdock doctor`
 
 `restore` does not empty the database first, as `rollback` does: the tables a newer release added stay, and they can keep some older tables from being replaced. Prefer a restore point. See [Restore an instance](/docs/operator/restore/).
-
-## Upgrade by hand (Compose)
-
-On the server, in the instance's folder:
-
-```sh
-./quizdock backup
-# set QUIZDOCK_TAG=0.24.0 in .env, then:
-docker compose -f docker-compose.prod.yml pull
-docker compose -f docker-compose.prod.yml up -d
-docker compose -f docker-compose.prod.yml logs migrate
-./quizdock doctor
-```
-
-On a server without Internet access: see [Air-gapped installation](/docs/operator/air-gapped/#upgrade-offline).
 
 ## Give QuizDock its own database role
 

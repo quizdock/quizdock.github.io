@@ -70,13 +70,13 @@ An operation that destroys something (deleting a quiz, a file or a restore point
 
 ## The update notice
 
-When a newer stable release of QuizDock is out, a notice appears above every page of the administration: "QuizDock X is available." It gives the version running, the new release's date, the release's short announcement when its notes open with one, **What's new** and **Before upgrading** (from the release notes), and the command to run on the server, in the instance's folder:
+When a newer stable release of QuizDock is out, a notice appears above every page of the administration: "QuizDock X is available." It gives the version running, the new release's date, the release's short announcement when its notes open with one, **What's new** and **Before upgrading** (from the release notes), and the `quizdock` script's command, to run on the server, in the instance's folder:
 
 ```sh
 ./quizdock upgrade <version>
 ```
 
-The web installs nothing: the upgrade is the operator's job ([Upgrade](/docs/operator/upgrade/)). **Hide until the next version** hides the notice in this browser only.
+**Installed another way?** opens the steps [without the script](/docs/operator/upgrade/#installed-another-way): Compose, `docker run`, Portainer, Render. The web installs nothing: the upgrade is the operator's job. **Hide until the next version** hides the notice in this browser only.
 
 The notice depends on `UPDATE_CHECK`, on by default. The server then asks GitHub (`api.github.com`) for the latest release at most once a day, and again an hour later when GitHub did not answer. GitHub sees the server's IP address and the version running; nothing else is sent. The "No" answer to the Internet question of the [quick setup](/docs/admin/presets/) turns the check off. The same check shows on the [Health](/docs/admin/health/#version) page.
 
