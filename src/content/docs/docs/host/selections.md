@@ -11,7 +11,7 @@ A selection is a named list of quizzes, in order, to present into a lobby in one
 
 **Quizzes** has a **Selections** tab, next to **My quizzes**, **Store** and **Themes**. It lists your selections and those other hosts share with you, as cards or a list. **Search the selections**, **Owner** and **Sort by** narrow and order it. **Owner** shows once another host shares one with you: it stands on **Me** at first; choose **Everyone** or a host's name to see theirs.
 
-Each selection shows its first quizzes, its number of quizzes ("3 quizzes · 2 playable" when some cannot be played), and its owner when it is another host's. A selection you share carries **Shared**. Its main action is **Present**. On yours, **⋮** holds **Delete**: its quizzes and the results of its launches stay. The icon at the left of **Present** opens yours (**Edit**), or, on another host's, makes your own from it (**Create a selection from this**).
+Each selection shows its first quizzes, its number of quizzes ("3 quizzes · 2 playable" when some cannot be played), and its owner when it is another host's. A selection you share carries **Shared**. Its main action is **Present**. On yours, **⋮** holds **Play alone** and **Delete**: its quizzes and the results of its launches stay. The icon at the left of **Present** opens yours (**Edit**), or, on another host's, makes your own from it (**Create a selection from this**).
 
 ## Make a selection
 
@@ -77,3 +77,14 @@ No, each quiz once. To play a quiz again in the lobby, pick it with **Change qui
 ### Does a selection set the lobby's choices?
 
 No. **Record all answers**, **Personalised tracking**, participant access, the language of the screens and the audio stay the lobby's, chosen at each launch. A selection only holds what depends on its quizzes: their order, their pace and **Autostart**.
+
+## Play a selection alone
+
+A selection can be played alone, one quiz after the other, on one device.
+
+- **To try it yourself**, open its menu (⋮) in the list and choose **Play alone**.
+- **To offer it to visitors**, open the selection, then **Sharing**, and tick **Solo mode (home page)**. Its card then shows on the home page, under **Play alone**.
+
+The player sees the quizzes, types a nickname once and chooses **Play**. After each quiz they get their score, and **Next quiz** when they are ready. At the end comes the total, with the score of each quiz. Nothing is kept.
+
+Offering a selection lets anyone play your ready quizzes inside it, even those you do not offer by themselves: the setting says how many. Another host's quiz is left out unless they offer it themselves.
