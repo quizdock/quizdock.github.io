@@ -1,11 +1,11 @@
 ---
 title: The store
-description: Take a QuizDock quiz from the store, and publish your own from one window, to the other hosts of your instance, the home page, the local store or the community store.
+description: Take a quiz or a selection from the QuizDock store, and publish your own from one window, to the other hosts of your instance, the home page, the local store or the community store.
 sidebar:
   order: 8
 ---
 
-You do not have to start from a blank quiz. The **Store** tab of **Quizzes** lists the quizzes the hosts of your instance published, and, when your instance reads it, the community store's, published by other authors. This page covers taking a quiz from it, presenting a quiz another host shares, and publishing your own.
+You do not have to start from a blank quiz. The **Store** tab of **Quizzes** lists the quizzes the hosts of your instance published, and, when your instance reads it, the community store's, published by other authors. It lists selections too: quizzes lined up in order. This page covers taking a quiz or a selection from it, presenting a quiz another host shares, and publishing your own quizzes. To publish a selection, see [Selections](/docs/host/selections/#publish-a-selection).
 
 ## Four places, one window
 
@@ -44,6 +44,11 @@ Each quiz shows once. A sample quiz QuizDock ships is also published in the comm
 
 Search by title, tag, category or author, and filter by **Language**, **Category**, **Difficulty**, **Audience** and **Origin** (**Built-in**, **Local**, **Official**, **Community**): each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone they are behind **Filters**. You can also sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
 
+<img class="dark:sl-hidden" src="/screenshots/templates.png" alt="The store: its filters, two selections and a quiz" width="1456" height="860" loading="lazy" />
+<img class="light:sl-hidden" src="/screenshots/templates.dark.png" alt="The store: its filters, two selections and a quiz" width="1456" height="860" loading="lazy" />
+
+Selections are listed among the quizzes, marked **Selection**. **All**, **Quizzes** and **Selections** choose what shows. The search and the filters find a selection by its quizzes too.
+
 Open a quiz to preview its questions and slides, with its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
 
 ## Install a quiz
@@ -73,6 +78,23 @@ When the store holds a new version of a quiz you installed, its card says **New 
 
 Nothing is updated without your click. Copies installed with an earlier release of QuizDock are not recognised: install the quiz again.
 
+## Install a selection
+
+A selection's card shows its picture, or its first quizzes fanned out, and how many quizzes it holds. Its page lists them in order, and says what becomes of each: **In your quizzes**, **To install**, or **Not found, left out** when your instance does not read the store that has it.
+
+<img class="dark:sl-hidden" src="/screenshots/store-selection.png" alt="A selection in the store: its picture, how many quizzes there are to install, and its quizzes in order" width="1456" height="860" loading="lazy" />
+<img class="light:sl-hidden" src="/screenshots/store-selection.dark.png" alt="A selection in the store: its picture, how many quizzes there are to install, and its quizzes in order" width="1456" height="860" loading="lazy" />
+
+Choose **Install**: the quizzes you lack are installed one after the other, then the selection joins **Selections**. A quiz you already have is used as it is, changed or not: a quiz is installed once, however many selections hold it. When one cannot be installed, the selection goes without it, and choosing **Update** later tries it again.
+
+### Update a selection
+
+When its author changes a selection, or when one of its quizzes has a new version, its button becomes **Update**. Its page says first what changes: "1 quiz added, 1 new version, 1 quiz removed".
+
+- A quiz you left as it was takes its new version, in your other selections too. A quiz you changed stays as it is.
+- A quiz its author took out leaves the selection, and stays in **My quizzes**.
+- **You changed the selection itself:** the new version does not take its place. Choose **Install beside** to get it as another selection.
+
 ## Publish a quiz
 
 1. Mark the quiz ready (**Mark as ready**).
@@ -83,7 +105,7 @@ The window closes at once and the quiz's page says how each place went: **Publis
 
 The first time a quiz goes to a store, QuizDock checks that its text looks like its language, on your device. It names the language it reads, with a button to switch to it, or asks you to make sure.
 
-**To withdraw a quiz**, choose **Publish** again and switch the place off. In the store, its author or an administrator can also open it, then its menu (⋮) and **Withdraw**. The copies already taken are not touched.
+**To withdraw a quiz**, choose **Publish** again and switch the place off. In the store, its author or an administrator can also open it, then its menu (⋮) and **Withdraw**; a selection has **Withdraw** on its page. The copies already taken are not touched.
 
 **When you change a quiz** after publishing it on a store, its page says so, with **Update**. Nothing is sent by itself: until then the store keeps the version you published. What other hosts do with their copies never changes yours.
 

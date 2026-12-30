@@ -1,17 +1,17 @@
 ---
 title: Selections
-description: Line up QuizDock quizzes in a selection, each with its pace, present it into a lobby in one go, save a lobby as a selection, compare its launches and share it with the other hosts.
+description: Line up QuizDock quizzes in a selection, each with its pace, present it into a lobby in one go, save a lobby as a selection, compare its launches, share it with the other hosts and publish it in the store.
 sidebar:
   order: 10
 ---
 
-A selection is a named list of quizzes, in order, to present into a lobby in one go: after each quiz, the lobby picks the next one. This page covers making a selection, presenting it, saving a lobby as one, and sharing it.
+A selection is a named list of quizzes, in order, to present into a lobby in one go: after each quiz, the lobby picks the next one. This page covers making a selection, presenting it, saving a lobby as one, sharing it, and publishing it in the store.
 
 ## The selections
 
 **Quizzes** has a **Selections** tab, next to **My quizzes**, **Store** and **Themes**. It lists your selections and those other hosts share with you, as cards or a list. **Search the selections**, **Owner** and **Sort by** narrow and order it. **Owner** shows once another host shares one with you: it stands on **Me** at first; choose **Everyone** or a host's name to see theirs.
 
-Each selection shows its first quizzes, its number of quizzes ("3 quizzes · 2 playable" when some cannot be played), and its owner when it is another host's. A selection you share carries **Shared**. Its main action is **Present**. On yours, **⋮** holds **Play alone** and **Delete**: its quizzes and the results of its launches stay. The icon at the left of **Present** opens yours (**Edit**), or, on another host's, makes your own from it (**Create a selection from this**).
+Each selection shows its picture, or its first quizzes fanned out, its number of quizzes ("3 quizzes · 2 playable" when some cannot be played), and its owner when it is another host's. A selection you share carries **Shared**. Its main action is **Present**. On yours, **⋮** holds **Play alone**, **Publish** and **Delete**: its quizzes and the results of its launches stay. The icon at the left of **Present** opens yours (**Edit**), or, on another host's, makes your own from it (**Create a selection from this**).
 
 ## Make a selection
 
@@ -31,6 +31,10 @@ Under **Quizzes, in order**, each line shows the quiz's first step as a small pi
 To reorder, drag a line by its handle, or select it and use the arrows. A line's **⋮** offers **Open the quiz**, **Preview**, the moves, and **Remove from the selection**.
 
 A quiz that cannot be played stays in the list, greyed, with why: "draft: cannot be played", "archived: cannot be played" or "no question: cannot be played". A deleted quiz leaves the list.
+
+### Its picture
+
+A selection is shown by the pictures of its first quizzes. To give it one of its own, open **Picture**, beside its description, then **Choose a picture**. It shows wherever the selection does: in your list, on the home page and in the store. **Remove media** brings the quizzes' pictures back.
 
 ## Present a selection
 
@@ -63,6 +67,42 @@ Under **Sharing**, tick **Share with the other hosts**. They see it among their 
 - **Create a selection from this**: their own selection, on the same quizzes. It copies none of them, and nothing links the two afterwards.
 
 Sharing a selection does not share its quizzes: you share each one in its own settings. **Sharing** says how many of its quizzes are not shared: the other hosts do not see them. A selection none of whose quizzes they may read does not show to them at all.
+
+## Publish a selection
+
+**Publish**, in the selection's **More** menu or in its **⋮** in the list, asks where people can find it, as for a quiz. Each place has its switch, and nothing is sent before **Done**.
+
+| | Who finds it | What they get |
+|---|---|---|
+| **Other hosts here** | The other hosts of your instance, among their selections | The selection itself, read-only. The same setting as under **Sharing**. |
+| **Solo mode (home page)** | Any visitor of the home page | Its quizzes to play alone, one after the other. The same setting as under **Sharing**. |
+| **Local store** | Every host of your instance, in **Store** | A copy of the selection, with its quizzes. |
+| **Community store** | The hosts of every instance that reads it | The same, once you have added the file to your collection. |
+
+<img class="dark:sl-hidden" src="/screenshots/publish-selection.png" alt="The Publish window of a selection: a switch for each place, then its quizzes, each ready or with what it still needs" width="1456" height="860" loading="lazy" />
+<img class="light:sl-hidden" src="/screenshots/publish-selection.dark.png" alt="The Publish window of a selection: a switch for each place, then its quizzes, each ready or with what it still needs" width="1456" height="860" loading="lazy" />
+
+A selection published in a store says where its quizzes are: it holds no copy of them. So each quiz has to be in a store too, and once you switch one on, the window lists them with what is left to do:
+
+| The quiz | What happens |
+|---|---|
+| From the store, as you installed it | **Ready**: the selection names the store's quiz. |
+| Yours, not in the local store yet | It is published there along with the selection. **Complete** asks for what a store needs, such as the category. |
+| Yours, for the community store | It needs a file of its own: **Publish**, on its line, makes it. |
+| From the store, then changed by you | You choose: the store's version, or yours, published as a quiz of your own. |
+| Another host's | Theirs to publish. Take it out of the selection, or ask them. |
+
+**In the local store**, everything is done when you choose **Done**. If one quiz cannot be published, nothing is.
+
+**In the community store**, **Done** downloads the selection's file and opens a guide: unzip it, and drop the folder in the **selections** folder of your collection. Your own quizzes must be in its **quizzes** folder. See [Publish to the community store](/docs/host/templates-and-community/#publish-to-the-community-store).
+
+**When you change the selection** afterwards, the window says it has changed since it was published: **Done** publishes it again. Its hosts are offered the update; nothing changes on their side without their click.
+
+**To withdraw it**, switch the place off. Its quizzes stay in the store, and the copies already taken are not touched.
+
+## Install a selection from the store
+
+The store lists selections beside the quizzes, marked **Selection**. See [Install a selection](/docs/host/templates-and-community/#install-a-selection).
 
 ## Questions
 

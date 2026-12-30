@@ -24,7 +24,7 @@ const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template
 
 <Page
   title="Community store"
-  description="Quizzes shared by QuizDock authors under an open licence: browse them from your instance, take a copy, publish your own."
+  description="Quizzes and selections shared by QuizDock authors under an open licence: browse them from your instance, take a copy, publish your own."
 >
   <section class="page-hero">
     <h1>Build your own. Join ours. Keep it alive.</h1>
@@ -170,9 +170,13 @@ QUIZ_STORE_PRIVATE_HOSTS=gitea.lan</code></pre>
           your collection's <code>quizzes</code> folder.
         </li>
         <li>
+          A selection, quizzes lined up in order, is published the same way: its folder goes into the collection's
+          <code>selections</code> folder, and your own quizzes beside it, into <code>quizzes</code>.
+        </li>
+        <li>
           Once it is published,
           <a href={REGISTER} target="_blank" rel="noopener">register your collection</a>, once: a maintainer reviews
-          it, then its quizzes reach every instance that reads the store.
+          it, then its quizzes and selections reach every instance that reads the store.
         </li>
       </ol>
       <p>The full guide: <a href={GUIDE} target="_blank" rel="noopener">publish your quizzes and themes</a>.</p>
