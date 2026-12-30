@@ -44,7 +44,7 @@ The **Version** card compares the version running with the latest stable release
 | The card says | Meaning |
 |---|---|
 | "The latest stable release" | Up to date. |
-| "0.24.0 available since …" | A newer release is out. The [update notice](/docs/admin/overview/#the-update-notice) gives the command to install it; **See the update** opens the same details here. |
+| "0.25.0 available since …" | A newer release is out. The [update notice](/docs/admin/overview/#the-update-notice) gives the command to install it; **See the update** opens the same details here. |
 | "Update check off (UPDATE_CHECK)" | The check is turned off, for example by the offline answer of the [quick setup](/docs/admin/presets/). |
 | "GitHub did not answer: the latest version is unknown" | The server could not reach GitHub. It tries again an hour later. |
 | "A development build: not compared" | A build without a release version, made from the source code. |

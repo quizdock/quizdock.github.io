@@ -32,6 +32,10 @@ To reorder, drag a line by its handle, or select it and use the arrows. A line's
 
 A quiz that cannot be played stays in the list, greyed, with why: "draft: cannot be played", "archived: cannot be played" or "no question: cannot be played". A deleted quiz leaves the list.
 
+### Its language
+
+A selection is in the language of its quizzes, **Multilingual** when they have several. To say another, open **Language**, beside its description. The store finds a selection by it, and by the languages of its quizzes.
+
 ### Its picture
 
 A selection is shown by the pictures of its first quizzes. To give it one of its own, open **Picture**, beside its description, then **Choose a picture**. It shows wherever the selection does: in your list, on the home page and in the store. **Remove media** brings the quizzes' pictures back.

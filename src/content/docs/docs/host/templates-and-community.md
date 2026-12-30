@@ -49,7 +49,7 @@ Search by title, tag, category or author, and filter by **Language**, **Category
 
 Selections are listed among the quizzes, marked **Selection**. **All**, **Quizzes** and **Selections** choose what shows. The search and the filters find a selection by its quizzes too.
 
-Open a quiz to preview its questions and slides, with its author and its licence; a community quiz also shows its **Source** and **Report a problem**.
+Open a quiz to preview its questions and slides, with its author and its licence; a community quiz also has **Download**, which gives its file, **Source**, its folder in its author's collection, and **Report a problem**.
 
 ## Install a quiz
 

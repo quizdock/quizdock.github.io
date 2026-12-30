@@ -116,6 +116,7 @@ To remove a player, choose the bin on their row (**Remove {nickname}**), then **
 
 A lobby can play several quizzes in a row. The participants stay in it, and nobody types the PIN again. To prepare the list beforehand, make a [selection](/docs/host/selections/): the lobby then picks each next quiz on its own.
 
+- The podium has the quiz's standings beside it, on the console and the projection; the lobby's from the second quiz.
 - At the podium, **Back to the lobby** takes everyone back to the lobby. **Archive this quiz's results** is ticked by default.
 - During a quiz, **Stop** → **Stop the quiz…** stops it here and takes everyone back to the lobby. **Keep what was played so far** is ticked by default: the quiz is archived as interrupted and counted in the lobby's standings.
 - In the lobby, before the quiz starts, **Change**, at the top of the **Quiz** column, replaces the quiz picked.
