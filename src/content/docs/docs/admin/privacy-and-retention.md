@@ -2,7 +2,7 @@
 title: Privacy and retention
 description: What a QuizDock instance stores about hosts and participants, the choices a host makes at launch, how long data is kept, how to purge it, and what QuizDock cannot delete yet.
 sidebar:
-  order: 11
+  order: 12
 ---
 
 This page lists what a QuizDock instance keeps, for how long, and what an administrator can delete. It describes the software; it is not legal advice.
@@ -118,7 +118,7 @@ An archived session cannot be deleted on its own before that: it goes when its q
 
 A QuizDock server makes these requests, and no other:
 
-1. **The update check** (`UPDATE_CHECK`, on by default): GitHub, at most once a day, and the notes of the release running, once a week. GitHub sees the server's IP address and the version running; nothing else is sent. See [Health](/docs/admin/health/#version).
+1. **The update check** (`UPDATE_CHECK`, on by default): GitHub, for the releases and their notes, at most once a day, and once more after an upgrade. GitHub sees the server's IP address and the version running; nothing else is sent. See [Versions](/docs/admin/versions/#the-version-installed).
 2. **The community stores** (`QUIZ_STORE_URL`, empty by default): the stores listed there, the download hosts `QUIZ_STORE_HOSTS` adds, and the hosts of your own store on your network that `QUIZ_STORE_PRIVATE_HOSTS` names (set in `.env` only). The services see the server's IP address; no identity, content or results are sent. When a host likes a quiz, its store's counter receives the quiz's identifier and a random number; which host liked what stays in your database (`store_like`), and goes with their account.
 3. **The identity provider**, in OIDC mode, which may be on your own network.
 4. **The demo's audience counter**, only on a public demo (`DEMO_MODE=true`) with `DEMO_STATS_URL` and `DEMO_STATS_TOKEN` set: page views, starts and time on page, each visitor as a hash salted for the day, and a country. No cookie; the IP address and the browser never leave the server.

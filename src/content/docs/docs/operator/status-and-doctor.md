@@ -31,7 +31,7 @@ Play a quiz alone, at your own pace, on one device: …
 
 The line before the last is the release's short announcement, when its notes open with one.
 
-With `UPDATE_CHECK=false`, the last lines say `Update check off (UPDATE_CHECK=false).` When GitHub does not answer, they say the latest version is unknown. The same information is on **Administration → Health**. See [Upgrade](/docs/operator/upgrade/).
+With `UPDATE_CHECK=false`, the last lines say `Update check off (UPDATE_CHECK=false).` When GitHub does not answer, they say the latest version is unknown. The same information is on **Administration → Versions**. See [Upgrade](/docs/operator/upgrade/).
 
 ## The /health endpoint
 

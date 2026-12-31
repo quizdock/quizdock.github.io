@@ -2,7 +2,7 @@
 title: Troubleshooting the administration
 description: "Problems in the QuizDock administration, from what you see to what to do: reaching it, changing a setting, the setup wizard, accounts, media."
 sidebar:
-  order: 12
+  order: 13
 ---
 
 Each entry gives what you see, why, and what to do. Many fixes are in the instance's `.env` file, followed by a restart: that is done on the server, by whoever runs the instance ([Configuration](/docs/operator/configuration/)). For the server itself (start-up, database, sign-in with the identity provider), see the [operator troubleshooting](/docs/operator/troubleshooting/).
@@ -171,17 +171,17 @@ The top of **Administration → Settings** says why the page is read-only, and e
 
 **Fix.** None for a game that was not archived. See [Statistics](/docs/admin/statistics/).
 
-### No update notice, although a new release is out
+### No update shown, although a new release is out
 
-**Cause.** `UPDATE_CHECK` is off; or GitHub did not answer (the server tries again an hour later); or the notice was hidden in this browser ("Hide until the next version"); or the instance runs a development build.
+**Cause.** `UPDATE_CHECK` is off; or GitHub did not answer (the server tries again an hour later); or the instance runs a development build.
 
-**Fix.** The **Version** card on [Health](/docs/admin/health/#version) says which. The server asks GitHub at most once a day: a release published an hour ago may not show yet.
+**Fix.** The **Installed** card of [Versions](/docs/admin/versions/#the-version-installed) says which. The server asks GitHub at most once a day: a release published an hour ago may not show yet.
 
 ### The restore points cannot be downloaded, deleted or uploaded
 
 **Cause.** `ADMIN_WEB_SCOPE` is `read`, the default, or the administration token was not given in local mode.
 
-**Fix.** In `.env`: `ADMIN_WEB_SCOPE=write`, then restart; in local mode, give the token. No **Restore points** card at all: `QUIZDOCK_RESTORE_POINTS` is `0`, or the instance runs the standalone image. See [Health](/docs/admin/health/#restore-points).
+**Fix.** In `.env`: `ADMIN_WEB_SCOPE=write`, then restart; in local mode, give the token. No **Restore points** card at all: `QUIZDOCK_RESTORE_POINTS` is `0`, or the instance runs the standalone image. See [Versions](/docs/admin/versions/#restore-points).
 
 ### The phone test never reaches the instance
 

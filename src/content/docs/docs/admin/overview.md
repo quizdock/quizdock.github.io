@@ -66,25 +66,19 @@ An operation that destroys something (deleting a quiz, a file or a restore point
 - [Statistics](/docs/admin/statistics/): what is played right now, the instance at a glance, the last twelve months.
 - [Quizzes](/docs/admin/quizzes/): every quiz of the instance.
 - [Media](/docs/admin/media/): the instance's media.
-- [Accounts](/docs/admin/accounts-and-roles/), [Settings](/docs/admin/settings/), [Branding](/docs/admin/branding/#branding), [Interface](/docs/admin/branding/#interface), [Health](/docs/admin/health/), [Audit](/docs/admin/audit/): the instance.
+- [Accounts](/docs/admin/accounts-and-roles/), [Settings](/docs/admin/settings/), [Branding](/docs/admin/branding/#branding), [Interface](/docs/admin/branding/#interface), [Health](/docs/admin/health/), [Versions](/docs/admin/versions/), [Audit](/docs/admin/audit/): the instance.
 
 ## The update notice
 
-When a newer stable release of QuizDock is out, a notice appears above every page of the administration: "QuizDock X is available." It gives the version running, the new release's date, the release's short announcement when its notes open with one, **What's new** and **Before upgrading** (from the release notes), and the `quizdock` script's command, to run on the server, in the instance's folder:
+When a newer stable release of QuizDock is out, a dot shows on the **Versions** tab: [Versions](/docs/admin/versions/) gives the command to install it, what to read before, and the notes of every release. A notice above every page of the administration is kept for releases that carry a security fix.
 
-```sh
-./quizdock upgrade <version>
-```
+Both depend on `UPDATE_CHECK`, on by default: see [what is asked of GitHub](/docs/admin/versions/#the-version-installed). The "No" answer to the Internet question of the [quick setup](/docs/admin/presets/) turns the check off.
 
-**Installed another way?** opens the steps [without the script](/docs/operator/upgrade/#installed-another-way): Compose, `docker run`, Portainer, Render. The web installs nothing: the upgrade is the operator's job. **Hide until the next version** hides the notice in this browser only.
-
-The notice depends on `UPDATE_CHECK`, on by default. The server then asks GitHub (`api.github.com`) for the latest release at most once a day, and again an hour later when GitHub did not answer. GitHub sees the server's IP address and the version running; nothing else is sent. The "No" answer to the Internet question of the [quick setup](/docs/admin/presets/) turns the check off. The same check shows on the [Health](/docs/admin/health/#version) page.
-
-Once the instance runs a new release, a **What’s new in X** card shows that release's highlights, from its notes on GitHub, above the administration and on the hosts' dashboard. It shows to accounts older than the release, until each one closes it.
+Once the instance runs a new release, a **What’s new in X** card shows that release's highlights, from its notes on GitHub, above the hosts' quizzes. It shows to accounts older than the release, until each one closes it.
 
 ## The command line
 
-Every operation of the web administration is also a `qd` operation, run in the container. The exceptions are web only: the media library's lists, and what takes a file from the browser, a global media added or a [restore point](/docs/admin/health/#restore-points) uploaded. The command line is never limited by `ADMIN_WEB_SCOPE`, `ADMIN_LOCK` or `ADMIN_TOKEN`: a shell in the container already holds every right. Every change made this way is kept in the [audit](/docs/admin/audit/) too, marked "Command line".
+Every operation of the web administration is also a `qd` operation, run in the container. The exceptions are web only: the media library's lists, and what takes a file from the browser, a global media added or a [restore point](/docs/admin/versions/#restore-points) uploaded. The command line is never limited by `ADMIN_WEB_SCOPE`, `ADMIN_LOCK` or `ADMIN_TOKEN`: a shell in the container already holds every right. Every change made this way is kept in the [audit](/docs/admin/audit/) too, marked "Command line".
 
 On the server, in the instance's folder:
 
