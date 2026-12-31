@@ -23,10 +23,10 @@ It prints:
 
 ```text
 ==> health: ok (http://localhost:18080)
-QuizDock 0.24.0
-Latest stable: 0.25.0
+QuizDock 0.25.0
+Latest stable: 0.26.0
 Play a quiz alone, at your own pace, on one device: …
-  ! Update available: ./quizdock upgrade 0.25.0
+  ! Update available: ./quizdock upgrade 0.26.0
 ```
 
 The line before the last is the release's short announcement, when its notes open with one.
@@ -38,7 +38,7 @@ With `UPDATE_CHECK=false`, the last lines say `Update check off (UPDATE_CHECK=fa
 `GET /health` is public and answers JSON:
 
 ```json
-{ "status": "ok", "service": "quiz-dock-backend", "version": "0.25.0", "contracts": "…", "authMode": "none" }
+{ "status": "ok", "service": "quiz-dock-backend", "version": "0.26.0", "contracts": "…", "authMode": "none" }
 ```
 
 - It says the application process answers, which version it runs and in which mode. It does not check PostgreSQL or Redis.

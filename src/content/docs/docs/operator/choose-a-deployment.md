@@ -36,7 +36,7 @@ The first two run in **local mode** (`AUTH_MODE=none`), the last two in **OIDC m
 
 | Tag | What it is |
 |---|---|
-| `X.Y.Z` (for example `0.25.0`) | One release of the application image. Pin this in production. |
+| `X.Y.Z` (for example `0.26.0`) | One release of the application image. Pin this in production. |
 | `X.Y` | The latest patch of that minor release. |
 | `latest` | The latest release. |
 | `standalone` | The latest release of the all-in-one image. |
