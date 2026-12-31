@@ -37,7 +37,7 @@ Below, **Outside the application** lists the variables read by Docker Compose, t
 |---|---|---|
 | **C1** | "Critical: start-up, data or security." Database, Redis, `AUTH_MODE`, the OIDC client, ports, folders, the `ADMIN_*` variables. | Never. Set in `.env`, then the instance restarted. |
 | **C2** | "High: who may enter, how much may be stored." Open access, the community stores, the media and import limits. | With `ADMIN_WEB_SCOPE=write`. Each change confirmed. |
-| **C3** | "Normal: how the instance behaves." Invitation addresses, what the home page lists, game timings. | With `ADMIN_WEB_SCOPE=write`. |
+| **C3** | "Normal: how QuizDock behaves." Invitation addresses, what the home page lists, game timings. | With `ADMIN_WEB_SCOPE=write`. |
 | **C4** | "Cosmetic: look and wording." Name, language, logo, feedback links, transitions, the update check. | With `ADMIN_WEB_SCOPE=write`. |
 
 A few other variables are internal and also stay in `.env`, as does `SETUP_WIZARD` (C2), read before anyone administers the instance. A variable named in `ADMIN_LOCK` is never changed from the web either, whatever its level. In local mode, a change also needs the [administration token](/docs/admin/overview/#who-may-do-what).
@@ -56,7 +56,7 @@ The settings an administrator may change from the web:
 |---|---|
 | **Live** | "On its next use: a game in progress follows it." |
 | **Next lobby** | "In the lobbies opened after the change; a lobby in progress keeps its own." |
-| **At restart** | "Read once at start: the instance must restart." |
+| **At restart** | "Read once at start: QuizDock must restart." |
 
 Every setting the web may change applies live, except `LOBBY_LISTING` and `LIVE_MOTION`, which apply to the next lobby. The settings that apply at restart are the ones set in `.env` only.
 
@@ -81,7 +81,7 @@ A value changed here wins over `.env`. The values changed here are kept in the d
 | Button | What it does |
 |---|---|
 | **Back to .env** | On a row changed here: takes the change back. The `.env` value, or the default, applies again. |
-| **Export as .env** | Gives every change made here as a `.env` excerpt: "To pin them in .env (then take them back here), or to move them to another instance". |
+| **Export as .env** | Gives every change made here as a `.env` excerpt: "To pin them in .env (then take them back here), or to move them to another server". |
 | **Take everything back** | Removes every change made here, after a confirmation. |
 
 In the exported excerpt, a value with a space, `#`, `$`, a quote or a backslash comes in quotes, the way Docker Compose reads it literally. The standalone container, started with `docker run --env-file`, takes values without quotes: remove them there.

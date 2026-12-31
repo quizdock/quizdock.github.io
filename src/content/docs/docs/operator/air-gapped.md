@@ -13,7 +13,7 @@ Everything a game needs runs on the server: the application, PostgreSQL, Redis, 
 
 With these three conditions, the server makes no outgoing request:
 
-1. **The quick setup's offline answer.** It sets `UPDATE_CHECK=false` (no update notice, no **What’s new** card) and `MEDIA_LIBRARY_LINKS=none` (the editor's links to free media libraries are hidden). Choose **offline** in the setup wizard, or on the server, in the instance's folder:
+1. **The quick setup's offline answer.** It sets `UPDATE_CHECK=false` (no update notice, no **What’s new** card) and `MEDIA_LIBRARY_LINKS=none` (the editor's links to free media libraries are hidden). Answer **No** to **Does this server reach the Internet?** in the setup wizard, or on the server, in the instance's folder:
 
    ```sh
    ./quizdock qd presets.apply --internet=offline --dry-run   # preview
@@ -22,7 +22,7 @@ With these three conditions, the server makes no outgoing request:
 
    Or put both variables in `.env`.
 2. **Local mode, or an identity provider on your own network.** In OIDC mode, the backend talks to the provider for discovery, tokens and keys.
-3. **The community store left off.** `QUIZ_STORE_URL` is empty by default: keep it so.
+3. **The community store left off.** Answer no when `./quizdock init` asks (the default), and leave **Community store** off in the administration: `QUIZ_STORE_URL` stays empty.
 
 The home page also links to the documentation and to where feedback goes, on the web: `APP_FEEDBACK_URL=none` hides both.
 
@@ -77,10 +77,13 @@ For the standalone setup, `./quizdock up` runs `standalone-<QUIZDOCK_TAG>` (here
 `./quizdock upgrade` pulls from Docker Hub, which fails without Internet. Do its steps by hand, on the server, in the instance's folder:
 
 1. Load the new release's images, as above.
-2. `./quizdock backup`
-3. Set the new `QUIZDOCK_TAG` in `.env`.
-4. `./quizdock up` (the migrations run at start). Standalone: remove the old container first (`docker rm -f quizdock`; the data stays in the `quizdock` volume), or `up` starts it again on the old image.
-5. `./quizdock doctor`
+2. Compose and full: copy the new release's Compose files into the folder, as in [Bring the files in](#bring-the-files-in), carrying over your own changes.
+3. `./quizdock backup`
+4. Set the new `QUIZDOCK_TAG` in `.env`.
+5. `./quizdock up` (the migrations run at start). Standalone: remove the old container first (`docker rm -f quizdock`; the data stays in the `quizdock` volume), or `up` starts it again on the old image.
+6. `./quizdock doctor`
+
+`./quizdock rollback` pulls its image too, and stops without Internet. To go back, load the older image, then follow [Without a restore point](/docs/operator/upgrade/#without-a-restore-point).
 
 Read the release's notes first: see [Upgrade](/docs/operator/upgrade/).
 

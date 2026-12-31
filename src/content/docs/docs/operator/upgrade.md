@@ -29,7 +29,7 @@ GitHub sees the server's IP address and the version running; nothing else is sen
 With the `quizdock` script, on the server, in the instance's folder:
 
 ```sh
-./quizdock upgrade 0.25.0
+./quizdock upgrade 0.26.0
 ```
 
 It:
@@ -46,7 +46,7 @@ It:
 
 Without a tag, `upgrade` pulls the tag already in `.env` again: with `latest`, that is the latest release.
 
-**Standalone:** the script pulls the standalone image of that release (`standalone-0.25.0`, or `standalone` when the tag is `latest`), then recreates the container; the data stays in the `quizdock` volume.
+**Standalone:** the script pulls the standalone image of that release (`standalone-0.26.0`, or `standalone` when the tag is `latest`), then recreates the container; the data stays in the `quizdock` volume.
 
 Check the result with `./quizdock status`, and the migrations with `./quizdock migrate:status`.
 
@@ -62,7 +62,7 @@ The command in the notice belongs to the [`quizdock` script](/docs/operator/inst
 | The **Deploy to Render** button | [Render](#render) |
 | A server without Internet access | [Upgrade offline](/docs/operator/air-gapped/#upgrade-offline) |
 
-The steps are the same everywhere: back up, get the new image, start again on the **same data** and the **same variables**, check. In every setup the migrations run by themselves at start: nothing to launch. The examples go to `0.25.0`: put the release you want. Read [Before you upgrade](#before-you-upgrade) first.
+The steps are the same everywhere: back up, get the new image, start again on the **same data** and the **same variables**, check. In every setup the migrations run by themselves at start: nothing to launch. The examples go to `0.26.0`: put the release you want. Read [Before you upgrade](#before-you-upgrade) first.
 
 ### Docker Compose without the script
 
@@ -72,13 +72,13 @@ The data is in the volumes of the `postgres` service and of the application (`/d
 2. Get the release's Compose file, compare it with yours, then adopt it:
 
    ```sh
-   curl -fsSL -o new.yml https://raw.githubusercontent.com/quizdock/quizdock/v0.25.0/docker-compose.prod.yml
+   curl -fsSL -o new.yml https://raw.githubusercontent.com/quizdock/quizdock/v0.26.0/docker-compose.prod.yml
    diff docker-compose.prod.yml new.yml
    mv new.yml docker-compose.prod.yml
    ```
 
    Carry over what you had changed in yours. The full setup's files are listed in [Air-gapped installation](/docs/operator/air-gapped/).
-3. Set `QUIZDOCK_TAG=0.25.0` in `.env`.
+3. Set `QUIZDOCK_TAG=0.26.0` in `.env`.
 4. Get the images and start again. The `migrate` service applies the migrations before the application starts:
 
    ```sh
@@ -104,7 +104,7 @@ docker compose -f docker-compose.prod.yml up -d
 
 The media and the store are still on their volumes, unless files were deleted since.
 
-The script also works in a folder set up by hand: [download it](/docs/operator/install/#with-the-quizdock-script) there, without running `init`, and `./quizdock upgrade 0.25.0` does all of this. For the full setup, first set `QUIZDOCK_MODE=full` in `.env`, and `QUIZDOCK_IAM=authentik` with Authentik.
+The script also works in a folder set up by hand: [download it](/docs/operator/install/#with-the-quizdock-script) there, without running `init`, and `./quizdock upgrade 0.26.0` does all of this. For the full setup, first set `QUIZDOCK_MODE=full` in `.env`, and `QUIZDOCK_IAM=authentik` with Authentik.
 
 ### A single docker run
 
@@ -121,10 +121,10 @@ Everything is in the volume mounted at `/data`: the database, the media and the 
 2. Get the new image, stop the container and copy its volume. The copy is the backup:
 
    ```sh
-   docker pull fchaussin/quizdock:standalone-0.25.0
+   docker pull fchaussin/quizdock:standalone-0.26.0
    docker stop quizdock
    docker run --rm --user 0 -v quizdock:/from:ro -v quizdock-before:/to \
-     --entrypoint cp fchaussin/quizdock:standalone-0.25.0 -a /from/. /to/
+     --entrypoint cp fchaussin/quizdock:standalone-0.26.0 -a /from/. /to/
    ```
 
    Use a new volume name for each copy.
@@ -133,7 +133,7 @@ Everything is in the volume mounted at `/data`: the database, the media and the 
    ```sh
    docker rm quizdock
    docker run -d --name quizdock --restart unless-stopped \
-     -p 18080:3000 -v quizdock:/data fchaussin/quizdock:standalone-0.25.0
+     -p 18080:3000 -v quizdock:/data fchaussin/quizdock:standalone-0.26.0
    ```
 
 4. Check. The migrations are in the log, at the start:
@@ -150,7 +150,7 @@ Everything is in the volume mounted at `/data`: the database, the media and the 
 ```sh
 docker rm -f quizdock
 docker run -d --name quizdock --restart unless-stopped \
-  -p 18080:3000 -v quizdock-before:/data fchaussin/quizdock:standalone-0.24.0
+  -p 18080:3000 -v quizdock-before:/data fchaussin/quizdock:standalone-0.25.0
 ```
 
 ### Portainer
@@ -161,7 +161,7 @@ These steps follow [Portainer's documentation](https://docs.portainer.io/user/do
 
 1. In a shell on the server, stop it and copy its volume, as in [A single docker run](#a-single-docker-run), step 2.
 2. In **Containers**, select it, then **Duplicate/Edit**.
-3. Change the image's tag to `standalone-0.25.0`. If you keep `standalone`, turn on **Always pull the image**, or the copy already on the server may be used.
+3. Change the image's tag to `standalone-0.26.0`. If you keep `standalone`, turn on **Always pull the image**, or the copy already on the server may be used.
 4. In the advanced settings, check that **Volumes** still maps `/data` to the same volume, and that the variables are there.
 5. **Deploy the container**, then **Replace**.
 
@@ -177,7 +177,7 @@ These steps follow [Portainer's documentation](https://docs.portainer.io/user/do
 
    Keep a copy of the stack's variables too.
 2. In **Stacks**, select the stack, then **Editor**. Bring in what the release changed in [`docker-compose.prod.yml`](https://github.com/quizdock/quizdock/blob/main/docker-compose.prod.yml).
-3. Under **Environment variables**, set `QUIZDOCK_TAG` to `0.25.0`. An exact release makes sure the new image is fetched.
+3. Under **Environment variables**, set `QUIZDOCK_TAG` to `0.26.0`. An exact release makes sure the new image is fetched.
 4. **Update the stack**. A stack deployed from Git is edited in its repository, then **Pull and redeploy**.
 
 Check: the container's log shows the migrations (in a stack, the `migrate` service's), and **Administration → Health** the version running.
@@ -196,7 +196,7 @@ Render does not deploy a new image by itself. These steps follow [Render's docum
 2. **Manual Deploy → Deploy latest reference**. The button's service follows the `standalone` tag: this gets the latest release. The variables stay in the service's **Environment**.
 3. When the deploy is live, **Administration → Health** shows the version running.
 
-**To go back**, set the image to `docker.io/fchaussin/quizdock:standalone-0.24.0` in the service's **Settings**, under **Image**, and deploy again. It starts empty, as after any deploy.
+**To go back**, set the image to `docker.io/fchaussin/quizdock:standalone-0.25.0` in the service's **Settings**, under **Image**, and deploy again. It starts empty, as after any deploy.
 
 **With a persistent disk**, on a paid service, what is under the disk's mount path is kept: for QuizDock, `/data`. We have not tried QuizDock on such a disk. Before an upgrade, dump the database rather than count on the disk's snapshots: Render [advises against restoring them](https://render.com/docs/disks#restoring-a-custom-database) for a database.
 
@@ -227,7 +227,7 @@ On the server, in the instance's folder:
 
 ```sh
 ./quizdock rollback          # the release the last upgrade left
-./quizdock rollback 0.24.0   # or any release a restore point goes back to
+./quizdock rollback 0.25.0   # or any release a restore point goes back to
 ```
 
 It:
@@ -309,6 +309,8 @@ One migration, applied on start, which changes no data.
 - **Quizzes taken from the store before 0.25** are not recognised as installed: they stay yours, and the store offers **Install** again.
 - **Sample quizzes on the home page** come with a new installation only. On yours, set `SOLO_SAMPLES` to `listed` in **Administration → Settings**.
 - **`QUIZ_STORE_HOSTS`, if you set it yourself:** add `quizdock-store-likes.fchaussin.workers.dev` to see the likes of the official store.
+
+Eleven migrations, applied on start, which only add.
 
 ### 0.24: matching questions, quizzes to play alone listed
 

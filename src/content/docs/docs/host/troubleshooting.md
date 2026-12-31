@@ -41,7 +41,7 @@ Most problems in a lobby come from the network address, the browser's audio poli
 | Symptom or message | Cause | Fix |
 |---|---|---|
 | "The quiz must be “ready” to be played (RG-02)." | The quiz is a draft. | Choose **Mark as ready**. |
-| "{n} steps are unfinished: complete them to publish the quiz." | Some questions or slides are incomplete. | Open each one from the checklist and finish it. |
+| "{n} steps are unfinished: complete them before marking the quiz as ready." | Some questions or slides are incomplete. | Open each one from the checklist and finish it. |
 | "This quiz is being played in a lobby: close the lobby first." | You tried to delete a quiz that a lobby is playing. | Close the lobby, then delete. |
 | "Someone saved at the same time. Try again." | Two saves arrived together. | Save again. |
 | "The host seat is held by someone else: you can only join lobbies as a participant." | Local mode: another person holds the seat. | Wait for the seat to expire, ask the holder to release it, or ask an administrator to free it. |
@@ -65,7 +65,7 @@ See [Import a quiz](/docs/host/import-a-quiz/).
 ## Phones cannot reach the lobby
 
 1. Look at the invitation address in the console. `localhost` or `127.0.0.1` only works on the computer itself: choose another address under **Invitation address**.
-2. On a local instance, pick the computer's address on the network the players use (an IP such as `192.168.x.x`, with the port of the page). When no local address was detected, **Why this address?** shows where to find it on Mac, Windows and Linux.
+2. On a local instance, pick the computer's address on the network the players use (an IP such as `192.0.2.100`, with the port of the page). When no local address was detected, **Why this address?** shows where to find it on Mac, Windows and Linux.
 3. Check that the phones are on the same Wi-Fi as the computer. Guest Wi-Fi networks often keep devices apart.
 4. Check that the computer's firewall lets the port through.
 5. Test with your own phone: scan the QR code before players arrive.
@@ -90,6 +90,6 @@ The invitation address cannot change once the quiz has started. If no local addr
 | "This browser cannot convert this audio to AAC." | Try Chrome or Edge, or convert it first with Audacity. |
 | "File too large (at most 50 MB for this kind of media)." | Shorten or compress the file. The limit is the instance's. |
 | "Too long to fit the 50 MB limit for this kind of media, even compressed." | Shorten the video first. |
-| "Media uploads are disabled on the demo instance." | Uploads are off on the [live demo](https://quizdock-standalone.onrender.com). |
+| "Media uploads are disabled on the demo." | Uploads are off on the [live demo](https://quizdock-standalone.onrender.com). |
 
 SVG pictures are not accepted: export them as PNG. See [Media](/docs/host/media/).

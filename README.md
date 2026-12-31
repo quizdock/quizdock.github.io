@@ -15,6 +15,7 @@ own infrastructure: the product pages and the Documentation.
   reference) and `schema/quiz-format-guide.md` from the release tag before each
   build, into `src/generated/` (not committed). The screenshots and the demo GIF come from
   the code repository's `main` the same way, into `public/`.
+- `scripts/store-data.mjs` builds `public/store.json`, the store's quizzes, before each build.
 - `.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every
   push to `main` and once a day, so a new release reaches those pages on its own.
 

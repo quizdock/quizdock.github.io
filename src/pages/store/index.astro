@@ -38,17 +38,18 @@ const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template
     <div class="prose">
       <h2>Take a quiz from your instance</h2>
       <p>
-        An instance lists the community's quizzes in its <b>Store</b>, beside its own, once whoever runs it turns them on,
-        with one line in the server's <code>.env</code>:
+        An instance lists the community's quizzes in its <b>Store</b>, beside its own, once an administrator
+        turns on <b>Community store</b> in <b>Administration › Quizzes</b>, or whoever runs the server answers yes in
+        <code>./quizdock init</code> or sets one line in <code>.env</code>:
       </p>
       <pre class="code"><code>QUIZ_STORE_URL={REGISTRY}</code></pre>
       <p>
         Left unset, the default, the instance makes no request to the store. Turned on, the server reads the
-        store and downloads a quiz only when a host previews or takes it; no user data is sent.
+        store and downloads a quiz only when a host previews or takes it; no user data is sent. A like sends the quiz's identifier and a random number to the store's likes counter.
         See <a href="/docs/host/templates-and-community/">The store</a>.
       </p>
       <p>
-        Without that setting, a quiz still installs by hand: download its zip from its collection's release, then
+        With the store off, a quiz still installs by hand: download its zip from its collection's release, then
         import it from <b>My quizzes</b> like any exported quiz.
       </p>
     </div>
@@ -100,7 +101,7 @@ const REGISTER = 'https://github.com/quizdock/quizdock-store/issues/new?template
             <td>
               The other hosts downloads may come from or be redirected to. A registry's own host is always allowed.
             </td>
-            <td><code>github.com</code>, <code>release-assets.githubusercontent.com</code></td>
+            <td><code>github.com</code>, <code>release-assets.githubusercontent.com</code>, <code>quizdock-store-likes.fchaussin.workers.dev</code> (the likes counter)</td>
           </tr>
           <tr>
             <td><code>QUIZ_STORE_PRIVATE_HOSTS</code></td>
@@ -180,7 +181,7 @@ QUIZ_STORE_PRIVATE_HOSTS=gitea.lan</code></pre>
         </li>
       </ol>
       <p>The full guide: <a href={GUIDE} target="_blank" rel="noopener">publish your quizzes and themes</a>.</p>
-      <p class="fine">The store as JSON: <a href="/store.json">store.json</a>, rebuilt every day.</p>
+      <p class="fine">The store's quizzes as JSON: <a href="/store.json">store.json</a>, rebuilt every day.</p>
     </div>
   </section>
 </Page>

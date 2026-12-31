@@ -9,7 +9,7 @@ Each entry gives what you see, why, and what to do. Many fixes are in the instan
 
 ## Reaching the administration
 
-### There is no "Administration" in the top bar, or "This page is for the instance's administrators."
+### There is no "Administration" in the top bar, or "This page is for administrators."
 
 **Cause.** The account does not hold the admin role.
 
@@ -99,7 +99,7 @@ The top of **Administration → Settings** says why the page is read-only, and e
 
 **Fix.** Give a new token (`./quizdock qd setup.token`).
 
-### "This instance is set up: the wizard is closed"
+### "QuizDock is set up: the wizard is closed"
 
 **Cause.** The setup was finished, skipped with `qd setup.complete`, or the instance already had accounts when it was upgraded.
 
