@@ -9,14 +9,14 @@ A new release is a new image. Its database migrations run by themselves at start
 
 ## Know when a release is out
 
-With `UPDATE_CHECK=true` (the default), the instance asks GitHub at most once a day for the latest stable release:
+With `UPDATE_CHECK=true` (the default), the instance asks GitHub at most once a day for the releases and their notes, and once more after an upgrade:
 
-- **In the administration**, a notice above the pages says **QuizDock X.Y.Z is available.**, with the `quizdock` script's command, a link to [the other ways](#installed-another-way), the release's short announcement when its notes open with one, the release notes (**What's new**, **Before upgrading**) and **Hide until the next version**. It installs nothing.
+- **In the administration**, a dot shows on the **Versions** tab. [Versions](/docs/admin/versions/) gives the `quizdock` script's command, a link to [the other ways](#installed-another-way), **Before upgrading**, and the notes of every release. A release that carries a security fix also shows a notice above every page. It installs nothing.
 - **On the server**, `./quizdock status` and `./quizdock version` print `Update available: ./quizdock upgrade X.Y.Z`.
 
-Once the instance runs a release, hosts and administrators whose account is older than it see a **What’s new in X.Y.Z** card, with the highlights of its notes, until they close it. Those notes are read from GitHub once a week.
+Once the instance runs a release, hosts whose account is older than it see a **What’s new in X.Y.Z** card, with the highlights of its notes, until they close it.
 
-GitHub sees the server's IP address and the version running; nothing else is sent. To turn both off, set `UPDATE_CHECK=false`. See [Networking](/docs/operator/networking/#outgoing-connections).
+GitHub sees the server's IP address and the version running; nothing else is sent. To turn this off, set `UPDATE_CHECK=false`. See [Networking](/docs/operator/networking/#outgoing-connections).
 
 ## Before you upgrade
 
@@ -180,7 +180,7 @@ These steps follow [Portainer's documentation](https://docs.portainer.io/user/do
 3. Under **Environment variables**, set `QUIZDOCK_TAG` to `0.26.0`. An exact release makes sure the new image is fetched.
 4. **Update the stack**. A stack deployed from Git is edited in its repository, then **Pull and redeploy**.
 
-Check: the container's log shows the migrations (in a stack, the `migrate` service's), and **Administration → Health** the version running.
+Check: the container's log shows the migrations (in a stack, the `migrate` service's), and **Administration → Versions** the version running.
 
 **To go back**, a container takes its older tag and the volume's copy at `/data`. A stack needs its database emptied and loaded again, as [with Compose](#docker-compose-without-the-script), with `docker exec -i <postgres-container>` in place of `docker compose … exec -T postgres`.
 
@@ -194,7 +194,7 @@ Render does not deploy a new image by itself. These steps follow [Render's docum
 
 1. In the Render Dashboard, open the service.
 2. **Manual Deploy → Deploy latest reference**. The button's service follows the `standalone` tag: this gets the latest release. The variables stay in the service's **Environment**.
-3. When the deploy is live, **Administration → Health** shows the version running.
+3. When the deploy is live, **Administration → Versions** shows the version running.
 
 **To go back**, set the image to `docker.io/fchaussin/quizdock:standalone-0.25.0` in the service's **Settings**, under **Image**, and deploy again. It starts empty, as after any deploy.
 
@@ -219,14 +219,14 @@ It is how many to keep. Each upgrade that changes the release then keeps its bac
 A restore point holds `.env` and personal data, as any backup does. The application's user owns the folder, so that the administration can manage it. Apart from the application, only the group of the user who ran the script reads it; the copy of `.env` is readable by that user alone, not by the application.
 :::
 
-**Administration → Health** lists the restore points, says what going back through each one loses, and gives the command. See [Health](/docs/admin/health/#restore-points).
+**Administration → Versions** lists the restore points, says what going back through each one loses, and gives the command. See [Versions](/docs/admin/versions/#restore-points).
 
 ### Roll back
 
 On the server, in the instance's folder:
 
 ```sh
-./quizdock rollback          # the release the last upgrade left
+./quizdock rollback          # the release before the one running
 ./quizdock rollback 0.25.0   # or any release a restore point goes back to
 ```
 
@@ -245,7 +245,8 @@ What to know before:
 - **What is lost:** whatever was entered since the restore point was taken: quizzes, results, accounts, settings changed in the administration, media.
 - **What does not go back:** the Compose files, which stay the newer release's, the rest of `.env`, PostgreSQL, Redis, and the full setup's identity provider with its accounts.
 - **The instance stays on the release named.** If it followed `latest`, `./quizdock upgrade latest` follows the releases again.
-- **Without a release named**, it goes back one upgrade only. To go further back, name the release.
+- **Without a release named**, it goes back to the one before, if a restore point does. Run it again to go one further, or name the release.
+- **`./quizdock qd rollback`** is the same command. Typed inside the container, `qd rollback` changes nothing: it says what would be lost and the command to run on the server.
 - **Standalone** has no restore point and no rollback.
 
 Older copies of the `quizdock` script do not have the command, or go back to `latest` when the instance follows it: download it again, in the instance's folder, with `curl -fsSLO https://raw.githubusercontent.com/quizdock/quizdock/main/quizdock`.

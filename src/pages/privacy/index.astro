@@ -132,7 +132,7 @@ const faq = [
     <div class="prose">
       <h2>Does the server send data anywhere?</h2>
       <p>
-        One request is on by default: the update check asks <code>api.github.com</code> for the latest release, at most once a day, and once a week for the notes of the release running. GitHub sees the server's IP address and version, nothing else; <code>UPDATE_CHECK=false</code> turns it
+        One request is on by default: the update check asks <code>api.github.com</code> for the releases and their notes, at most once a day, and once more after an upgrade. GitHub sees the server's IP address and version, nothing else; <code>UPDATE_CHECK=false</code> turns it
         off. The community store is off by default and sends no identity, quiz content or result; a host's like sends the quiz's identifier and a random number to the store's likes counter. With an identity provider,
         the server talks to it. There is no telemetry, no e-mail and no webhook.
       </p>

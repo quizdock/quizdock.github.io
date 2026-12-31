@@ -41,7 +41,7 @@ Start with `./quizdock status` and `./quizdock doctor`, on the server, in the in
 | Phones cannot open the invitation address | Not the same network, a firewall, or a guest Wi-Fi isolating its clients | Test it from **Administration → Health**; open the port in the firewall. See [Networking](/docs/operator/networking/). |
 | Phones warn about the address | An `http://` address offered from an HTTPS page | Offer the public HTTPS address (`APP_PUBLIC_URL`). |
 | Players are refused for wrong PINs as a group | Behind a proxy, every player shares the proxy's address | Set `TRUST_PROXY` so the client's address is read. See [Reverse proxy](/docs/operator/reverse-proxy/#trust_proxy-who-may-speak-for-the-client). |
-| The update notice never shows | `UPDATE_CHECK=false`, or GitHub unreachable | **Administration → Health** says which. |
+| A new release is never announced | `UPDATE_CHECK=false`, or GitHub unreachable | **Administration → Versions** says which. |
 
 ## Reverse proxy
 

@@ -13,7 +13,7 @@ const faq = [
   },
   {
     q: 'Does QuizDock send data to a cloud service?',
-    a: `<p>No telemetry, no analytics, no e-mail. One request is on by default: the update check, which asks <code>api.github.com</code> for the latest release at most once a day, and once a week for the notes of the release running. GitHub sees the server's IP address and its version, nothing else. Set <code>UPDATE_CHECK=false</code>, or answer <b>No</b> to the wizard's Internet question, to turn it off.</p>`,
+    a: `<p>No telemetry, no analytics, no e-mail. One request is on by default: the update check, which asks <code>api.github.com</code> for the releases and their notes at most once a day, and once more after an upgrade. GitHub sees the server's IP address and its version, nothing else. Set <code>UPDATE_CHECK=false</code>, or answer <b>No</b> to the wizard's Internet question, to turn it off.</p>`,
   },
   {
     q: 'Can QuizDock run on a local network?',
@@ -77,7 +77,7 @@ const faq = [
       <table>
         <thead><tr><th>Request</th><th>To</th><th>Default</th><th>What is sent</th></tr></thead>
         <tbody>
-          <tr><td>Update check</td><td><code>api.github.com</code></td><td>On (<code>UPDATE_CHECK=true</code>), at most once a day, when an administration page, <code>./quizdock status</code> or <code>version</code> asks; once a week for the notes of the release running</td><td>Nothing but the request: GitHub sees the server's IP and its version in the user agent.</td></tr>
+          <tr><td>Update check</td><td><code>api.github.com</code></td><td>On (<code>UPDATE_CHECK=true</code>), at most once a day, and once more after an upgrade, when a host's quizzes, an administration page, <code>./quizdock status</code> or <code>version</code> asks</td><td>Nothing but the request: GitHub sees the server's IP and its version in the user agent.</td></tr>
           <tr><td>Community store</td><td>The registries in <code>QUIZ_STORE_URL</code>, files only from allowed hosts (<code>QUIZ_STORE_HOSTS</code>)</td><td>Off (<code>QUIZ_STORE_URL</code> empty)</td><td>No identity, no quiz content, no result. A host's like sends the quiz's identifier and a random number to the store's likes counter.</td></tr>
           <tr><td>Identity provider</td><td>Your provider's discovery, token and key endpoints</td><td>Only with <code>AUTH_MODE=oidc</code></td><td>The standard OpenID Connect exchanges. The provider can be on your internal network.</td></tr>
         </tbody>

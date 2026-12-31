@@ -2,7 +2,7 @@
 title: Audit
 description: "The audit of a QuizDock instance: every administrative change and every refusal, from the web or the command line, kept for good and never edited."
 sidebar:
-  order: 10
+  order: 11
 ---
 
 The audit answers "who changed what, when, and how did it end?". **Administration → Audit** lists every administrative action, newest first, from the web and from the command line. Any administrator can read it.

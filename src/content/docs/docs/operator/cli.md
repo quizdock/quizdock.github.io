@@ -42,7 +42,7 @@ It reads the setup (`QUIZDOCK_MODE`: `compose`, `full` or `standalone`) and ever
 | `backup [dir]` | Database dump, media, store and `.env`, into `./backups/quizdock-YYYYMMDD-HHMMSS/` or `dir`. See [Back up an instance](/docs/operator/backup/). |
 | `restore <dir>` | Replaces the database, media and store with a backup, after confirmation. See [Restore an instance](/docs/operator/restore/). |
 | `upgrade [tag]` | Backup or restore point, pull, restart with migrations, doctor. See [Upgrade](/docs/operator/upgrade/). |
-| `rollback [tag]` | Back to the release the last upgrade left, or to `tag`, through its restore point, after confirmation: the database, media and store as they were then. Backup first. Compose and full, with `QUIZDOCK_RESTORE_POINTS` above `0`. See [Upgrade](/docs/operator/upgrade/#go-back-to-an-earlier-release). |
+| `rollback [tag]` | Back to the release before the one running, or to `tag`, through its restore point, after confirmation: the database, media and store as they were then. Backup first. Compose and full, with `QUIZDOCK_RESTORE_POINTS` above `0`. See [Upgrade](/docs/operator/upgrade/#go-back-to-an-earlier-release). |
 | `db:roles` | Gives QuizDock, and Keycloak in the full setup, a PostgreSQL role of its own, on an install made before 0.13.2 (Authentik always had its own). Backup first. See [Upgrade](/docs/operator/upgrade/#give-quizdock-its-own-database-role). |
 
 ### Administration, relayed to qd
