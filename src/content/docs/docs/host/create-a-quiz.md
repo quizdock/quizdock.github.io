@@ -17,11 +17,11 @@ In **Quizzes → My quizzes**, **New quiz** offers:
 | **From the store…** | Opens **Store**, to copy a quiz from it. See [The store](/docs/host/templates-and-community/). |
 | **Import a file…** | A QuizDock bundle, a `quiz.json`, a Kahoot spreadsheet or a QTI package. See [Import a quiz](/docs/host/import-a-quiz/). |
 
-**My quizzes** shows your quizzes as a grid or a list (**Display**). Each one shows its first step, as it will look: its first slide, else its cover, else its first question. Its main action is always at the right: **Present** when it is ready, **Edit** on a draft, **Restore** on an archived one. The icons at its left are **Results**, once it has been played, and **Edit**; hover over one to read its name. Its menu (⋮) holds **Play alone** on a ready quiz (see [Play a quiz alone](/docs/host/start-a-room/#play-a-quiz-alone)), **Preview**, **History**, **Publish**, **Archive** and **Delete quiz**.
+**My quizzes** shows your quizzes as a grid or a list (**Display**). Each one shows its first step, as it will look: its first slide, else its cover, else its first question. Its main action is always at the right: **Present** when it is ready, **Edit** on a draft, **Restore** on an archived one. The icons at its left are **Results**, once it has been played, **Edit**, and **Play alone** (the gamepad) on a ready quiz: see [Play a quiz alone](/docs/host/start-a-room/#play-a-quiz-alone). Hover over one to read its name. Its menu (⋮) holds **Preview**, **History**, **Publish**, **Archive** and **Delete quiz**.
 
 A blank draft is not a blank page: it opens with an intro slide that shows `{title}` and `{description}` on a random gradient, followed by a first multiple-choice question. The intro follows the quiz as you rename it.
 
-The editor header holds the title (edit it in place), the status, the main action and **More** (⋮). The main action, on the right, is what the quiz needs next: **Mark as ready** on a draft, **Present** once it is ready, **Restore** when it is archived. A ready quiz also has **Back to draft** beside its status, and **Publish** before **Present**: the places where people can find it (see [The store](/docs/host/templates-and-community/#publish-a-quiz)). **More** opens **History**, **Export**, **Export as QTI 3**, **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
+The editor header holds the title (edit it in place), the status, the main action and **More** (⋮). The main action, on the right, is what the quiz needs next: **Mark as ready** on a draft, **Present** once it is ready, **Restore** when it is archived. A ready quiz also has **Back to draft** beside its status, and, before **Present**, **Play alone** (the gamepad) and **Publish**: the places where people can find it (see [The store](/docs/host/templates-and-community/#publish-a-quiz)). **More** opens **History**, **Export**, **Export as QTI 3**, **Archive** and **Delete quiz**. Under the title, the description is edited in place too.
 
 ## Settings
 
@@ -71,7 +71,7 @@ Every question has:
 
 ### The timeline
 
-Under the preview, the **Timeline** lays out what happens while the question shows, drawn to scale, on three rows: the **Flow** (reading, answers, the right answer shown), the **Picture channel** and the **Sound channel**. **Timeline** and **List** switch between the drawing and a table of the same elements. A click on the **Flow** row leads to **The question's flow**, above.
+Under the preview, the **Timeline** lays out what happens while the question shows, drawn to scale, on three rows: the **Flow** (reading, answers, the right answer shown), the **Picture channel** and the **Sound channel**. Its name is a menu: **List** shows the same elements as a table, **Timeline** the drawing. A click on the **Flow** row leads to **The question's flow**, above.
 
 **+ Element** opens **Add an element**. A kind the question cannot take is greyed, with the reason:
 

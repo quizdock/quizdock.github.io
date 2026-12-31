@@ -33,14 +33,14 @@ The previews of the quiz (the preview page, the question and slide forms, the ca
 
 Every host may use every theme. Only its owner and the administrators change or delete a host's theme; to anyone else it opens read-only.
 
-A shipped theme opens read-only, with its preview. **New theme from it** creates "My {theme}" and opens it in the editor, where you rename it in place. On a host's theme, **New theme from it** makes your own copy.
+A shipped theme opens read-only, with its preview. **Customize** creates "My {theme}" and opens it in the editor, where you rename it in place, at the top. On a host's theme, **Customize** makes your own copy.
 
 **New theme** offers:
 
 | Choice | What it does |
 |---|---|
 | **Blank theme** | A new theme from Classic. |
-| **From a shipped theme…** | Takes you to the shipped themes: choose **New theme from it** on one. |
+| **From a shipped theme…** | Takes you to the shipped themes: choose **Customize** on one. |
 | **Import a file…** | Imports a theme file (below). |
 
 On a host's theme, the card's menu (⋮) holds **Export** and **Delete**. A theme used by a quiz, or the instance's default, cannot be deleted: the menu says why.
@@ -51,7 +51,7 @@ A theme stores only what it changes. The rest follows the shipped theme it comes
 
 | Part | What you set |
 |---|---|
-| **Background** | A **Colour**, a **Gradient** or a **Picture** (one of your own, or a shipped seasonal one), with **Light text** or **Dark text**. A picture is laid as a **Watermark**, **Cover** (with a **Veil**), **Whole** or a **Pattern**, with its size, opacity, blur and greyscale. |
+| **Background** | A **Colour**, a **Gradient** or a **Picture** (one of your own, or a shipped seasonal one), with **Light text** or **Dark text**. A picture is laid as a **Watermark**, **Cover** (with a **Veil**), **Whole** or a **Pattern**, with its size, opacity, blur and greyscale; a cover has its **Crop point**, one of nine places. |
 | **Answers** | The colour of each of the eight answers, and its icon: the button at the end of its line picks one from the bank (animals, food, sports, seasons…, with a search), or **Upload an SVG…** takes your own (square, single colour); **Choose a set of eight…** gives all eight at once. **Marked by**: **Icons**, **Letters A–H** or **Numbers 1–8**. Text and icons on the answers are always white. |
 | **Accent** | The standings' bars, the "ready" and "you" marks. |
 | **Font** | One of the shipped fonts, or **Import a font (.woff2)…** with its licence (OFL 1.1, CC0, CC BY or CC BY-SA). |

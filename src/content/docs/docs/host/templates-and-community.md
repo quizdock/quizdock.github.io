@@ -22,7 +22,7 @@ A place your instance does not have is not listed. See [Publish a quiz](#publish
 
 ## Present a quiz another host shares
 
-A quiz another host shares shows in your quiz list, read-only, with its owner's name. The list stands on your own quizzes at first: under **Owner**, choose **Everyone** or the host's name. You can present it as it is, without a copy of your own. While its owner has it back to draft, it is not in your list. Choose **Present** on its card in the quiz list, which says "results not kept", or **Present without keeping results** in its read-only view; or pick it in a lobby's quiz picker (**Choose the quiz**, **Change quiz**), where it is marked "by {name}, nothing kept". **Play alone**, in its card's menu (⋮), plays it at your own pace.
+A quiz another host shares shows in your quiz list, read-only, with its owner's name. The list stands on your own quizzes at first: under **Owner**, choose **Everyone** or the host's name. You can present it as it is, without a copy of your own. While its owner has it back to draft, it is not in your list. Choose **Present** on its card in the quiz list, which says "results not kept", or **Present without keeping results** in its read-only view; or pick it in a lobby's quiz picker (**Choose the quiz**, **Change quiz**), where it is marked "by {name}, nothing kept". **Play alone**, the gamepad on its card, plays it at your own pace.
 
 Nothing of such a game is kept: no session in **History** or **Sessions**, no results, no answers. In the lobby, **Record all answers** and **Personalised tracking** are greyed: "Another host’s quiz, presented as it is: nothing of it is kept." No **Archive this quiz's results** is offered when it ends. The players' notice says "Nothing of this quiz is recorded: neither your taking part nor your answers." In a lobby, the quiz counts in the live lobby standings while the lobby is open.
 
@@ -38,11 +38,11 @@ To keep the results, choose **Create a quiz from this** first (the copy icon on 
 
 - the sixteen sample quizzes QuizDock ships, one per country (**Discover France**, **Discover Japan**…), marked **Built-in**;
 - the quizzes the hosts of your instance published, marked **Local**;
-- when your instance reads the community store, the QuizDock project's own quizzes, marked **Official**, and those of other authors, each marked with where it comes from, such as **github.com/alice**.
+- when your instance reads the community store, those of its authors, the QuizDock project among them, each marked with where it comes from, such as **github.com/alice**.
 
-Each quiz shows once. A sample quiz QuizDock ships is also published in the community store: when your instance reads it, the card is the **Official** one, with its latest version; otherwise it is the **Built-in** one. Either way it is the same quiz, and the store knows it if you already installed it.
+Each quiz shows once. A sample quiz QuizDock ships is also published in the community store: when your instance reads it, the card is the community's, with its latest version; otherwise it is the **Built-in** one. Either way it is the same quiz, and the store knows it if you already installed it.
 
-Search by title, tag, category or author, and filter by **Language**, **Category**, **Difficulty**, **Audience** and **Origin** (**Built-in**, **Local**, **Official**, **Community**): each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone they are behind **Filters**. You can also sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
+Search by title, tag, category or author, and filter by **Language**, **Category**, **Difficulty**, **Audience** and **Origin** (**Built-in**, **Local**, **Community**): each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone they are behind **Filters**. You can also sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
 
 <img class="dark:sl-hidden" src="/screenshots/templates.png" alt="The store: its filters, two selections and a quiz" width="1456" height="860" loading="lazy" />
 <img class="light:sl-hidden" src="/screenshots/templates.dark.png" alt="The store: its filters, two selections and a quiz" width="1456" height="860" loading="lazy" />

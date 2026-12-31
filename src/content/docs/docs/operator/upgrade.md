@@ -296,6 +296,13 @@ What changes for an operator, by release. Read every note between your version a
 
 Since 0.13, the application logs every variable it cannot read (it uses the default instead) or that is out of range (it uses it as is), and `doctor` lists them. A critical one (level C1, for example `AUTH_MODE=OIDC` instead of `oidc`) is only a warning for now. **From v1, the instance will refuse to start** with it. Fix what the log names before then. See [Configuration](/docs/operator/configuration/#warnings-at-start).
 
+### 0.26: a security fix, one model for the lists
+
+- **Upgrade soon if your instance can be reached from the internet:** the WebSocket library is updated for two denial-of-service advisories, which 0.25.0 is exposed to.
+- **Quiz files:** a picture cropped at a corner, or a background's crop point, travels in the same bundle version. An earlier release takes the quiz and crops it at the nearest edge, or at the centre.
+
+One migration, applied on start, which changes no data.
+
 ### 0.25: selections in the store
 
 - **With OIDC, a script that calls the API** with a Bearer token: without `OIDC_AUDIENCE`, the token must be for QuizDock's own client (`OIDC_CLIENT_ID`, in `aud`, `azp` or `client_id`). For a script with a client of its own, set `OIDC_AUDIENCE` to the audience of its tokens.

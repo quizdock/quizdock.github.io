@@ -18,7 +18,7 @@ A video carries its own sound, so a question takes either a video, or a picture 
 A picture is framed the same way on the big screen and the phones:
 
 - **Fill**: **Whole** shows all of it; **Fill the frame** crops it to fill its place.
-- **Crop point**, with **Fill the frame**: what stays in view when it is cropped: **Centre**, **Top**, **Bottom**, **Left** or **Right**.
+- **Crop point**, with **Fill the frame**: what stays in view when it is cropped. Pick one of the nine places of the grid: the centre, an edge or a corner.
 - **Ratio**: the **File's** own, 16:9, 4:3, 1:1, 3:4, or **Free**, written W:H (between 1:4 and 4:1).
 
 Behind the text, the picture fills the area and only the crop point applies.

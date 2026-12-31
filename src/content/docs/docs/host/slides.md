@@ -39,7 +39,7 @@ A slide must show something: a heading, a text, a media or a background. A draft
 
 ## Background and contrast
 
-**Background** is **The theme’s** (the [quiz theme](/docs/host/quiz-themes/)'s background, the default), an **Image**, a **Gradient** (two or more colours with **Add a colour**, and an **Angle**) or a plain **Colour**. An image is laid as a **Watermark**, **Cover** (with a **Veil**), **Whole** or a **Pattern**, with its size, opacity, blur and greyscale. On your own background, choose the **Text contrast**: **Light text** or **Dark text**, and **Outline (halo, like subtitles)** to keep text readable on a busy picture.
+**Background** is **The theme’s** (the [quiz theme](/docs/host/quiz-themes/)'s background, the default), an **Image**, a **Gradient** (two or more colours with **Add a colour**, and an **Angle**) or a plain **Colour**. An image is laid as a **Watermark**, **Cover** (with a **Veil**), **Whole** or a **Pattern**, with its size, opacity, blur and greyscale. For a **Cover**, the **Crop point** says what stays in view when the picture is cropped to the screen: one of the nine places of its grid. On your own background, choose the **Text contrast**: **Light text** or **Dark text**, and **Outline (halo, like subtitles)** to keep text readable on a busy picture.
 
 ## The slide's timeline
 
@@ -48,7 +48,7 @@ Under the preview, the slide's **Timeline** holds its media, as a question's doe
 - A **Video** has **Loop**: on, it runs as long as the slide shows; off, it plays once and stays on its last frame, and in automatic mode the slide waits for its end. **Audio** plays the video's own sound; off, the video is muted and the slide can have an audio of its own.
 - **Layout** places the picture or video: below or above the blocks, left or right of them, behind them (filling the slide), or alone in their place. The **Place the media** layouts do the same.
 
-**The slide's flow**, under the content, sets the **Auto-advance (automatic mode)**: **Default duration (5 s)**, **Manual: the host clicks**, or **Custom duration…**, from 1 to 600 seconds. In manual mode the host always moves on by hand.
+**The slide's flow**, under the content, sets the **Auto-advance (automatic mode)**: **Default duration (5 s)**, **Manual: the host clicks**, or **Custom duration…**, from 1 to 600 seconds. In manual mode the host always moves on by hand. When the slide moves on by itself, its time runs down in a bar at the top, on the big screen and the phones.
 
 Who hears a slide's audio follows the lobby's setting; see [Audio and projection](/docs/host/sound-and-projection/). Upload rules are on [Media](/docs/host/media/).
 

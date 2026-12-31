@@ -40,7 +40,7 @@ Once a quiz has been played, **Results**, on its card in **My quizzes**, leads t
 - **Participants**;
 - **Success**: the share of right answers.
 
-**Sessions**, in the top bar, lists what you played, lobby by lobby: a lobby that played several quizzes is one line, leading to its page with its quizzes and its standings; a quiz played alone leads to its report. Administrators have an instance-wide view in [Statistics](/docs/admin/statistics/).
+**Sessions**, in the top bar, lists what you played, lobby by lobby: a lobby that played several quizzes is one line, leading to its page with its quizzes and its standings; a quiz played alone leads to its report. **Search a quiz or a lobby** finds one again. Administrators have an instance-wide view in [Statistics](/docs/admin/statistics/).
 
 ## A session's report
 

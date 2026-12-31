@@ -141,7 +141,7 @@ Close the console by accident, or lose the network, and the game waits for you. 
 
 ## Play a quiz alone
 
-To practise, or to go through a quiz as its participants will, open the ⋮ menu of a **Ready** quiz in **My quizzes** and choose **Play alone**. It works on your own quizzes and on those other hosts share.
+To practise, or to go through a quiz as its participants will, choose **Play alone**, the gamepad beside **Present**, on a **Ready** quiz: in **My quizzes** or on its page. It works on your own quizzes and on those other hosts share.
 
 The game starts at once on your device, with the whole question on it: no lobby to open, no console, no PIN. It moves on by itself, as with **Autoplay**, and skips the standings. **Leave** stops it. At the end you see your score, with **Play again** and **Back to my quizzes**. If the connection drops, the game waits for 2 minutes.
 
