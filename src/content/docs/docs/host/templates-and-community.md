@@ -44,8 +44,8 @@ Each quiz shows once. A sample quiz QuizDock ships is also published in the comm
 
 Search by title, tag, category or author, and filter by **Language**, **Category**, **Difficulty**, **Audience** and **Origin** (**Built-in**, **Local**, **Community**): each choice says how many quizzes the other filters leave it, and **Show all** clears them. On a phone they are behind **Filters**. You can also sort (**Recently published**, **Title (A–Z)**, **Most questions**). The list opens on your own language when a quiz speaks it.
 
-<img class="dark:sl-hidden" src="/screenshots/templates.png" alt="The store: its filters, two selections and a quiz" width="1456" height="860" loading="lazy" />
-<img class="light:sl-hidden" src="/screenshots/templates.dark.png" alt="The store: its filters, two selections and a quiz" width="1456" height="860" loading="lazy" />
+<img class="dark:sl-hidden" src="/screenshots/templates.png" alt="The store: its search, its filters and the quizzes as cards, each with its origin and its language" width="1456" height="860" loading="lazy" />
+<img class="light:sl-hidden" src="/screenshots/templates.dark.png" alt="The store: its search, its filters and the quizzes as cards, each with its origin and its language" width="1456" height="860" loading="lazy" />
 
 Selections are listed among the quizzes, marked **Selection**. **All**, **Quizzes** and **Selections** choose what shows. The search and the filters find a selection by its quizzes too.
 
@@ -93,7 +93,7 @@ When its author changes a selection, or when one of its quizzes has a new versio
 
 - A quiz you left as it was takes its new version, in your other selections too. A quiz you changed stays as it is.
 - A quiz its author took out leaves the selection, and stays in **My quizzes**.
-- **You changed the selection itself:** the new version does not take its place. Choose **Install beside** to get it as another selection.
+- **You changed the selection itself:** the new version does not take its place, and its button stays **Open**. On its page in the store, choose **Install beside** to get it as another selection.
 
 ## Publish a quiz
 

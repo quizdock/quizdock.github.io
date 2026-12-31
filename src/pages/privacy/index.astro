@@ -52,7 +52,7 @@ const faq = [
       <table>
         <thead><tr><th>Where</th><th>What</th></tr></thead>
         <tbody>
-          <tr><td>PostgreSQL</td><td><b>Accounts</b>: the identifier from the provider (or a local name), display name, e-mail if the provider gives one, roles, language, preferences.<br /><b>Archived sessions</b>: host, PIN, lobby, number of players, success rate, a copy of the quiz, the host's privacy choices, the date to keep it until.<br /><b>Results per participant</b>: nickname, score, rank, counts, average time, best streak, linked to the account if there is one.<br /><b>Each answer</b>: only with <b>Record all answers</b>.<br /><b>Feedback</b>: nickname, a 1 to 5 rating, an optional comment.<br /><b>Audit</b>: who did what in the administration, with the client's IP address.</td></tr>
+          <tr><td>PostgreSQL</td><td><b>Accounts</b>: the identifier from the provider (or a local name), display name, e-mail if the provider gives one, roles, language, preferences.<br /><b>Archived sessions</b>: host, PIN, lobby, number of players, success rate, a copy of the quiz, the host's privacy choices, the date to keep it until.<br /><b>Results per participant</b>: nickname, score, rank, counts, average time, best streak, linked to the account if there is one.<br /><b>Each answer</b>: only with <b>Record all answers</b>.<br /><b>Feedback</b>: nickname, a 1 to 5 rating, an optional comment.<br /><b>Likes</b>: the community quizzes an account liked.<br /><b>Audit</b>: who did what in the administration, with the client's IP address.</td></tr>
           <tr><td>Redis</td><td>Live games (4 hours), sign-in sessions (forgotten after 24 hours unused), the sign-in handshake (10 minutes), the session of a locked host seat (30 days at most), counts per address: wrong PINs and games started alone (60 seconds), wrong passphrases (15 minutes).</td></tr>
           <tr><td>Disk</td><td>Uploaded media and the store folder. The backups, and the restore points if the operator keeps some: each holds a copy of the database.</td></tr>
         </tbody>
@@ -133,7 +133,7 @@ const faq = [
       <h2>Does the server send data anywhere?</h2>
       <p>
         One request is on by default: the update check asks <code>api.github.com</code> for the latest release, at most once a day, and once a week for the notes of the release running. GitHub sees the server's IP address and version, nothing else; <code>UPDATE_CHECK=false</code> turns it
-        off. The community store is off by default and sends no identity, quiz or result. With an identity provider,
+        off. The community store is off by default and sends no identity, quiz content or result; a host's like sends the quiz's identifier and a random number to the store's likes counter. With an identity provider,
         the server talks to it. There is no telemetry, no e-mail and no webhook.
       </p>
       <p><a class="more-link" href="/self-hosted/">Every outgoing request →</a></p>

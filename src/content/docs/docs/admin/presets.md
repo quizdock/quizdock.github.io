@@ -11,7 +11,7 @@ The quick setup asks three questions in plain words. Each answer sets several [s
 
 The standard answer of each question equals the defaults: choosing it on a new instance changes nothing.
 
-### Does this instance reach the Internet?
+### Does this server reach the Internet?
 
 | Answer | `UPDATE_CHECK` | `MEDIA_LIBRARY_LINKS` |
 |---|---|---|

@@ -9,7 +9,7 @@ A selection is a named list of quizzes, in order, to present into a lobby in one
 
 ## The selections
 
-**Quizzes** has a **Selections** tab, next to **My quizzes**, **Store** and **Themes**. It lists your selections and those other hosts share with you, as cards or a list. **Search the selections**, **Owner** and **Sort by** narrow and order it. **Owner** shows once another host shares one with you: it stands on **Me** at first; choose **Everyone** or a host's name to see theirs.
+**Quizzes** has a **Selections** tab, next to **My quizzes**, **Store** and **Themes**. It lists your selections and those other hosts share with you, as cards or a list. **Search the selections**, **Owner**, **Language** (when they have several) and **Sort by** narrow and order it. **Owner** shows once another host shares one with you: it stands on **Me** at first; choose **Everyone** or a host's name to see theirs.
 
 Each selection shows its picture, or its first quizzes fanned out, its number of quizzes ("3 quizzes · 2 playable" when some cannot be played), and its owner when it is another host's. A selection you share carries **Shared**. Its main action is **Present**. The gamepad at the left of **Present** is **Play alone**. On yours, **⋮** holds **Publish** and **Delete**: its quizzes and the results of its launches stay. The other icon opens yours (**Edit**), or, on another host's, makes your own from it (**Create a selection from this**).
 
@@ -74,7 +74,7 @@ Sharing a selection does not share its quizzes: you share each one in its own se
 
 ## Publish a selection
 
-**Publish**, in the selection's **More** menu or in its **⋮** in the list, asks where people can find it, as for a quiz. Each place has its switch, and nothing is sent before **Done**.
+**Publish**, the icon beside **Play alone** on the selection's page, or in its **⋮** in the list, asks where people can find it, as for a quiz. Each place has its switch, and nothing is sent before **Done**.
 
 | | Who finds it | What they get |
 |---|---|---|

@@ -63,7 +63,7 @@ The filter bar stays at the top of the page while the files scroll:
 - **Kind**: images, videos, audio, theme icons or theme fonts.
 - **Show**: **All**, **Unused** (the files no quiz and no past result uses) or **Older formats**.
 - **Owner**, in the **All** view: one account, or **All but Global** for the hosts' files, leaving out those only the global media hold.
-- **Sort**: **Largest first**, **Most used first** or **Newest first**.
+- **Sort by**: **Newest first** (the default), **Largest first** or **Most used first**.
 - **Search by file name**: the server searches every file, not only the page shown.
 - **Per page**: any number from 1 to 100, 24 by default.
 

@@ -5,7 +5,7 @@ import { DEMO_URL, DOCKER_HUB_URL } from '../../site';
 const faq = [
   {
     q: 'Can QuizDock run without Internet?',
-    a: `<p>Yes, on an isolated local network. Answer <b>No</b> to <b>Does this instance reach the Internet?</b> in the setup wizard: the update check is turned off and the links to online media libraries are hidden. Leave the community store unset (the default), and use local mode or an identity provider on your network. The server then makes no outgoing request.</p>`,
+    a: `<p>Yes, on an isolated local network. Answer <b>No</b> to <b>Does this server reach the Internet?</b> in the setup wizard: the update check is turned off and the links to online media libraries are hidden. Leave the community store unset (the default), and use local mode or an identity provider on your network. The server then makes no outgoing request.</p>`,
   },
   {
     q: 'Where is QuizDock data stored?',
@@ -78,7 +78,7 @@ const faq = [
         <thead><tr><th>Request</th><th>To</th><th>Default</th><th>What is sent</th></tr></thead>
         <tbody>
           <tr><td>Update check</td><td><code>api.github.com</code></td><td>On (<code>UPDATE_CHECK=true</code>), at most once a day, when an administration page, <code>./quizdock status</code> or <code>version</code> asks; once a week for the notes of the release running</td><td>Nothing but the request: GitHub sees the server's IP and its version in the user agent.</td></tr>
-          <tr><td>Community store</td><td>The registries in <code>QUIZ_STORE_URL</code>, files only from allowed hosts (<code>QUIZ_STORE_HOSTS</code>)</td><td>Off (<code>QUIZ_STORE_URL</code> empty)</td><td>No identity, no quiz, no result.</td></tr>
+          <tr><td>Community store</td><td>The registries in <code>QUIZ_STORE_URL</code>, files only from allowed hosts (<code>QUIZ_STORE_HOSTS</code>)</td><td>Off (<code>QUIZ_STORE_URL</code> empty)</td><td>No identity, no quiz content, no result. A host's like sends the quiz's identifier and a random number to the store's likes counter.</td></tr>
           <tr><td>Identity provider</td><td>Your provider's discovery, token and key endpoints</td><td>Only with <code>AUTH_MODE=oidc</code></td><td>The standard OpenID Connect exchanges. The provider can be on your internal network.</td></tr>
         </tbody>
       </table>
@@ -101,7 +101,7 @@ const faq = [
     <div class="prose">
       <h2>Can it work without Internet?</h2>
       <p>
-        Yes, on an isolated local network. Answer <b>No</b> to <b>Does this instance reach the Internet?</b> in the setup
+        Yes, on an isolated local network. Answer <b>No</b> to <b>Does this server reach the Internet?</b> in the setup
         wizard, or run <code>./quizdock qd presets.apply --internet=offline</code>: the update check is turned off and the
         media library links are hidden. With the community store left unset (the default), and local mode or an identity
         provider on your network, the server makes no outgoing request.

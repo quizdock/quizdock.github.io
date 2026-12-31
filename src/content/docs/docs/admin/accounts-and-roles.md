@@ -34,7 +34,7 @@ The first administrator comes from the setup wizard ([Administration overview](/
 
 ## Accounts in the administration
 
-**Administration → Accounts** lists the accounts, 25 to a page:
+**Administration → Accounts** lists the accounts, 20 to a page:
 
 - search by name, subject or e-mail, and filter by role;
 - each account's roles, number of quizzes, games hosted and creation date;
@@ -118,4 +118,4 @@ They stay with their account. If the account no longer has the host role, its qu
 
 ### Why does my account show "Manager" under My account?
 
-It is the same `admin` role. **My account** explains it: "You read the whole instance and administer it. Managing is not hosting: creating, editing and presenting belong to hosts." Add the `host` role to present quizzes too.
+It is the same `admin` role. **My account** explains it: "You see everything here and administer it. Managing is not hosting: creating, editing and presenting belong to hosts." Add the `host` role to present quizzes too.

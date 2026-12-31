@@ -105,7 +105,7 @@ The full list of commands is in [Command line](/docs/operator/cli/).
 
 ## The setup of a new instance
 
-A new instance, with no account yet, offers a **setup wizard** in the browser. The home page says "This instance is not fully set up yet." with a **Set it up** link (`/setup`).
+A new instance, with no account yet, offers a **setup wizard** in the browser. The home page says "QuizDock is not fully set up yet." with a **Set it up** link (`/setup`).
 
 What the container needs before it starts (database, Redis, `AUTH_MODE`, ports, volumes) is set before, by `./quizdock init` or in `.env`. The wizard shows these values; it does not change them.
 

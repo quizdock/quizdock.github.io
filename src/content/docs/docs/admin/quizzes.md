@@ -11,7 +11,7 @@ These operations need the admin role. `ADMIN_WEB_SCOPE` does not concern them, t
 
 ## Find a quiz
 
-The list shows 25 quizzes a page, the most recently updated first, with their owner and number of questions.
+The list shows 20 quizzes a page, the most recently updated first, with their owner and number of questions.
 
 - **Search a quiz** looks in the titles.
 - **Owner** keeps one account's quizzes; **Status** keeps drafts, ready or archived quizzes.
@@ -24,7 +24,7 @@ Each row has its actions menu.
 
 | Action | What it does |
 |---|---|
-| **Open** | Opens the quiz. Someone else's quiz is read-only: "Alice's quiz: you can read it, not change it." |
+| **Open** | Opens the quiz. Someone else's quiz opens marked **Read-only**, with its owner's name. |
 | **Export** | Downloads the quiz as a bundle (a zip: `quiz.json` and its media), to keep it or import it elsewhere. |
 | **Hand over** | Gives the quiz to another account (below). |
 | **Archive** | Takes the quiz out of its owner's list. It is kept with its history. |

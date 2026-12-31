@@ -62,13 +62,13 @@ const faq = [
     <div class="prose">
       <h2>What does the setup wizard do?</h2>
       <p>
-        A fresh instance says <b>This instance is not fully set up yet.</b> and offers <b>Set it up</b>. The wizard asks for a
+        A fresh instance says <b>QuizDock is not fully set up yet.</b> and offers <b>Set it up</b>. The wizard asks for a
         setup token first: whoever reaches a new instance must not own it. The token is written in the instance's logs at
         start (<code>./quizdock logs</code>). It works once and expires 24 hours after it was created.
       </p>
       <p>Then eight steps, each one changeable later:</p>
       <ul>
-        <li><b>Usage</b>: three questions that set several settings at once (below).</li>
+        <li><b>Usage</b>: three questions that set several settings at once (below), and the community store's switch.</li>
         <li><b>Health</b>: the database, Redis, the migrations, the folders, the critical variables.</li>
         <li><b>Identity</b>: the name, the language, the logo, where the feedback links lead.</li>
         <li><b>Address</b>: the addresses offered to participants, with a test from a phone.</li>
@@ -95,7 +95,7 @@ const faq = [
       <table>
         <thead><tr><th>Question</th><th>Answer</th><th>What it sets</th></tr></thead>
         <tbody>
-          <tr><td rowspan="2"><b>Does this instance reach the Internet?</b></td><td><b>Yes</b></td><td>Update check on; the editor links to seven free media libraries.</td></tr>
+          <tr><td rowspan="2"><b>Does this server reach the Internet?</b></td><td><b>Yes</b></td><td>Update check on; the editor links to seven free media libraries.</td></tr>
           <tr><td><b>No</b></td><td><code>UPDATE_CHECK=false</code>, <code>MEDIA_LIBRARY_LINKS=none</code>.</td></tr>
           <tr><td rowspan="3"><b>Who plays?</b></td><td><b>Colleagues, friends</b> · <b>A class, a training</b></td><td>The standard values: hosts wait up to 10 s for media to load; with an identity provider, every participant signs in.</td></tr>
           <tr><td><b>The public, a large event</b></td><td>Waits up to 20 s for media (<code>GAME_MEDIA_WAIT_S</code>). With an identity provider, lets hosts open a game to PIN and nickname (<code>ALLOW_ANONYMOUS_PARTICIPANTS=true</code>).</td></tr>
