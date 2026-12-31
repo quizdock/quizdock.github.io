@@ -226,7 +226,7 @@ A restore point holds `.env` and personal data, as any backup does. The applicat
 On the server, in the instance's folder:
 
 ```sh
-./quizdock rollback          # the release the last upgrade left
+./quizdock rollback          # the release before the one running
 ./quizdock rollback 0.25.0   # or any release a restore point goes back to
 ```
 
@@ -245,7 +245,8 @@ What to know before:
 - **What is lost:** whatever was entered since the restore point was taken: quizzes, results, accounts, settings changed in the administration, media.
 - **What does not go back:** the Compose files, which stay the newer release's, the rest of `.env`, PostgreSQL, Redis, and the full setup's identity provider with its accounts.
 - **The instance stays on the release named.** If it followed `latest`, `./quizdock upgrade latest` follows the releases again.
-- **Without a release named**, it goes back one upgrade only. To go further back, name the release.
+- **Without a release named**, it goes back to the one before, if a restore point does. Run it again to go one further, or name the release.
+- **`./quizdock qd rollback`** is the same command. Typed inside the container, `qd rollback` changes nothing: it says what would be lost and the command to run on the server.
 - **Standalone** has no restore point and no rollback.
 
 Older copies of the `quizdock` script do not have the command, or go back to `latest` when the instance follows it: download it again, in the instance's folder, with `curl -fsSLO https://raw.githubusercontent.com/quizdock/quizdock/main/quizdock`.

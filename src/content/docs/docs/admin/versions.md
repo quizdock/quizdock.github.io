@@ -39,13 +39,13 @@ With `UPDATE_CHECK` on (the default), the server asks GitHub (`api.github.com`) 
 
 ## Go back
 
-The **Go back** card says whether a [restore point](#restore-points) can take the instance back to an earlier release. Choose the **Release**, then **How to go back**: a window says what was entered since that point was taken and would be lost (quizzes changed, sessions played, accounts created, media uploaded; approximate counts), and gives the command to run on the server, in the instance's folder:
+The **Go back** card says how to take the instance back to an earlier release, through a [restore point](#restore-points). Choose the **Release**: the card gives the command to run on the server, in the instance's folder, what it does, and what was entered since that point was taken and would be lost (quizzes changed, sessions played, accounts created, media uploaded; approximate counts):
 
 ```sh
 ./quizdock rollback <version>
 ```
 
-The administration starts nothing. What the command does, and what it leaves alone: see [Go back to an earlier release](/docs/operator/upgrade/#go-back-to-an-earlier-release).
+Without a version, the command goes back to the release before the one running. The administration starts nothing. **How to go back** opens every step. See [Go back to an earlier release](/docs/operator/upgrade/#go-back-to-an-earlier-release).
 
 ## Restore points
 
