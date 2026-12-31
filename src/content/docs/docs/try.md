@@ -19,7 +19,7 @@ The demo has limits that your own instance does not have:
 - the store and the administration are read-only;
 - everything is wiped every hour. The reset waits while a lobby is open, 3 hours at most.
 
-**What this demo does not do**, at the bottom of its home page, recalls them.
+**What this demo does not do**, at the foot of the hosts' pages, recalls them.
 
 ## Your own instance online
 

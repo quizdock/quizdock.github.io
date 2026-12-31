@@ -58,6 +58,6 @@ Nothing else: no telemetry on a self-hosted instance, no e-mail, no webhooks.
 Outside the running server:
 
 - The `./quizdock` script downloads its files from `raw.githubusercontent.com` (at `init` and `upgrade`), and asks `api.github.com` for the latest release (to pick those files when the tag is `latest`). Docker pulls the images from Docker Hub (at `up` and `upgrade`).
-- Browsers, not the server, follow the links to free media libraries in the editor (`MEDIA_LIBRARY_LINKS`) and the documentation and feedback links on the home page (`APP_FEEDBACK_URL`), and load a logo served from elsewhere (`APP_LOGO_URL`). An image a quiz's text points to on the web is not shown to participants: only the editor may load it.
+- Browsers, not the server, follow the links to free media libraries in the editor (`MEDIA_LIBRARY_LINKS`) and the documentation and feedback links at the foot of the hosts' pages (`APP_FEEDBACK_URL`), and load a logo served from elsewhere (`APP_LOGO_URL`). An image a quiz's text points to on the web is not shown to participants: only the editor may load it.
 
 A server with no Internet access at all: see [Air-gapped installation](/docs/operator/air-gapped/).

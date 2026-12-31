@@ -24,7 +24,7 @@ With these three conditions, the server makes no outgoing request:
 2. **Local mode, or an identity provider on your own network.** In OIDC mode, the backend talks to the provider for discovery, tokens and keys.
 3. **The community store left off.** Answer no when `./quizdock init` asks (the default), and leave **Community store** off in the administration: `QUIZ_STORE_URL` stays empty.
 
-The home page also links to the documentation and to where feedback goes, on the web: `APP_FEEDBACK_URL=none` hides both.
+The foot of the hosts' and administrators' pages links to the documentation and to where feedback goes, on the web: `APP_FEEDBACK_URL=none` hides both.
 
 The database migrations run offline too: the image carries everything they need.
 

@@ -24,11 +24,11 @@ The four settings are level C4. **Branding** changes them as **Settings** does (
 | `APP_NAME` | The name in the header, the browser tab, the share messages, and the app installed on a phone. | 1 to 40 characters | `QuizDock` |
 | `APP_LANG` | The interface's language by default, for whoever has not picked their own (no browser detection). A new quiz starts in its host's language, and an imported one that names none takes this one. See [Language and appearance](/docs/host/language-and-appearance/). | `en`, `fr`, `es`, `zh`, `zh-TW`, `tr`, `de`, `hi`, `it`, `ja`, `pl`, `ru`, `pt-PT`, `pt-BR`, `cs`, `sv` | `en` |
 | `APP_LOGO_URL` | A logo hosted somewhere else (a CDN, a path outside the branding folder). Empty: the logo is looked up in the branding folder. | an `https://` address | empty |
-| `APP_FEEDBACK_URL` | Where the home page's feedback links lead (below). | an `http(s)://` address, or `none` | empty |
+| `APP_FEEDBACK_URL` | Where the feedback links lead (below). | an `http(s)://` address, or `none` | empty |
 
 ### Feedback links
 
-At the bottom of the home page, **Something wrong, or missing? Tell us** opens **Report a bug**, **Suggest a feature**, **Fix a translation** and **Ask a question**. **Documentation**, beside it, leads to QuizDock's documentation.
+At the foot of the hosts' and administrators' pages, **Something wrong, or missing? Tell us** opens **Report a bug**, **Suggest a feature**, **Fix a translation** and **Ask a question**. **Documentation**, beside it, leads to QuizDock's documentation.
 
 | `APP_FEEDBACK_URL` | The links |
 |---|---|
@@ -45,7 +45,7 @@ At the bottom of the home page, **Something wrong, or missing? Tell us** opens *
 |---|---|
 | **Main colour** | Buttons, the selected filters, the focus ring. Their text is white. The same colour in light and dark mode. |
 | **Accent colour** | Links and the mark of the current page. By default the main colour. On the dark page, links are lightened until they read comfortably (7:1). |
-| **Font** | One of the shipped fonts, or a `.woff2` you import, with its licence. |
+| **Font** | One of the shipped fonts (Onest by default), or a `.woff2` you import, with its licence. **Size (size-adjust)** makes a font that looks small, or large, the right size in its line; **Line height**, **Letter spacing**, and the weights of the text, the titles and the figures (PIN, scores, time left) set the rest. **Back to the usual settings** undoes them. |
 | **Corners** | **Square**, **Standard** or **Rounded**: cards, buttons and fields. |
 | **Light or dark** | **Each device chooses** (the default: each person picks in their account menu, see [Language and appearance](/docs/host/language-and-appearance/#appearance)), **Always light** or **Always dark**. |
 | **Showcase backgrounds** | The background of the home, join, sign-in, error and not-found pages; working pages stay plain. **None**, **Logo watermark** (the logo's shape in the text's colour, faded, with its size and opacity; the default) or **Picture**, laid as a quiz step's background is. |
