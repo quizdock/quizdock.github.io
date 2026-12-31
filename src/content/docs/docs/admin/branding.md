@@ -45,7 +45,7 @@ At the foot of the hosts' and administrators' pages, **Something wrong, or missi
 |---|---|
 | **Main colour** | Buttons, the selected filters, the focus ring. Their text is white. The same colour in light and dark mode. |
 | **Accent colour** | Links and the mark of the current page. By default the main colour. On the dark page, links are lightened until they read comfortably (7:1). |
-| **Font** | One of the shipped fonts, or a `.woff2` you import, with its licence. |
+| **Font** | One of the shipped fonts (Onest by default), or a `.woff2` you import, with its licence. **Size (size-adjust)** makes a font that looks small, or large, the right size in its line; **Line height**, **Letter spacing**, and the weights of the text, the titles and the figures (PIN, scores, time left) set the rest. **Back to the usual settings** undoes them. |
 | **Corners** | **Square**, **Standard** or **Rounded**: cards, buttons and fields. |
 | **Light or dark** | **Each device chooses** (the default: each person picks in their account menu, see [Language and appearance](/docs/host/language-and-appearance/#appearance)), **Always light** or **Always dark**. |
 | **Showcase backgrounds** | The background of the home, join, sign-in, error and not-found pages; working pages stay plain. **None**, **Logo watermark** (the logo's shape in the text's colour, faded, with its size and opacity; the default) or **Picture**, laid as a quiz step's background is. |
