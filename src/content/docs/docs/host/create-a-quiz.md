@@ -103,7 +103,7 @@ The step's **Preview** shows it as it is being written, on the **Projection** or
 
 ## Preview
 
-**Preview**, in a quiz's menu (⋮) in **My quizzes**, opens the quiz in a new tab, as players and the big screen will see it. Choose the **Device** (**Projection** or **Phone**), step with **Previous** and **Next**, use **Show the answer** and **Fullscreen**. **Credits** lists the credits of the quiz's media.
+**Preview**, in a quiz's menu (⋮), in **My quizzes** or in the editor, opens the quiz in a new tab, as players and the big screen will see it. Choose the **Device** (**Projection** or **Phone**), step with **Previous** and **Next**, use **Show the answer** and **Fullscreen**. **Credits** lists the credits of the quiz's media.
 
 ## Draft, ready, archived
 
